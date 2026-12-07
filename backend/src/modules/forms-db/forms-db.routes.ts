@@ -3,6 +3,7 @@
  *   POST /plan/:mill, GET /plan/:mill?month[&rolling]   production plan (one entry per date; RMD per date and rolling)
  *   POST /ca/:mill,   GET /ca/:mill?month     CA inputs (one entry per month)
  *   POST /hsm/variance, POST /hsm/setup       HSM checklists
+ *   POST /hsm/costing, GET /hsm/costing?month HSM costing — the plant's conversion cost sheet (one entry per month)
  *   GET/POST /equipment/hsm-motors            HSM stand motors' rated current (defaults + dashboard edits)
  *   GET/POST /equipment/rmd-tanks             RMD gearbox oil tanks' inside size (defaults + dashboard edits)
  * Writes need a signed-in user (the auth hook); the entry records who saved it.
@@ -11,13 +12,14 @@ import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { loadEnv } from '../../config/env';
 import { searchParams } from '../../shared/request';
 import { HttpError } from '../../shared/http-error';
-import type { CaInputsBody, FormSaveResult, HsmMotorRatingsBody, PlanSaveBody, RmdOilTanksBody, SetupSaveBody, VarianceSaveBody } from '../../contracts';
+import type { CaInputsBody, FormSaveResult, HsmCostingSaveBody, HsmMotorRatingsBody, PlanSaveBody, RmdOilTanksBody, SetupSaveBody, VarianceSaveBody } from '../../contracts';
 import type { FormWrite } from '../../integrations/logbook/client';
-import { CA_FORM, CONFIG_MILLS, HSM_MOTOR_FORM, PLAN_FORM, RMD_TANK_FORM, SETUP_FORM, VARIANCE_FORM, type ConfigMill } from './forms';
+import { CA_FORM, CONFIG_MILLS, HSM_COSTING_FORM, HSM_MOTOR_FORM, PLAN_FORM, RMD_TANK_FORM, SETUP_FORM, VARIANCE_FORM, type ConfigMill } from './forms';
 import { hsmMotorRatings, rmdOilTanks, saveHsmMotorRatings, saveRmdOilTanks } from './equipment.store';
 import { rollingOf, savePlan, savedPlan } from './plan.store';
 import { saveCaInputs, savedCaInputs } from './ca.store';
 import { saveSetup, saveVariance } from './checklist.store';
+import { saveHsmCosting, savedHsmCosting } from './costing.store';
 
 const millOf = (m: string): ConfigMill => {
   if (!CONFIG_MILLS.includes(m as ConfigMill)) throw new HttpError(400, 'bad_mill', 'mill must be hsm, rmd, lsm or rms');
@@ -46,6 +48,12 @@ export async function formsDbRoutes(app: FastifyInstance) {
   });
   app.get<{ Params: { mill: string } }>('/ca/:mill', { config: { errorCode: 'ca_read_failed' } }, async (req) =>
     savedCaInputs(loadEnv(), millOf(req.params.mill), searchParams(req).get('month') ?? ''));
+
+  // HSM costing: the plant's conversion cost sheet, one entry a month (the user, 7 Dec 2026).
+  app.post<{ Body: HsmCostingSaveBody }>('/hsm/costing', { config: { errorCode: 'costing_save_failed' } }, async (req) =>
+    done(HSM_COSTING_FORM, await saveHsmCosting(loadEnv(), req.body, filledByOf(req))));
+  app.get('/hsm/costing', { config: { errorCode: 'costing_read_failed' } }, async (req) =>
+    savedHsmCosting(loadEnv(), searchParams(req).get('month') ?? ''));
 
   app.post<{ Body: VarianceSaveBody }>('/hsm/variance', { config: { errorCode: 'variance_save_failed' } }, async (req) =>
     done(VARIANCE_FORM, await saveVariance(loadEnv(), req.body, filledByOf(req))));

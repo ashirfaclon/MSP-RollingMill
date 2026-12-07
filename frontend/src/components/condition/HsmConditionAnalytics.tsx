@@ -12,18 +12,17 @@
  *                        26 Oct 2026): billets since 08:00, RM / FM drives on (On_Off);
  *   Specific energy      the logbook Electrical HSM → Power Consumption ÷ ERP production, over the
  *                        days with both (the plant has no EMS meter; the user, 26 Oct 2026);
- *   CA costing           the month's CA inputs (Edit inputs, logbook CA Inputs — the only source; the
- *                        plant's September 2026 costing sheet was moved into it, 31 Oct 2026) with the
- *                        figures above (CaCosting): output opportunity, conversion cost, cost variance,
- *                        yield material loss, output margin, matched-run and costing rows — as every mill.
+ *   Costing              the plant's own conversion cost sheet (2026 Costing - SEP26.xlsx; the user,
+ *                        7 Dec 2026) — HsmCosting.tsx: Conversion cost, Power cost, Total expenses (₹/MT),
+ *                        the sheet as a table, Edit costing. It replaced the CA inputs on HSM (Output
+ *                        opportunity, Cost variance, Yield material loss, Output margin, Matched-run and
+ *                        Costing & impact are gone from HSM; the other mills keep them).
  * Waiting on the plant / ERP: approved limits, the stand map and route layout, the machine inspection form.
  */
 import { Fragment, useMemo, useState } from 'react';
 import { lastFigure, useLastEntry } from '@/services/lastEntry';
-import CaInputs from './CaInputs';
-import { CaCard, CaCostRows, CaDrawer, CaMatchedRows, useCa } from './CaCosting';
+import { HsmCostingCards, HsmCostingDrawer, HsmCostingPanel, useHsmCosting } from './HsmCosting';
 import '@/components/plan/plan.css';
-import Panel from '@/components/Panel';
 import KpiCard from '@/components/visualization/KpiCard';
 import HsmSpecificEnergy from './HsmSpecificEnergy';
 import MillMimic from '@/components/visualization/MillMimic';
@@ -36,12 +35,6 @@ import '@/components/visualization/visualization.css';
 import '@/components/rmd/rmd.css';
 import '@/components/asset/asset.css';
 import './condition.css';
-
-const CA_SOURCES: [string, string][] = [
-  ['Production', 'ERP log sheet L6P · PRODUCTION_MT; billet input and mass yield (the Mass yield card)'],
-  ['Running hours', 'Influx Dicharged_Billet (billets ≤ 10 min apart), over the days with ERP production'],
-  ['Power', 'Logbook Electrical HSM → Power Consumption, ÷ ERP production over the days with both'],
-];
 
 /** ERP MT ÷ historian running hours over the days that have both (ERP entries come a day late). */
 export function actualRate(days: RateDay[]) {
@@ -57,10 +50,8 @@ export default function HsmConditionAnalytics() {
   const rateS = useApi<RunningRateReport>(rateUrl);
   const rateR = rateS.data && rateS.dataUrl === rateUrl ? rateS.data : null;
   const [open, setOpen] = useState(false);
-  const [inputsOpen, setInputsOpen] = useState(false);
-  const [caOpen, setCaOpen] = useState(false);
-  const ca = useCa('hsm');
-  const openCa = () => setCaOpen(true);
+  const [costOpen, setCostOpen] = useState(false);
+  const cost = useHsmCosting();
 
   const rate = useMemo(() => (rateR ? actualRate(rateR.days) : null), [rateR]);
   /* No day with both ERP production and running hours in the period: the last day the ERP has (the user, 30 Oct 2026). */
@@ -70,7 +61,7 @@ export default function HsmConditionAnalytics() {
   return (
     <div className="rm-viz ah">
       {/* No Product · size / Grade / Route banner on Condition Analytics (the user, 30 Oct 2026). */}
-      <section className="rm-strip" aria-label="Condition KPIs">
+      <section className="rm-strip ah-strip ah-strip--five" aria-label="Condition KPIs">
         <KpiCard
           label="Actual rate"
           value={tph === null ? 'NA' : fixed(tph, 2)}
@@ -83,30 +74,20 @@ export default function HsmConditionAnalytics() {
           onOpen={() => setOpen(true)}
           openLabel="Actual running rate per day"
         />
-        <CaCard id="opportunity" ca={ca} onOpen={openCa} />
         <HsmSpecificEnergy />
-        <CaCard id="conversion" ca={ca} onOpen={openCa} />
-        <CaCard id="variance" ca={ca} onOpen={openCa} />
-        <CaCard id="yieldLoss" ca={ca} onOpen={openCa} unitYield="₹ lakh" />
-        <CaCard id="margin" ca={ca} onOpen={openCa} />
+        <HsmCostingCards c={cost} onOpen={() => setCostOpen(true)} />
       </section>
 
-      <div className="rm-row">
-        <Panel title="Matched-run performance" className="rm-panel" bodyClass="rm-body ah-list ah-list--top">
-          <CaMatchedRows ca={ca} />
-        </Panel>
-        <Panel title="Costing & impact" className="rm-panel" bodyClass="rm-body ah-list ah-list--top" right={<button type="button" className="rm-plan-edit" aria-haspopup="dialog" onClick={() => setInputsOpen(true)} title="Targets and costs for the month">Edit inputs</button>}>
-          {/* No repeats of the Conversion cost, Cost variance and Output margin cards (the user, 28 Oct 2026). */}
-          <CaCostRows ca={ca} />
-        </Panel>
+      {/* The plant's costing sheet in place of Matched-run and Costing & impact (the user, 7 Dec 2026). */}
+      <div className="rm-row ah-row--one">
+        <HsmCostingPanel c={cost} />
       </div>
 
       <DrillDrawer open={open} onClose={() => setOpen(false)} title="Actual running rate" sub="HSM · TPH"
         loading={!rateS.data && !rateS.error} error={rateS.error} hasData={!!rateR}>
         {rateR && rate && <RateContent days={rateR.days} rate={rate} />}
       </DrillDrawer>
-      <CaDrawer open={caOpen} onClose={() => setCaOpen(false)} mill="hsm" ca={ca} sources={CA_SOURCES} />
-      <CaInputs mill="hsm" open={inputsOpen} onClose={() => setInputsOpen(false)} />
+      <HsmCostingDrawer open={costOpen} onClose={() => setCostOpen(false)} c={cost} />
       {/* The mill mimic — the same twin as Visualization — at the bottom of the page (the user, 30 Oct 2026).
           No Route active / Investigation note rows: no source (removed — the user, 31 Oct 2026). */}
       <MillMimic />

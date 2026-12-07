@@ -103,3 +103,6 @@
     temp/
 # Plant data kept local only (not for git)
 docs/plant-sheets/Casting Sheet November 26.xls
+
+# Plant costing (salary, contract and cost figures) — kept local only, the user 7 Dec 2026
+docs/2026 Costing - SEP26 (1).xlsx

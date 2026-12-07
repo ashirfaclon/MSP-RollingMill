@@ -807,3 +807,30 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   filed (read live, shows within a minute). Checked: unit hsm-hydraulics.test.ts (5, field names as the real
   entries); e2e hsm-hydraulics.e2e.spec.ts (2) — real forms: four cards one row at 1366 / 1920 × Today / Current
   Year, no page scroll, no console errors; mocked filled case: figures, groups, both drill-downs. Committed.
+- **7 Dec 2026** — **HSM costing = the plant's own conversion cost sheet** (the user: "this sheet is what they
+  actually follow"; `docs/2026 Costing - SEP26 (1).xlsx`). Agreed (all six "yes"): on HSM only, the CA inputs and
+  everything built on them are gone — Output opportunity, Cost variance, Yield material loss, Output margin, the old
+  Conversion cost, Matched-run performance, Costing & impact, the old Edit inputs (other mills keep them; old HSM CA
+  entries left in the logbook). In their place: cards **Conversion cost** (= the sheet's Total variable cost), **Power
+  cost**, **Total expenses** (₹ per MT of production) beside Actual rate and Specific energy (five, one row); a
+  **Conversion cost** panel laid out as the sheet (billets and losses, power, other costs, totals, capex shown but not
+  added); a month-by-month drill-down; **Edit costing** — the month's rates, side trimming MT, power ₹/kWh, spares &
+  stores, roll, salary, contract workers, recoiler MT and rate, capex (an unsaved month opens on the month before's
+  figures), saved by the dashboard to logbook tag `ca-inputs/hsm-costing` (no form to build). Quantities: ERP log sheet
+  — production, burning loss, miss roll, end cut, reject (Sep 2026 checked: 5292.1 / 72.07 / 32.52 / 93.8 / 25.53, the
+  sheet's exactly); power MT and kWh from the Billet Heater & Mill Power form (from 25 Nov; earlier months "not
+  filled", power left out and flagged). The sheet's three slips fixed: side trimming % ÷ total billet (sheet ÷ 2800),
+  reject's ₹ in the ₹ total (sheet stops at F9), recoiler ₹/MT ÷ production (sheet ÷ MT recoiled). "Power online
+  rolling" (empty) left out. Part month: ERP / form quantities for its days, the month's rates, typed MT and ₹ by the
+  share of days; several months: ₹ and MT added. Power per MT ÷ the form's mill power MT (the tonnes its kWh are for;
+  the sheet's = production) — found on the year view: ÷ the whole year's production gave 3.92 kWh/MT; conversion
+  cost = the rest ÷ production + power ₹/MT. Whole mill on every tab. Sep 2026 worked by the code from the sheet's
+  figures matched every row of the sheet but the three agreed fixes (checked locally; the figures are not kept in
+  git). Backend `modules/hsm/costing.service.ts` (`GET /api/hsm/costing`), `forms-db/costing.store.ts`
+  (`GET/POST /api/forms/hsm/costing` — HSM-only by the access rule); frontend `condition/HsmCosting.tsx`. Checked: unit
+  hsm-costing.test.ts (8, made-up figures worked by hand from the sheet's formulas); e2e hsm-costing.e2e.spec.ts (2) —
+  real: five cards one row, panel, old costing gone, 1366 / 1920 × Today / Current Year, no console errors; a made-up
+  filled month (hsm-costing-sample.json): cards, table, drill-down, Edit costing. wiring.e2e: HSM CA card list and the
+  HSM CA-inputs case updated for this change only. The user: September NOT saved to the logbook; the costing sheet
+  and its figures stay out of git (`.gitignore`; tests use made-up numbers). No month's costing saved yet — the cards
+  read "Costing not filled". Not committed.

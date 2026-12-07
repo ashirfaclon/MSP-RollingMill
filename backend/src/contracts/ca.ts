@@ -78,3 +78,115 @@ export interface CaReport {
   /** Over the period: ₹ and MT added up across months; null when any month lacks what it needs. */
   kpis: CaKpis;
 }
+
+/**
+ * HSM costing — the plant's own conversion cost sheet ("2026 Costing - SEP26.xlsx", the user, 7 Dec 2026), replacing
+ * the CA inputs on HSM. The month's typed figures (rates, side trimming, lump sums, recoiler, capex); every quantity
+ * else comes from the ERP log sheet and the Billet Heater Performance & Mill Power form.
+ */
+export interface HsmCostingInputs {
+  /** ₹ per MT. */
+  productionRate: number;
+  burningLossRate: number;
+  missRollRate: number;
+  sideTrimmingRate: number;
+  endCutRate: number;
+  rejectRate: number;
+  /** MT in the month — not in the ERP. */
+  sideTrimmingMt: number;
+  /** ₹ per kWh, every power row. */
+  powerRate: number;
+  /** ₹ for the month. */
+  sparesRs: number;
+  rollRs: number;
+  salaryRs: number;
+  contractRs: number;
+  /** MT recoiled in the month, and ₹ per MT recoiled. */
+  recoilerMt: number;
+  recoilerRate: number;
+  /** ₹ for the month — shown, not in the totals (as the sheet). */
+  capexRs: number;
+}
+export type HsmCostingKey = keyof HsmCostingInputs;
+
+/** One row of the sheet. */
+export interface HsmCostLine {
+  key: string;
+  label: string;
+  group: 'material' | 'power' | 'other';
+  /** Where the quantity comes from. */
+  source: 'erp' | 'form' | 'typed';
+  /** ₹ per unit (MT, kWh or recoiled MT); null for a lump sum. */
+  rate: number | null;
+  /** MT (material, recoiler) or kWh (power); null when its source has nothing. */
+  qty: number | null;
+  /** Power rows: MT the kWh are for, and kWh ÷ that MT. */
+  mt?: number | null;
+  kwhPerMt?: number | null;
+  /** Material rows: qty ÷ total billet consumed × 100. */
+  pct?: number | null;
+  rs: number | null;
+  /** rs ÷ production. */
+  rsPerMt: number | null;
+}
+
+export interface HsmCostingTotals {
+  productionMt: number | null;
+  /** Production + every loss row (side trimming included). */
+  billetConsumedMt: number | null;
+  /** Material rows' ₹ (production and every loss — reject included). */
+  materialRs: number | null;
+  powerKwh: number | null;
+  /** powerKwh ÷ production. */
+  powerKwhPerMt: number | null;
+  powerRs: number | null;
+  powerPerMt: number | null;
+  /** Losses + power + spares, roll, salary, contract, recoiler — ₹ and ÷ production: the Conversion cost. */
+  variableRs: number | null;
+  conversionPerMt: number | null;
+  /** Production ₹ + variable ₹, and ÷ production. */
+  totalRs: number | null;
+  totalPerMt: number | null;
+  capexRs: number | null;
+  capexPerMt: number | null;
+}
+
+export interface HsmCostingMonth {
+  month: string;
+  from: string;
+  to: string;
+  /** Days of the month in the period ÷ days of the month: the share of its lump sums that counts. */
+  share: number;
+  /** null: no costing saved for the month. */
+  inputs: HsmCostingInputs | null;
+  /** Days with a Billet Heater & Mill Power entry; 0: power not filled. */
+  powerDays: number;
+  lines: HsmCostLine[];
+  totals: HsmCostingTotals;
+}
+
+export interface HsmCostingReport {
+  from: string;
+  to: string;
+  months: HsmCostingMonth[];
+  /** Months with no costing saved (YYYY-MM): the period's totals are then NA. */
+  missing: string[];
+  /** Months with no power entry: their power rows are "not filled" and the totals leave power out. */
+  noPower: string[];
+  lines: HsmCostLine[];
+  totals: HsmCostingTotals;
+}
+
+/** GET /api/forms/hsm/costing?month= */
+export interface SavedHsmCosting {
+  month: string;
+  saved: boolean;
+  values: Record<HsmCostingKey, number | null>;
+  savedAt: string | null;
+  savedBy: string | null;
+}
+/** POST /api/forms/hsm/costing */
+export interface HsmCostingSaveBody {
+  month: string;
+  values: Record<HsmCostingKey, number>;
+}

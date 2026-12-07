@@ -1,3 +1,11 @@
 /* HSM Condition Analytics. */
 /* The other sizes of the period, beside the most produced one. */
 /* Route and investigation note under the mimic. */
+
+/* HSM costing — the plant's conversion cost sheet (the user, 7 Dec 2026). */
+.hc-table td, .hc-table th { white-space: nowrap; }
+.hc-table .hc-sec td { padding-top: 14px; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-2); }
+.hc-table .hc-total td { font-weight: 700; border-top: 1px solid var(--border); }
+.hc-table .hc-key td { color: var(--accent, inherit); }
+.hc-src { margin-left: 6px; font-size: 10.5px; font-weight: 600; color: var(--muted-2); }
+.hc-note { margin: 0 0 10px; font-size: 12px; }

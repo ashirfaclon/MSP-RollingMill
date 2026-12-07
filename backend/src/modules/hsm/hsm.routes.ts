@@ -17,6 +17,7 @@ import { hsmMillLoad } from './mill-load.service';
 import { hsmBearingTemp } from './bearing-temp.service';
 import { hsmHeaterPower } from './heater-power.service';
 import { hsmHydraulics } from './hydraulics.service';
+import { hsmCosting } from './costing.service';
 import { STAND_METRICS, hsmLive, standTrend, type StandMetric } from './live.service';
 import { yieldComparison } from './yield.service';
 import { runningRate } from './running-rate.service';
@@ -129,6 +130,12 @@ export async function hsmRoutes(app: FastifyInstance) {
   app.get('/hydraulics', { config: { errorCode: 'hsm_hydraulics_failed' } }, async (req) => {
     const { from, to } = parseRange(searchParams(req));
     return hsmHydraulics(loadEnv(), from, to);
+  });
+
+  /** Costing: the plant's conversion cost sheet, month by month (the user, 7 Dec 2026). */
+  app.get('/costing', { config: { errorCode: 'hsm_costing_failed' } }, async (req) => {
+    const { from, to } = parseRange(searchParams(req));
+    return hsmCosting(loadEnv(), from, to);
   });
 
   /** Finished-strip stock in the FG yard at the end of plant date `to`. */

@@ -1,0 +1,416 @@
+{
+ "note": "Made-up figures for the e2e test — not the plant's costing.",
+ "report": {
+  "from": "2026-09-01",
+  "to": "2026-09-30",
+  "months": [
+   {
+    "month": "2026-09",
+    "from": "2026-09-01",
+    "to": "2026-09-30",
+    "share": 1,
+    "inputs": {
+     "productionRate": 40000,
+     "burningLossRate": 39000,
+     "missRollRate": 5000,
+     "sideTrimmingRate": 5000,
+     "endCutRate": 5000,
+     "rejectRate": 5000,
+     "sideTrimmingMt": 20,
+     "powerRate": 6,
+     "sparesRs": 1000000,
+     "rollRs": 500000,
+     "salaryRs": 1500000,
+     "contractRs": 2000000,
+     "recoilerMt": 4000,
+     "recoilerRate": 100,
+     "capexRs": 50000
+    },
+    "powerDays": 30,
+    "lines": [
+     {
+      "key": "production",
+      "label": "Production",
+      "group": "material",
+      "source": "erp",
+      "rate": 40000,
+      "qty": 5000,
+      "rs": 200000000,
+      "rsPerMt": 40000,
+      "pct": 95.78544061302682
+     },
+     {
+      "key": "burningLoss",
+      "label": "Burning loss",
+      "group": "material",
+      "source": "erp",
+      "rate": 39000,
+      "qty": 50,
+      "rs": 1950000,
+      "rsPerMt": 390,
+      "pct": 0.9578544061302682
+     },
+     {
+      "key": "missRoll",
+      "label": "Miss roll",
+      "group": "material",
+      "source": "erp",
+      "rate": 5000,
+      "qty": 25,
+      "rs": 125000,
+      "rsPerMt": 25,
+      "pct": 0.4789272030651341
+     },
+     {
+      "key": "sideTrimming",
+      "label": "Side trimming",
+      "group": "material",
+      "source": "typed",
+      "rate": 5000,
+      "qty": 20,
+      "rs": 100000,
+      "rsPerMt": 20,
+      "pct": 0.38314176245210724
+     },
+     {
+      "key": "endCut",
+      "label": "End cut",
+      "group": "material",
+      "source": "erp",
+      "rate": 5000,
+      "qty": 100,
+      "rs": 500000,
+      "rsPerMt": 100,
+      "pct": 1.9157088122605364
+     },
+     {
+      "key": "reject",
+      "label": "Reject",
+      "group": "material",
+      "source": "erp",
+      "rate": 5000,
+      "qty": 25,
+      "rs": 125000,
+      "rsPerMt": 25,
+      "pct": 0.4789272030651341
+     },
+     {
+      "key": "cold",
+      "label": "Reheating (cold billet)",
+      "group": "power",
+      "source": "form",
+      "rate": 6,
+      "qty": 70000,
+      "mt": 100,
+      "rs": 420000,
+      "rsPerMt": 84,
+      "kwhPerMt": 700
+     },
+     {
+      "key": "hot",
+      "label": "Reheating (hot billet)",
+      "group": "power",
+      "source": "form",
+      "rate": 6,
+      "qty": 120000,
+      "mt": 1000,
+      "rs": 720000,
+      "rsPerMt": 144,
+      "kwhPerMt": 120
+     },
+     {
+      "key": "mill",
+      "label": "Power (mill)",
+      "group": "power",
+      "source": "form",
+      "rate": 6,
+      "qty": 400000,
+      "mt": 5000,
+      "rs": 2400000,
+      "rsPerMt": 480,
+      "kwhPerMt": 80
+     },
+     {
+      "key": "spares",
+      "label": "Spares & stores",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 1000000,
+      "rsPerMt": 200
+     },
+     {
+      "key": "roll",
+      "label": "Roll",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 500000,
+      "rsPerMt": 100
+     },
+     {
+      "key": "salary",
+      "label": "Salary to employees",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 1500000,
+      "rsPerMt": 300
+     },
+     {
+      "key": "contract",
+      "label": "Contract workers",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 2000000,
+      "rsPerMt": 400
+     },
+     {
+      "key": "recoiler",
+      "label": "Recoiler",
+      "group": "other",
+      "source": "typed",
+      "rate": 100,
+      "qty": 4000,
+      "rs": 400000,
+      "rsPerMt": 80
+     },
+     {
+      "key": "capex",
+      "label": "Capex (recoiler units)",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 50000,
+      "rsPerMt": 10
+     }
+    ],
+    "totals": {
+     "productionMt": 5000,
+     "billetConsumedMt": 5220,
+     "materialRs": 202800000,
+     "powerKwh": 590000,
+     "powerKwhPerMt": 118,
+     "powerRs": 3540000,
+     "powerPerMt": 708,
+     "variableRs": 11740000,
+     "conversionPerMt": 2348,
+     "totalRs": 211740000,
+     "totalPerMt": 42348,
+     "capexRs": 50000,
+     "capexPerMt": 10
+    }
+   }
+  ],
+  "missing": [],
+  "noPower": [],
+  "lines": [
+   {
+    "key": "production",
+    "label": "Production",
+    "group": "material",
+    "source": "erp",
+    "rate": 40000,
+    "qty": 5000,
+    "rs": 200000000,
+    "rsPerMt": 40000,
+    "pct": 95.78544061302682
+   },
+   {
+    "key": "burningLoss",
+    "label": "Burning loss",
+    "group": "material",
+    "source": "erp",
+    "rate": 39000,
+    "qty": 50,
+    "rs": 1950000,
+    "rsPerMt": 390,
+    "pct": 0.9578544061302682
+   },
+   {
+    "key": "missRoll",
+    "label": "Miss roll",
+    "group": "material",
+    "source": "erp",
+    "rate": 5000,
+    "qty": 25,
+    "rs": 125000,
+    "rsPerMt": 25,
+    "pct": 0.4789272030651341
+   },
+   {
+    "key": "sideTrimming",
+    "label": "Side trimming",
+    "group": "material",
+    "source": "typed",
+    "rate": 5000,
+    "qty": 20,
+    "rs": 100000,
+    "rsPerMt": 20,
+    "pct": 0.38314176245210724
+   },
+   {
+    "key": "endCut",
+    "label": "End cut",
+    "group": "material",
+    "source": "erp",
+    "rate": 5000,
+    "qty": 100,
+    "rs": 500000,
+    "rsPerMt": 100,
+    "pct": 1.9157088122605364
+   },
+   {
+    "key": "reject",
+    "label": "Reject",
+    "group": "material",
+    "source": "erp",
+    "rate": 5000,
+    "qty": 25,
+    "rs": 125000,
+    "rsPerMt": 25,
+    "pct": 0.4789272030651341
+   },
+   {
+    "key": "cold",
+    "label": "Reheating (cold billet)",
+    "group": "power",
+    "source": "form",
+    "rate": 6,
+    "qty": 70000,
+    "mt": 100,
+    "rs": 420000,
+    "rsPerMt": 84,
+    "kwhPerMt": 700
+   },
+   {
+    "key": "hot",
+    "label": "Reheating (hot billet)",
+    "group": "power",
+    "source": "form",
+    "rate": 6,
+    "qty": 120000,
+    "mt": 1000,
+    "rs": 720000,
+    "rsPerMt": 144,
+    "kwhPerMt": 120
+   },
+   {
+    "key": "mill",
+    "label": "Power (mill)",
+    "group": "power",
+    "source": "form",
+    "rate": 6,
+    "qty": 400000,
+    "mt": 5000,
+    "rs": 2400000,
+    "rsPerMt": 480,
+    "kwhPerMt": 80
+   },
+   {
+    "key": "spares",
+    "label": "Spares & stores",
+    "group": "other",
+    "source": "typed",
+    "rate": null,
+    "qty": null,
+    "rs": 1000000,
+    "rsPerMt": 200
+   },
+   {
+    "key": "roll",
+    "label": "Roll",
+    "group": "other",
+    "source": "typed",
+    "rate": null,
+    "qty": null,
+    "rs": 500000,
+    "rsPerMt": 100
+   },
+   {
+    "key": "salary",
+    "label": "Salary to employees",
+    "group": "other",
+    "source": "typed",
+    "rate": null,
+    "qty": null,
+    "rs": 1500000,
+    "rsPerMt": 300
+   },
+   {
+    "key": "contract",
+    "label": "Contract workers",
+    "group": "other",
+    "source": "typed",
+    "rate": null,
+    "qty": null,
+    "rs": 2000000,
+    "rsPerMt": 400
+   },
+   {
+    "key": "recoiler",
+    "label": "Recoiler",
+    "group": "other",
+    "source": "typed",
+    "rate": 100,
+    "qty": 4000,
+    "rs": 400000,
+    "rsPerMt": 80
+   },
+   {
+    "key": "capex",
+    "label": "Capex (recoiler units)",
+    "group": "other",
+    "source": "typed",
+    "rate": null,
+    "qty": null,
+    "rs": 50000,
+    "rsPerMt": 10
+   }
+  ],
+  "totals": {
+   "productionMt": 5000,
+   "billetConsumedMt": 5220,
+   "materialRs": 202800000,
+   "powerKwh": 590000,
+   "powerKwhPerMt": 118,
+   "powerRs": 3540000,
+   "powerPerMt": 708,
+   "variableRs": 11740000,
+   "conversionPerMt": 2348,
+   "totalRs": 211740000,
+   "totalPerMt": 42348,
+   "capexRs": 50000,
+   "capexPerMt": 10
+  }
+ },
+ "saved": {
+  "month": "2026-09",
+  "saved": true,
+  "values": {
+   "productionRate": 40000,
+   "burningLossRate": 39000,
+   "missRollRate": 5000,
+   "sideTrimmingRate": 5000,
+   "endCutRate": 5000,
+   "rejectRate": 5000,
+   "sideTrimmingMt": 20,
+   "powerRate": 6,
+   "sparesRs": 1000000,
+   "rollRs": 500000,
+   "salaryRs": 1500000,
+   "contractRs": 2000000,
+   "recoilerMt": 4000,
+   "recoilerRate": 100,
+   "capexRs": 50000
+  },
+  "savedAt": "2026-12-07T10:00:00Z",
+  "savedBy": "test@example.com"
+ }
+}

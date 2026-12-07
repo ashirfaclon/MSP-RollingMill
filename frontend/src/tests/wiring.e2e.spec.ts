@@ -1229,10 +1229,11 @@ test('HSM condition analytics: as the HSM sheet — actual rate = ERP production
   await dialog.getByRole('button', { name: 'Apply' }).click();
   const main = page.getByRole('main');
   const cards = main.getByRole('region', { name: 'Condition KPIs' });
-  await expect(cards.locator('.rm-card-label:not([aria-hidden="true"] *)')).toHaveText(['Actual rate', 'Output opportunity', 'Specific energy', 'Conversion cost', 'Cost variance', 'Yield material loss', 'Output margin']);
+  // The plant's costing sheet in place of the CA inputs (the user, 7 Dec 2026).
+  await expect(cards.locator('.rm-card-label:not([aria-hidden="true"] *)')).toHaveText(['Actual rate', 'Specific energy', 'Conversion cost', 'Power cost', 'Total expenses']);
   // 1–8 Oct (08:00 → 08:00): ERP PRODUCTION_MT 1,390.43 ÷ 60.46 running hours (billet counter) = 23.00 TPH.
   await expect(cards.locator('.rm-card-value:not([aria-hidden="true"] *)').nth(0)).toHaveText(/^23\.00\s*TPH$/, { timeout: 90_000 });
-  for (const i of [1, 3, 4, 5, 6]) await expect(cards.locator('.rm-card-value:not([aria-hidden="true"] *)').nth(i)).toHaveText(/^NA/);
+  for (const i of [2, 3, 4]) await expect(cards.locator('.rm-card-value:not([aria-hidden="true"] *)').nth(i)).toHaveText(/^NA/);   // no costing for Oct
   // Specific energy: the Electrical HSM → Power Consumption form ÷ ERP production (no EMS meter) — the Visualization card.
   await expect(cards.getByRole('button', { name: 'Specific energy', exact: true }).locator('.rm-card-value')).toHaveText(/^(NA|[\d,.]+)\s*kWh\/MT$/, { timeout: 60_000 });
   // Header: the ERP's most produced size, grade and route NA, running hours.
@@ -1512,7 +1513,7 @@ for (const c of [
 for (const c of [
   { mill: 'rmd', n: 9 },
   { mill: 'lsm', n: 9 },
-  { mill: 'hsm', n: 9 },   // the same nine fields for every mill — the config replaces the Excel sheets
+  // HSM: the plant's costing sheet replaced the CA inputs (the user, 7 Dec 2026) — hsm-costing.e2e.spec.ts.
 ] as const) test(`${c.mill.toUpperCase()} condition analytics: CA inputs — the month's targets and costs, ${c.n} fields; Save needs every field`, async ({ page }) => {
   // The save is caught here: a test run writes nothing to the logbook.
   let posted: { month: string; values: Record<string, number> } | null = null;
