@@ -165,6 +165,64 @@ export interface HsmBearingReport {
 }
 
 /**
+ * GET /api/hsm/hydraulics — HSM Asset Health's power pack and pump house cards (the user, 7 Dec 2026), from two
+ * daily logbook forms built from the plant's sheet (PENDING HSM.xlsx):
+ *   HSM Mechanical → Media System Daily Checklist (MSP/HSM/MECH/02): six hydraulic power packs, each tank oil
+ *     level %, oil temperature °C, system pressure bar, remark;
+ *   HSM Mechanical → Pump House Checklist: twelve pumps' pressure, bar (0–4) — pumps 1, 2, 3, 8, 9, 10 feed the
+ *     mill and are summed; 4, 5, 6, 7, 11, 12 feed the cooling tower, recorded only.
+ */
+export interface HsmPowerPack {
+  /** As the plant's sheet names it: "Roughing HP", "Vertical edger", "Finishing HP 1" … */
+  pack: string;
+  group: 'roughing' | 'finishing';
+  levelPct: number | null;
+  tempC: number | null;
+  pressureBar: number | null;
+  remark: string | null;
+}
+export interface HsmMediaEntry {
+  date: string;
+  checkedBy: string | null;
+  packs: HsmPowerPack[];
+}
+/** A power pack's latest reading of the period, with its date. */
+export type HsmLatestPack = HsmPowerPack & { date: string };
+export interface HsmPump {
+  /** The pump's number on the sheet (1–12). */
+  pump: number;
+  /** Feeds the mill (counts in the sum) — else the cooling tower (recorded only). */
+  toMill: boolean;
+  bar: number | null;
+}
+export interface HsmPumpEntry {
+  date: string;
+  checkedBy: string | null;
+  remarks: string | null;
+  pumps: HsmPump[];
+  /** Σ of the mill pumps' pressure filled in this entry; null when none is filled. */
+  millSumBar: number | null;
+  /** How many of the six mill pumps are filled. */
+  millFilled: number;
+}
+export interface HsmHydraulicsReport {
+  from: string;
+  to: string;
+  forms: { media: string; pumps: string };
+  logbook: { connection: 'up' | 'down'; message: string };
+  /** Each power pack's latest reading in the period (only those with one), in the sheet's order. */
+  latestPacks: HsmLatestPack[];
+  /** Every entry of the period, oldest first. */
+  mediaEntries: HsmMediaEntry[];
+  /** The period's latest pump house entry with a mill pump filled; null when none. */
+  latestPumps: HsmPumpEntry | null;
+  pumpEntries: HsmPumpEntry[];
+  /** The latest date up to `to` with a reading in each form; null when none in the last six months. */
+  lastDate: string | null;
+  lastPumpDate: string | null;
+}
+
+/**
  * GET /api/hsm/heater-power — the logbook's Electrical HSM → Billet Heater Performance & Mill Power (the user,
  * 25 Nov 2026): one entry a day, three blocks of MT / kWh / kWh per MT.
  */

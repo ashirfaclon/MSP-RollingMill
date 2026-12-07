@@ -785,3 +785,25 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   (backend rebuilds on start, back ~06:47:41). One sign-in at 06:47:41 hit the gap and got 502; every other sign-in
   today answered 200. Not a code bug. Possible fix offered (not built): dashboard retries sign-in for ~20 s on 502/503/504
   or no answer before showing the message. Server update settings are IT's (not touched).
+- **7 Dec 2026** — **HSM Asset Health: hydraulic power packs and pump house** (the user, from the plant's
+  `docs/plant-sheets/PENDING HSM.xlsx`, sheets MEDIA CHECKLIST and PUMP HOUSE CHECK LIST). Agreed: four cards —
+  **Lowest tank oil level** (%), **Highest pack oil temp** (°C; the sheet says "lower", the user chose highest:
+  overheating is the risk), **Lowest system pressure** (bar), **Pump house 0–4 bar sum** (pumps 1, 2, 3, 8, 9, 10 —
+  the sheet's SUM; cooling-tower pumps 4, 5, 6, 7, 11, 12 recorded only); oil level in %; once a day; no limits or
+  alerts yet. Each pack card = the lowest / highest over the drive group's packs at their latest reading of the
+  period (Roughing HP, Roughing LP, Vertical Edger = roughing; Finishing LP, HP 1, HP 2 = finishing; Auxiliary: no
+  pack); the pump card = the period's latest entry, whole mill in every group; last-entry fallback as the other
+  cards. A second row of four under the six condition cards. Drill-downs: each pack's readings + remark and each
+  day's figures; each pump (mill / cooling tower) and each day's sum. Backend `modules/hsm/hydraulics.service.ts`,
+  `GET /api/hsm/hydraulics`; fields found by name with spaces / units ignored; "test" in a remark / Checked By left
+  out. Frontend `asset/HsmHydraulics.tsx`. Form config for the logbook builder:
+  `docs/plant-sheets/HSM Hydraulics Form Spec.xlsx` — HSM Mechanical → "Media System Daily Checklist" (26 fields)
+  and "Pump House Checklist" (16 fields). **Connected** the same day after the user built both forms and filed one
+  test entry each: tags `hsm-mechanical/media-system-daily-checklist` and `hsm-mechanical/pump-house-checklist`; the
+  logbook sends fields under their names as typed ("Date", "Roughing HP Tank Oil Level (%)") — the Date read was
+  fixed for that. Read with the test marker ignored (check only): all six packs' level / temp / pressure and all 12
+  pumps read, mill sum 3.2 + 3.4 + 2.9 + 3.1 + 3.3 + 3.6 = 19.5 bar, cooling tower left out. On the dashboard both
+  test entries are left out ("test" in Checked By), so the cards read "No entries recorded yet" until a real day is
+  filed (read live, shows within a minute). Checked: unit hsm-hydraulics.test.ts (5, field names as the real
+  entries); e2e hsm-hydraulics.e2e.spec.ts (2) — real forms: four cards one row at 1366 / 1920 × Today / Current
+  Year, no page scroll, no console errors; mocked filled case: figures, groups, both drill-downs. Committed.

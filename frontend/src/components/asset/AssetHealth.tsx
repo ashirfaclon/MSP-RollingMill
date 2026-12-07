@@ -17,6 +17,9 @@
  *                      (Strip_Mill_DC_Motor_Details.xlsx, the plant, 26 Oct 2026), the mean of the
  *                      group's stands at their latest readings; the drill-down shows amps and %.
  *   Run hours          ERP log sheet NET_RUNNING_HRS over the period (whole mill).
+ *   Second row         hydraulic power packs (lowest tank oil level, highest oil temp, lowest system pressure)
+ *                      and the pump house 0–4 bar sum, from HSM Mechanical's Media System and Pump House daily
+ *                      checklists (the user, 7 Dec 2026) — HsmHydraulics.tsx.
  *   Last inspection    the MID visit date, under the Vibration card. No top bar: the drive group is
  *                      switched in the page header (the user, 31 Oct 2026).
  * The stand name places a reading in its group (RM → roughing, FM → finishing). The drive group is
@@ -35,6 +38,7 @@ import HeaderSlot from '@/components/shell/HeaderSlot';
 import Picker from '@/components/shell/Picker';
 import BearingTrendAll, { hsmBearingPoints } from './BearingTrendAll';
 import { HsmBearingDrawer, HsmOilDrawer, useHsmGearTemps, whereOf } from './HsmGearTemps';
+import { HsmHydraulicsCards, useHsmHydraulics } from './HsmHydraulics';
 import { lastFigure, useLastEntry } from '@/services/lastEntry';
 import Panel from '@/components/Panel';
 import KpiCard from '@/components/visualization/KpiCard';
@@ -118,6 +122,8 @@ export default function AssetHealth() {
   const gear = useHsmGearTemps(gid, dates);
   const [gearOpen, setGearOpen] = useState<'bearing' | 'oil' | null>(null);
   const gearCanOpen = !!gid && !!gear.report;
+  // Hydraulic power packs and pump house, from the two daily checklists (the user, 7 Dec 2026).
+  const hyd = useHsmHydraulics(gid, dates);
 
   return (
     <div className="rm-viz ah">
@@ -170,6 +176,7 @@ export default function AssetHealth() {
           noEntries={!!rateS.data && rateS.dataUrl === rateUrl && runH == null}
           lastEntry={lastFigure(runH, rateLast, (d) => d.totals.erpRunH, (n) => fixed(n, 1))} />
       </section>
+      <HsmHydraulicsCards h={hyd} groups={gid} title={drive} />
 
       <div className="rm-row ah-row--one">
         <Panel title="Condition trends" sub="Every machine, gearbox bearing and motor" className="rm-panel" bodyClass="rm-body ah-trends">

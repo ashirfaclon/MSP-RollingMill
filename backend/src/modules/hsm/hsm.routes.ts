@@ -16,6 +16,7 @@ import { electricalDelays } from './electrical-delays.service';
 import { hsmMillLoad } from './mill-load.service';
 import { hsmBearingTemp } from './bearing-temp.service';
 import { hsmHeaterPower } from './heater-power.service';
+import { hsmHydraulics } from './hydraulics.service';
 import { STAND_METRICS, hsmLive, standTrend, type StandMetric } from './live.service';
 import { yieldComparison } from './yield.service';
 import { runningRate } from './running-rate.service';
@@ -122,6 +123,12 @@ export async function hsmRoutes(app: FastifyInstance) {
   app.get('/bearing-temp', { config: { errorCode: 'hsm_bearing_temp_failed' } }, async (req) => {
     const { from, to } = parseRange(searchParams(req));
     return hsmBearingTemp(loadEnv(), from, to);
+  });
+
+  /** Hydraulic power packs and pump house, from the two daily checklists (the user, 7 Dec 2026). */
+  app.get('/hydraulics', { config: { errorCode: 'hsm_hydraulics_failed' } }, async (req) => {
+    const { from, to } = parseRange(searchParams(req));
+    return hsmHydraulics(loadEnv(), from, to);
   });
 
   /** Finished-strip stock in the FG yard at the end of plant date `to`. */
