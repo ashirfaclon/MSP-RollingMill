@@ -14,14 +14,10 @@ import SourceBox from '@/components/drill/SourceBox';
 import KpiCard from '@/components/visualization/KpiCard';
 import Panel from '@/components/Panel';
 import { fixed } from '@/lib/num';
-import {
-  postJson, rangeUrl, useApi, type FormSaveResult, type HsmCostingKey, type HsmCostingReport, type HsmCostLine, type SavedHsmCosting,
-} from '@/services/hsmApi';
+import { rangeUrl, useApi, type HsmCostingKey, type HsmCostingReport, type HsmCostLine } from '@/services/hsmApi';
+import CostingInputs, { monthName, type CostingFieldGroup } from './CostingInputs';
 import { useSelection } from '@/services/hsmProduction';
-import '@/components/checklist/checklist.css';
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-export const monthName = (m: string) => `${MONTHS[Number(m.slice(5, 7)) - 1]} ${m.slice(0, 4)}`;
 /** "Sep 2026", "Sep 2026, Oct 2026", "Jan 2026, Feb 2026 and 9 more". */
 const list = (ms: string[]) => (ms.length <= 3 ? ms.map(monthName).join(', ') : `${ms.slice(0, 2).map(monthName).join(', ')} and ${ms.length - 2} more`);
 const rs0 = (v: number | null | undefined) => (v == null ? '—' : fixed(v, 0));
@@ -219,7 +215,7 @@ export function HsmCostingDrawer({ open, onClose, c }: { open: boolean; onClose:
 
 /* ---------------------------------------------- Edit costing ---------------------------------------------- */
 
-const FIELDS: { group: string; items: { key: HsmCostingKey; label: string }[] }[] = [
+const FIELDS: CostingFieldGroup<HsmCostingKey>[] = [
   { group: 'Rates · ₹ per MT', items: [
     { key: 'productionRate', label: 'Production' }, { key: 'burningLossRate', label: 'Burning loss' },
     { key: 'missRollRate', label: 'Miss roll' }, { key: 'sideTrimmingRate', label: 'Side trimming' },
@@ -235,83 +231,7 @@ const FIELDS: { group: string; items: { key: HsmCostingKey; label: string }[] }[
     { key: 'contractRs', label: 'Contract workers' }, { key: 'capexRs', label: 'Capex (recoiler units)' },
   ] },
 ];
-const KEYS = FIELDS.flatMap((g) => g.items.map((i) => i.key));
-const thisMonth = () => new Date(Date.now() + 330 * 60_000).toISOString().slice(0, 7);
-const prevMonth = (m: string) => {
-  const y = Number(m.slice(0, 4)), mo = Number(m.slice(5, 7));
-  return mo === 1 ? `${y - 1}-12` : `${y}-${String(mo - 1).padStart(2, '0')}`;
-};
-const r2 = (v: number) => String(Math.round(v * 100) / 100);
-
-function HsmCostingInputs({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const [month, setMonth] = useState(thisMonth);
-  const [values, setValues] = useState<Record<string, string>>({});
-  const url = open ? `/api/forms/hsm/costing?month=${month}` : null;
-  const s = useApi<SavedHsmCosting>(url);
-  const saved = s.data && s.dataUrl === url ? s.data : null;
-  // A month not saved yet opens on the month before's figures — rates rarely change.
-  const prevUrl = open && saved && !saved.saved ? `/api/forms/hsm/costing?month=${prevMonth(month)}` : null;
-  const p = useApi<SavedHsmCosting>(prevUrl);
-  const prev = p.data && p.dataUrl === prevUrl ? p.data : null;
-  const [filledFor, setFilledFor] = useState<string | null>(null);
-  const [from, setFrom] = useState<string | null>(null);
-  const [status, setStatus] = useState<{ kind: 'saving' | 'saved' | 'error'; text: string } | null>(null);
-
-  // Filled once per month, when its figures (or the month before's) arrive — never over what is being typed.
-  const ready = saved && (saved.saved || prev || p.error);
-  if (filledFor !== month && (ready || s.error)) {
-    const src = saved?.saved ? saved : prev?.saved ? prev : null;
-    setValues(Object.fromEntries(KEYS.map((k) => [k, src?.values[k] == null ? '' : r2(src.values[k]!)])));
-    setFrom(!saved?.saved && prev?.saved ? prev.month : null);
-    setFilledFor(month);
-    setStatus(null);
-  }
-
-  const save = async () => {
-    const empty = KEYS.filter((k) => (values[k] ?? '').trim() === '' || !Number.isFinite(Number(values[k])) || Number(values[k]) < 0);
-    if (empty.length) { setStatus({ kind: 'error', text: `Fill every field with a number (0 if none) — ${empty.length} left.` }); return; }
-    setStatus({ kind: 'saving', text: 'Saving…' });
-    try {
-      await postJson<FormSaveResult>('/api/forms/hsm/costing', { month, values: Object.fromEntries(KEYS.map((k) => [k, Number(values[k])])) });
-      setFrom(null);
-      setStatus({ kind: 'saved', text: `Saved for ${monthName(month)}. The costing updates within a minute.` });
-    } catch (e) {
-      setStatus({ kind: 'error', text: (e as Error).message });
-    }
-  };
-
-  return (
-    <DrillDrawer open={open} onClose={onClose} title="HSM · Edit costing" sub="The plant's costing sheet — one month at a time"
-      loading={!!url && !s.data && !s.error} error={s.error} hasData>
-      <div className="ck-form">
-        <div className="ck-grid ck-grid--wide">
-          <label className="ck-f"><span>Month</span>
-            <input type="month" value={month} onChange={(e) => e.target.value && setMonth(e.target.value)} />
-          </label>
-        </div>
-        {from && <p className="v-warn hc-note">Not saved for {monthName(month)} yet — filled from {monthName(from)}. Check and save.</p>}
-        {FIELDS.map((g) => (
-          <section className="ck-group" key={g.group} aria-label={g.group}>
-            <div className="ck-group-head"><h3 className="rm-k">{g.group}</h3></div>
-            <div className="ck-grid ck-grid--wide">
-              {g.items.map((f) => (
-                <label className="ck-f" key={f.key}>
-                  <span>{f.label}</span>
-                  <input type="number" min={0} step="0.01" inputMode="decimal" value={values[f.key] ?? ''}
-                    onChange={(e) => setValues((v) => ({ ...v, [f.key]: e.target.value }))} />
-                </label>
-              ))}
-            </div>
-          </section>
-        ))}
-        <p className="hc-note">Production, burning loss, miss roll, end cut and reject come from the ERP; power MT and kWh from the Billet Heater &amp; Mill Power form.</p>
-        <div className="ck-actions">
-          <button type="button" className="ck-save" onClick={save} disabled={status?.kind === 'saving'}>Save costing</button>
-          {status
-            ? <span role="status" className={status.kind === 'error' ? 'ck-msg-error' : undefined}>{status.text}</span>
-            : <span>{saved?.saved ? `Last saved${saved.savedBy ? ` by ${saved.savedBy}` : ''}${saved.savedAt ? ` · ${saved.savedAt.slice(0, 10)}` : ''}.` : 'Not saved for this month yet.'}</span>}
-        </div>
-      </div>
-    </DrillDrawer>
-  );
-}
+const HsmCostingInputs = ({ open, onClose }: { open: boolean; onClose: () => void }) => (
+  <CostingInputs mill="hsm" open={open} onClose={onClose} fields={FIELDS}
+    note="Production, burning loss, miss roll, end cut and reject come from the ERP; power MT and kWh from the Billet Heater & Mill Power form." />
+);

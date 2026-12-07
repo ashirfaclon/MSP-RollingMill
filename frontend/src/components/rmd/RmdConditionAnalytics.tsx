@@ -11,63 +11,44 @@
  *                      the CR Mill1/2 stands' running status now; finishing = the finishing drives'
  *                      current and speed while running; finished exit = actual rate. Finishing
  *                      opens each drive.
- *   Costing            the month's CA inputs (Edit inputs, logbook CA Inputs) with the figures above
- *                      (CaCosting): output opportunity, conversion cost, cost variance, yield material
- *                      loss, output margin, matched-run performance, costing & impact.
+ *   Costing            the plant's own conversion cost sheet (Conversion_Cost_July26.xlsx; the user,
+ *                      7 Dec 2026) — RmdCosting.tsx: Conversion cost, Power cost, Losses cost (₹/MT), the
+ *                      sheet as a table, Edit costing. It replaced the CA inputs on RMD (Output opportunity,
+ *                      Cost variance, Yield material loss, Output margin, Matched-run, Costing & impact gone).
  *   Online / Offline   (top bar, the user, 13 Nov 2026) production, rate and specific energy of that
- *                      rolling from its ERP entries; costing NA (the CA inputs are for the whole mill).
+ *                      rolling from its ERP entries; costing: the sheet's Online / Offline column.
  */
 import { useState } from 'react';
 import { useRmdProduction } from './RmdProductionDrawer';
 import { lastFigure, useLastEntry } from '@/services/lastEntry';
 import RmdMillMimic from './RmdMillMimic';
-import CaInputs from '@/components/condition/CaInputs';
-import { CaCard, CaCostRows, CaDrawer, CaMatchedRows, useCa } from '@/components/condition/CaCosting';
+import { RmdCostingCards, RmdCostingDrawer, RmdCostingPanel, useRmdCosting } from './RmdCosting';
 import '@/components/plan/plan.css';
-import Panel from '@/components/Panel';
 import KpiCard from '@/components/visualization/KpiCard';
 import SpecificEnergyCard from '@/components/production/SpecificEnergyCard';
 import { fixed } from '@/lib/num';
 import { useSelection } from '@/services/hsmProduction';
-import { useGlobalSel, type RmdModeSel } from '@/state/globalSel';
 import { rangeUrl, useApi, type RmdRunningRateReport } from '@/services/hsmApi';
 import RmdRunningRateDrawer from './RmdRunningRateDrawer';
 import '@/components/visualization/visualization.css';
 import './rmd.css';
 import '@/components/asset/asset.css';
 
-const CA_SOURCES: [string, string][] = [
-  ['Production', 'ERP Production Log Sheet · PRODUCT_PRIME_SLENGTH_MT (Prime + SL), INPUT_MT, mass yield'],
-  ['Running hours', 'ERP Production Log Sheet · ACTUAL_RUNNING_HRS, single-stand time (MILL_SINGLE_STAND) at half'],
-  ['Power', 'Logbook TMT Electrical Department → Power Reading VCB 1 / 2 / 3'],
-];
-/** Online / Offline: that rolling's ERP entries only; the CA inputs are for the whole mill, so no costing (the user, 13 Nov 2026). */
-const caSourcesOf = (mode: RmdModeSel): [string, string][] => (mode === 'all' ? CA_SOURCES : [
-  ['Rolling', `${mode === 'online' ? 'Online · TRAN_COLUMN_NAME1 = RO001' : 'Offline · TRAN_COLUMN_NAME1 = RO002'}`],
-  ['Production', 'ERP Production Log Sheet · PRODUCT_PRIME_SLENGTH_MT (Prime + SL), INPUT_MT, mass yield'],
-  ['Running hours', 'ERP Production Log Sheet · ACTUAL_RUNNING_HRS, single-stand time (MILL_SINGLE_STAND) at half'],
-  ['Power', 'ERP Production Log Sheet · TOTAL_POWER_CONSUMPTION'],
-  ['Costing', 'The CA inputs are for the whole mill: shown under Both only'],
-]);
-
 export default function RmdConditionAnalytics() {
   const { dates } = useSelection();
-  const { rmdMode } = useGlobalSel();
   const rateUrl = rangeUrl('/api/rmd/running-rate', dates ? { ...dates, grain: 'day' } : null);
   const rateS = useApi<RmdRunningRateReport>(rateUrl);
   const rate = rateS.data && rateS.dataUrl === rateUrl ? rateS.data.totals : null;
   /* No rate in the period (production not booked yet): the last day the ERP has (the user, 30 Oct 2026). */
   const erpLast = useRmdProduction(dates).data?.erp.lastDate;
   const rateLast = useLastEntry<RmdRunningRateReport>('/api/rmd/running-rate', !!rate && rate.rateTph == null, erpLast, dates?.from, 'grain=day');
-  const [open, setOpen] = useState<'rate' | 'ca' | null>(null);
-  const ca = useCa('rmd');
-  const openCa = () => setOpen('ca');
-  const [inputsOpen, setInputsOpen] = useState(false);
+  const [open, setOpen] = useState<'rate' | 'cost' | null>(null);
+  const cost = useRmdCosting();
 
 
   return (
     <div className="rm-viz">
-      <section className="rm-strip" aria-label="Condition KPIs">
+      <section className="rm-strip ah-strip ah-strip--five" aria-label="Condition KPIs">
         <KpiCard
           label="Actual rate"
           value={rate?.rateTph == null ? 'NA' : fixed(rate.rateTph, 2)}
@@ -80,27 +61,17 @@ export default function RmdConditionAnalytics() {
           onOpen={() => setOpen('rate')}
           openLabel="TPH (delivery rate) per day"
         />
-        <CaCard id="opportunity" ca={ca} onOpen={openCa} />
         <SpecificEnergyCard mill="rmd" />
-        <CaCard id="conversion" ca={ca} onOpen={openCa} />
-        <CaCard id="variance" ca={ca} onOpen={openCa} />
-        <CaCard id="yieldLoss" ca={ca} onOpen={openCa} />
-        <CaCard id="margin" ca={ca} onOpen={openCa} />
+        <RmdCostingCards c={cost} onOpen={() => setOpen('cost')} />
       </section>
 
-      <div className="rm-row">
-        <Panel title="Matched-run performance" className="rm-panel" bodyClass="rm-body ah-list ah-list--top">
-          <CaMatchedRows ca={ca} />
-        </Panel>
-        <Panel title="Costing & impact" className="rm-panel" bodyClass="rm-body ah-list ah-list--top" right={<button type="button" className="rm-plan-edit" aria-haspopup="dialog" onClick={() => setInputsOpen(true)} title="Targets and costs for the month">Edit inputs</button>}>
-          {/* No repeats of the Conversion cost, Cost variance and Output margin cards (the user, 28 Oct 2026). */}
-          <CaCostRows ca={ca} />
-        </Panel>
+      {/* The plant's costing sheet in place of Matched-run and Costing & impact (the user, 7 Dec 2026). */}
+      <div className="rm-row ah-row--one">
+        <RmdCostingPanel c={cost} />
       </div>
 
       <RmdRunningRateDrawer open={open === 'rate'} onClose={() => setOpen(null)} />
-      <CaDrawer open={open === 'ca'} onClose={() => setOpen(null)} mill="rmd" ca={ca} sources={caSourcesOf(rmdMode)} />
-      <CaInputs mill={'rmd'} open={inputsOpen} onClose={() => setInputsOpen(false)} />
+      <RmdCostingDrawer open={open === 'cost'} onClose={() => setOpen(null)} c={cost} />
       {/* The mill mimic — the same twin as Visualization — at the bottom of the page (the user, 30 Oct 2026). */}
       <RmdMillMimic />
     </div>

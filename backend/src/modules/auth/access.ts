@@ -74,7 +74,7 @@ export function millOfPath(url: string): MillId | null {
   if (['mid', 'pm', 'ca', 'settings', 'alerts'].includes(seg[1] ?? '') && isMill(seg[2])) return seg[2];
   if (seg[1] === 'forms') {
     if ((seg[2] === 'plan' || seg[2] === 'ca') && isMill(seg[3])) return seg[3];
-    if (seg[2] === 'hsm') return 'hsm';
+    if (seg[2] === 'hsm' || seg[2] === 'rmd') return seg[2];   // HSM checklists; HSM / RMD costing
     if (seg[2] === 'equipment') return (seg[3] ?? '').startsWith('rmd') ? 'rmd' : (seg[3] ?? '').startsWith('hsm') ? 'hsm' : null;
   }
   return null;

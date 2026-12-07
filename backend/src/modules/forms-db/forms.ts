@@ -17,6 +17,8 @@ export const CA_FORM: Record<ConfigMill, string> = {
 };
 /** HSM costing — the plant's conversion cost sheet, one entry per month, written only by the dashboard (7 Dec 2026). */
 export const HSM_COSTING_FORM = 'ca-inputs__hsm-costing';
+/** RMD costing — the plant's conversion cost sheet, one entry per month, written only by the dashboard (7 Dec 2026). */
+export const RMD_COSTING_FORM = 'ca-inputs__rmd-costing';
 export const VARIANCE_FORM = 'hsm-checklists__production-variance-checklist';
 export const SETUP_FORM = 'hsm-checklists__shift-setup-checklist';
 /** Read only — MID fills them. */

@@ -14,6 +14,7 @@ import { rmdMillSpeed } from './mill-speed.service';
 import { rmdChemistry } from './chemistry.service';
 import { rmdRunningRate } from './running-rate.service';
 import { rmdProduction } from './production.service';
+import { rmdCosting } from './costing.service';
 import { rmdStock } from './stock.service';
 import { rmdPlan } from './plan.service';
 import { savedPlanDays, type SavedPlanDay } from '../forms-db/plan.store';
@@ -111,6 +112,12 @@ export async function rmdRoutes(app: FastifyInstance) {
   });
 
   /** Production and losses: the ERP Production Log Sheet (FA-SKJ), per date / week / month. */
+  /** Costing: the plant's conversion cost sheet — Online, Offline and both columns, month by month (the user, 7 Dec 2026). */
+  app.get('/costing', { config: { errorCode: 'rmd_costing_failed' } }, async (req) => {
+    const { from, to } = parseRange(searchParams(req));
+    return rmdCosting(loadEnv(), from, to);
+  });
+
   app.get('/production', { config: { errorCode: 'rmd_production_failed' } }, async (req) => {
     const q = searchParams(req);
     const { from, to } = parseRange(q);

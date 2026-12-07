@@ -1,0 +1,1172 @@
+{
+ "note": "Made-up figures for the e2e test — not the plant's costing.",
+ "report": {
+  "from": "2026-07-01",
+  "to": "2026-07-31",
+  "missing": [],
+  "columns": {
+   "online": {
+    "billetMt": 8300,
+    "productionMt": 8000,
+    "lines": [
+     {
+      "key": "missRoll",
+      "label": "Miss roll",
+      "group": "loss",
+      "source": "erp",
+      "rate": 6000,
+      "qty": 40,
+      "rs": 240000,
+      "rsPerMt": 30,
+      "pct": 0.48192771084337355
+     },
+     {
+      "key": "endCut",
+      "label": "End cut",
+      "group": "loss",
+      "source": "erp",
+      "rate": 6000,
+      "qty": 120,
+      "rs": 720000,
+      "rsPerMt": 90,
+      "pct": 1.4457831325301205
+     },
+     {
+      "key": "chipOff",
+      "label": "Chip off",
+      "group": "loss",
+      "source": "erp",
+      "rate": 6000,
+      "qty": 40,
+      "rs": 240000,
+      "rsPerMt": 30,
+      "pct": 0.48192771084337355
+     },
+     {
+      "key": "burningLoss",
+      "label": "Burning loss",
+      "group": "loss",
+      "source": "erp",
+      "rate": 30000,
+      "qty": 80,
+      "rs": 2400000,
+      "rsPerMt": 300,
+      "pct": 0.9638554216867471
+     },
+     {
+      "key": "shortLength",
+      "label": "Short length",
+      "group": "loss",
+      "source": "erp",
+      "rate": 3000,
+      "qty": 60,
+      "rs": 180000,
+      "rsPerMt": 22.5,
+      "pct": 0.7228915662650602
+     },
+     {
+      "key": "power",
+      "label": "Power consumption",
+      "group": "power",
+      "source": "typed",
+      "rate": 6,
+      "qty": 800000,
+      "rs": 4800000,
+      "rsPerMt": 600,
+      "kwhPerMt": 100
+     },
+     {
+      "key": "roll",
+      "label": "Roll consumption",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 800000,
+      "rsPerMt": 100
+     },
+     {
+      "key": "store",
+      "label": "Store consumption",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 1600000,
+      "rsPerMt": 200
+     },
+     {
+      "key": "branding",
+      "label": "Branding",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 400000,
+      "rsPerMt": 50
+     },
+     {
+      "key": "salary",
+      "label": "Salary",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 4000000,
+      "rsPerMt": 500
+     },
+     {
+      "key": "contractor",
+      "label": "Contractor cost",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 1200000,
+      "rsPerMt": 150
+     },
+     {
+      "key": "loading",
+      "label": "Loading contractor cost",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 200000,
+      "rsPerMt": 25
+     },
+     {
+      "key": "coal",
+      "label": "Coal consumption",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 0,
+      "rsPerMt": 0
+     },
+     {
+      "key": "pci",
+      "label": "PCI cost",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 0,
+      "rsPerMt": 0
+     },
+     {
+      "key": "reheating",
+      "label": "Re-heating furnace",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 0,
+      "rsPerMt": 0
+     },
+     {
+      "key": "salesCommission",
+      "label": "Sales commission / Bandhan",
+      "group": "other",
+      "source": "typed",
+      "rate": 400,
+      "qty": null,
+      "rs": 3200000,
+      "rsPerMt": 400
+     }
+    ],
+    "totals": {
+     "lossRs": 3780000,
+     "lossPerMt": 472.5,
+     "powerKwh": 800000,
+     "powerKwhPerMt": 100,
+     "powerRs": 4800000,
+     "powerPerMt": 600,
+     "otherRs": 11400000,
+     "otherPerMt": 1425,
+     "conversionRs": 19980000,
+     "conversionPerMt": 2497.5
+    }
+   },
+   "offline": {
+    "billetMt": 2100,
+    "productionMt": 2000,
+    "lines": [
+     {
+      "key": "missRoll",
+      "label": "Miss roll",
+      "group": "loss",
+      "source": "erp",
+      "rate": 5000,
+      "qty": 10,
+      "rs": 50000,
+      "rsPerMt": 25,
+      "pct": 0.4761904761904762
+     },
+     {
+      "key": "endCut",
+      "label": "End cut",
+      "group": "loss",
+      "source": "erp",
+      "rate": 5000,
+      "qty": 30,
+      "rs": 150000,
+      "rsPerMt": 75,
+      "pct": 1.4285714285714286
+     },
+     {
+      "key": "chipOff",
+      "label": "Chip off",
+      "group": "loss",
+      "source": "erp",
+      "rate": 5000,
+      "qty": 0,
+      "rs": 0,
+      "rsPerMt": 0,
+      "pct": 0
+     },
+     {
+      "key": "burningLoss",
+      "label": "Burning loss",
+      "group": "loss",
+      "source": "erp",
+      "rate": 32000,
+      "qty": 40,
+      "rs": 1280000,
+      "rsPerMt": 640,
+      "pct": 1.9047619047619049
+     },
+     {
+      "key": "shortLength",
+      "label": "Short length",
+      "group": "loss",
+      "source": "erp",
+      "rate": 2500,
+      "qty": 20,
+      "rs": 50000,
+      "rsPerMt": 25,
+      "pct": 0.9523809523809524
+     },
+     {
+      "key": "power",
+      "label": "Power consumption",
+      "group": "power",
+      "source": "typed",
+      "rate": 6,
+      "qty": 240000,
+      "rs": 1440000,
+      "rsPerMt": 720,
+      "kwhPerMt": 120
+     },
+     {
+      "key": "roll",
+      "label": "Roll consumption",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 200000,
+      "rsPerMt": 100
+     },
+     {
+      "key": "store",
+      "label": "Store consumption",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 400000,
+      "rsPerMt": 200
+     },
+     {
+      "key": "branding",
+      "label": "Branding",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 100000,
+      "rsPerMt": 50
+     },
+     {
+      "key": "salary",
+      "label": "Salary",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 0,
+      "rsPerMt": 0
+     },
+     {
+      "key": "contractor",
+      "label": "Contractor cost",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 300000,
+      "rsPerMt": 150
+     },
+     {
+      "key": "loading",
+      "label": "Loading contractor cost",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 50000,
+      "rsPerMt": 25
+     },
+     {
+      "key": "coal",
+      "label": "Coal consumption",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 1000000,
+      "rsPerMt": 500
+     },
+     {
+      "key": "pci",
+      "label": "PCI cost",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 100000,
+      "rsPerMt": 50
+     },
+     {
+      "key": "reheating",
+      "label": "Re-heating furnace",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 200000,
+      "rsPerMt": 100
+     },
+     {
+      "key": "salesCommission",
+      "label": "Sales commission / Bandhan",
+      "group": "other",
+      "source": "typed",
+      "rate": 400,
+      "qty": null,
+      "rs": 800000,
+      "rsPerMt": 400
+     }
+    ],
+    "totals": {
+     "lossRs": 1530000,
+     "lossPerMt": 765,
+     "powerKwh": 240000,
+     "powerKwhPerMt": 120,
+     "powerRs": 1440000,
+     "powerPerMt": 720,
+     "otherRs": 3150000,
+     "otherPerMt": 1575,
+     "conversionRs": 6120000,
+     "conversionPerMt": 3060
+    }
+   },
+   "all": {
+    "billetMt": 10400,
+    "productionMt": 10000,
+    "lines": [
+     {
+      "key": "missRoll",
+      "label": "Miss roll",
+      "group": "loss",
+      "source": "erp",
+      "rate": 5800,
+      "qty": 50,
+      "rs": 290000,
+      "rsPerMt": 29,
+      "pct": 0.4807692307692308
+     },
+     {
+      "key": "endCut",
+      "label": "End cut",
+      "group": "loss",
+      "source": "erp",
+      "rate": 5800,
+      "qty": 150,
+      "rs": 870000,
+      "rsPerMt": 87,
+      "pct": 1.4423076923076923
+     },
+     {
+      "key": "chipOff",
+      "label": "Chip off",
+      "group": "loss",
+      "source": "erp",
+      "rate": 6000,
+      "qty": 40,
+      "rs": 240000,
+      "rsPerMt": 24,
+      "pct": 0.38461538461538464
+     },
+     {
+      "key": "burningLoss",
+      "label": "Burning loss",
+      "group": "loss",
+      "source": "erp",
+      "rate": 30666.666666666668,
+      "qty": 120,
+      "rs": 3680000,
+      "rsPerMt": 368,
+      "pct": 1.153846153846154
+     },
+     {
+      "key": "shortLength",
+      "label": "Short length",
+      "group": "loss",
+      "source": "erp",
+      "rate": 2875,
+      "qty": 80,
+      "rs": 230000,
+      "rsPerMt": 23,
+      "pct": 0.7692307692307693
+     },
+     {
+      "key": "power",
+      "label": "Power consumption",
+      "group": "power",
+      "source": "typed",
+      "rate": 6,
+      "qty": 1040000,
+      "rs": 6240000,
+      "rsPerMt": 624,
+      "kwhPerMt": 104
+     },
+     {
+      "key": "roll",
+      "label": "Roll consumption",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 1000000,
+      "rsPerMt": 100
+     },
+     {
+      "key": "store",
+      "label": "Store consumption",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 2000000,
+      "rsPerMt": 200
+     },
+     {
+      "key": "branding",
+      "label": "Branding",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 500000,
+      "rsPerMt": 50
+     },
+     {
+      "key": "salary",
+      "label": "Salary",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 4000000,
+      "rsPerMt": 400
+     },
+     {
+      "key": "contractor",
+      "label": "Contractor cost",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 1500000,
+      "rsPerMt": 150
+     },
+     {
+      "key": "loading",
+      "label": "Loading contractor cost",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 250000,
+      "rsPerMt": 25
+     },
+     {
+      "key": "coal",
+      "label": "Coal consumption",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 1000000,
+      "rsPerMt": 100
+     },
+     {
+      "key": "pci",
+      "label": "PCI cost",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 100000,
+      "rsPerMt": 10
+     },
+     {
+      "key": "reheating",
+      "label": "Re-heating furnace",
+      "group": "other",
+      "source": "typed",
+      "rate": null,
+      "qty": null,
+      "rs": 200000,
+      "rsPerMt": 20
+     },
+     {
+      "key": "salesCommission",
+      "label": "Sales commission / Bandhan",
+      "group": "other",
+      "source": "typed",
+      "rate": 400,
+      "qty": null,
+      "rs": 4000000,
+      "rsPerMt": 400
+     }
+    ],
+    "totals": {
+     "lossRs": 5310000,
+     "lossPerMt": 531,
+     "powerKwh": 1040000,
+     "powerKwhPerMt": 104,
+     "powerRs": 6240000,
+     "powerPerMt": 624,
+     "otherRs": 14550000,
+     "otherPerMt": 1455,
+     "conversionRs": 26100000,
+     "conversionPerMt": 2610
+    }
+   }
+  },
+  "months": [
+   {
+    "month": "2026-07",
+    "from": "2026-07-01",
+    "to": "2026-07-31",
+    "share": 1,
+    "inputs": {
+     "scrapRateOnline": 6000,
+     "burningLossRateOnline": 30000,
+     "shortLengthRateOnline": 3000,
+     "scrapRateOffline": 5000,
+     "burningLossRateOffline": 32000,
+     "shortLengthRateOffline": 2500,
+     "powerRate": 6,
+     "kwhPerMtOnline": 100,
+     "kwhPerMtOffline": 120,
+     "rollRs": 1000000,
+     "storeRs": 2000000,
+     "brandingRs": 500000,
+     "contractorRs": 1500000,
+     "loadingContractorRs": 250000,
+     "salaryRs": 4000000,
+     "coalRs": 1000000,
+     "pciRs": 100000,
+     "reheatingRs": 200000,
+     "salesCommissionPerMt": 400
+    },
+    "columns": {
+     "online": {
+      "billetMt": 8300,
+      "productionMt": 8000,
+      "lines": [
+       {
+        "key": "missRoll",
+        "label": "Miss roll",
+        "group": "loss",
+        "source": "erp",
+        "rate": 6000,
+        "qty": 40,
+        "rs": 240000,
+        "rsPerMt": 30,
+        "pct": 0.48192771084337355
+       },
+       {
+        "key": "endCut",
+        "label": "End cut",
+        "group": "loss",
+        "source": "erp",
+        "rate": 6000,
+        "qty": 120,
+        "rs": 720000,
+        "rsPerMt": 90,
+        "pct": 1.4457831325301205
+       },
+       {
+        "key": "chipOff",
+        "label": "Chip off",
+        "group": "loss",
+        "source": "erp",
+        "rate": 6000,
+        "qty": 40,
+        "rs": 240000,
+        "rsPerMt": 30,
+        "pct": 0.48192771084337355
+       },
+       {
+        "key": "burningLoss",
+        "label": "Burning loss",
+        "group": "loss",
+        "source": "erp",
+        "rate": 30000,
+        "qty": 80,
+        "rs": 2400000,
+        "rsPerMt": 300,
+        "pct": 0.9638554216867471
+       },
+       {
+        "key": "shortLength",
+        "label": "Short length",
+        "group": "loss",
+        "source": "erp",
+        "rate": 3000,
+        "qty": 60,
+        "rs": 180000,
+        "rsPerMt": 22.5,
+        "pct": 0.7228915662650602
+       },
+       {
+        "key": "power",
+        "label": "Power consumption",
+        "group": "power",
+        "source": "typed",
+        "rate": 6,
+        "qty": 800000,
+        "rs": 4800000,
+        "rsPerMt": 600,
+        "kwhPerMt": 100
+       },
+       {
+        "key": "roll",
+        "label": "Roll consumption",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 800000,
+        "rsPerMt": 100
+       },
+       {
+        "key": "store",
+        "label": "Store consumption",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 1600000,
+        "rsPerMt": 200
+       },
+       {
+        "key": "branding",
+        "label": "Branding",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 400000,
+        "rsPerMt": 50
+       },
+       {
+        "key": "salary",
+        "label": "Salary",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 4000000,
+        "rsPerMt": 500
+       },
+       {
+        "key": "contractor",
+        "label": "Contractor cost",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 1200000,
+        "rsPerMt": 150
+       },
+       {
+        "key": "loading",
+        "label": "Loading contractor cost",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 200000,
+        "rsPerMt": 25
+       },
+       {
+        "key": "coal",
+        "label": "Coal consumption",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 0,
+        "rsPerMt": 0
+       },
+       {
+        "key": "pci",
+        "label": "PCI cost",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 0,
+        "rsPerMt": 0
+       },
+       {
+        "key": "reheating",
+        "label": "Re-heating furnace",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 0,
+        "rsPerMt": 0
+       },
+       {
+        "key": "salesCommission",
+        "label": "Sales commission / Bandhan",
+        "group": "other",
+        "source": "typed",
+        "rate": 400,
+        "qty": null,
+        "rs": 3200000,
+        "rsPerMt": 400
+       }
+      ],
+      "totals": {
+       "lossRs": 3780000,
+       "lossPerMt": 472.5,
+       "powerKwh": 800000,
+       "powerKwhPerMt": 100,
+       "powerRs": 4800000,
+       "powerPerMt": 600,
+       "otherRs": 11400000,
+       "otherPerMt": 1425,
+       "conversionRs": 19980000,
+       "conversionPerMt": 2497.5
+      }
+     },
+     "offline": {
+      "billetMt": 2100,
+      "productionMt": 2000,
+      "lines": [
+       {
+        "key": "missRoll",
+        "label": "Miss roll",
+        "group": "loss",
+        "source": "erp",
+        "rate": 5000,
+        "qty": 10,
+        "rs": 50000,
+        "rsPerMt": 25,
+        "pct": 0.4761904761904762
+       },
+       {
+        "key": "endCut",
+        "label": "End cut",
+        "group": "loss",
+        "source": "erp",
+        "rate": 5000,
+        "qty": 30,
+        "rs": 150000,
+        "rsPerMt": 75,
+        "pct": 1.4285714285714286
+       },
+       {
+        "key": "chipOff",
+        "label": "Chip off",
+        "group": "loss",
+        "source": "erp",
+        "rate": 5000,
+        "qty": 0,
+        "rs": 0,
+        "rsPerMt": 0,
+        "pct": 0
+       },
+       {
+        "key": "burningLoss",
+        "label": "Burning loss",
+        "group": "loss",
+        "source": "erp",
+        "rate": 32000,
+        "qty": 40,
+        "rs": 1280000,
+        "rsPerMt": 640,
+        "pct": 1.9047619047619049
+       },
+       {
+        "key": "shortLength",
+        "label": "Short length",
+        "group": "loss",
+        "source": "erp",
+        "rate": 2500,
+        "qty": 20,
+        "rs": 50000,
+        "rsPerMt": 25,
+        "pct": 0.9523809523809524
+       },
+       {
+        "key": "power",
+        "label": "Power consumption",
+        "group": "power",
+        "source": "typed",
+        "rate": 6,
+        "qty": 240000,
+        "rs": 1440000,
+        "rsPerMt": 720,
+        "kwhPerMt": 120
+       },
+       {
+        "key": "roll",
+        "label": "Roll consumption",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 200000,
+        "rsPerMt": 100
+       },
+       {
+        "key": "store",
+        "label": "Store consumption",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 400000,
+        "rsPerMt": 200
+       },
+       {
+        "key": "branding",
+        "label": "Branding",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 100000,
+        "rsPerMt": 50
+       },
+       {
+        "key": "salary",
+        "label": "Salary",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 0,
+        "rsPerMt": 0
+       },
+       {
+        "key": "contractor",
+        "label": "Contractor cost",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 300000,
+        "rsPerMt": 150
+       },
+       {
+        "key": "loading",
+        "label": "Loading contractor cost",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 50000,
+        "rsPerMt": 25
+       },
+       {
+        "key": "coal",
+        "label": "Coal consumption",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 1000000,
+        "rsPerMt": 500
+       },
+       {
+        "key": "pci",
+        "label": "PCI cost",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 100000,
+        "rsPerMt": 50
+       },
+       {
+        "key": "reheating",
+        "label": "Re-heating furnace",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 200000,
+        "rsPerMt": 100
+       },
+       {
+        "key": "salesCommission",
+        "label": "Sales commission / Bandhan",
+        "group": "other",
+        "source": "typed",
+        "rate": 400,
+        "qty": null,
+        "rs": 800000,
+        "rsPerMt": 400
+       }
+      ],
+      "totals": {
+       "lossRs": 1530000,
+       "lossPerMt": 765,
+       "powerKwh": 240000,
+       "powerKwhPerMt": 120,
+       "powerRs": 1440000,
+       "powerPerMt": 720,
+       "otherRs": 3150000,
+       "otherPerMt": 1575,
+       "conversionRs": 6120000,
+       "conversionPerMt": 3060
+      }
+     },
+     "all": {
+      "billetMt": 10400,
+      "productionMt": 10000,
+      "lines": [
+       {
+        "key": "missRoll",
+        "label": "Miss roll",
+        "group": "loss",
+        "source": "erp",
+        "rate": 5800,
+        "qty": 50,
+        "rs": 290000,
+        "rsPerMt": 29,
+        "pct": 0.4807692307692308
+       },
+       {
+        "key": "endCut",
+        "label": "End cut",
+        "group": "loss",
+        "source": "erp",
+        "rate": 5800,
+        "qty": 150,
+        "rs": 870000,
+        "rsPerMt": 87,
+        "pct": 1.4423076923076923
+       },
+       {
+        "key": "chipOff",
+        "label": "Chip off",
+        "group": "loss",
+        "source": "erp",
+        "rate": 6000,
+        "qty": 40,
+        "rs": 240000,
+        "rsPerMt": 24,
+        "pct": 0.38461538461538464
+       },
+       {
+        "key": "burningLoss",
+        "label": "Burning loss",
+        "group": "loss",
+        "source": "erp",
+        "rate": 30666.666666666668,
+        "qty": 120,
+        "rs": 3680000,
+        "rsPerMt": 368,
+        "pct": 1.153846153846154
+       },
+       {
+        "key": "shortLength",
+        "label": "Short length",
+        "group": "loss",
+        "source": "erp",
+        "rate": 2875,
+        "qty": 80,
+        "rs": 230000,
+        "rsPerMt": 23,
+        "pct": 0.7692307692307693
+       },
+       {
+        "key": "power",
+        "label": "Power consumption",
+        "group": "power",
+        "source": "typed",
+        "rate": 6,
+        "qty": 1040000,
+        "rs": 6240000,
+        "rsPerMt": 624,
+        "kwhPerMt": 104
+       },
+       {
+        "key": "roll",
+        "label": "Roll consumption",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 1000000,
+        "rsPerMt": 100
+       },
+       {
+        "key": "store",
+        "label": "Store consumption",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 2000000,
+        "rsPerMt": 200
+       },
+       {
+        "key": "branding",
+        "label": "Branding",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 500000,
+        "rsPerMt": 50
+       },
+       {
+        "key": "salary",
+        "label": "Salary",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 4000000,
+        "rsPerMt": 400
+       },
+       {
+        "key": "contractor",
+        "label": "Contractor cost",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 1500000,
+        "rsPerMt": 150
+       },
+       {
+        "key": "loading",
+        "label": "Loading contractor cost",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 250000,
+        "rsPerMt": 25
+       },
+       {
+        "key": "coal",
+        "label": "Coal consumption",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 1000000,
+        "rsPerMt": 100
+       },
+       {
+        "key": "pci",
+        "label": "PCI cost",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 100000,
+        "rsPerMt": 10
+       },
+       {
+        "key": "reheating",
+        "label": "Re-heating furnace",
+        "group": "other",
+        "source": "typed",
+        "rate": null,
+        "qty": null,
+        "rs": 200000,
+        "rsPerMt": 20
+       },
+       {
+        "key": "salesCommission",
+        "label": "Sales commission / Bandhan",
+        "group": "other",
+        "source": "typed",
+        "rate": 400,
+        "qty": null,
+        "rs": 4000000,
+        "rsPerMt": 400
+       }
+      ],
+      "totals": {
+       "lossRs": 5310000,
+       "lossPerMt": 531,
+       "powerKwh": 1040000,
+       "powerKwhPerMt": 104,
+       "powerRs": 6240000,
+       "powerPerMt": 624,
+       "otherRs": 14550000,
+       "otherPerMt": 1455,
+       "conversionRs": 26100000,
+       "conversionPerMt": 2610
+      }
+     }
+    }
+   }
+  ]
+ },
+ "saved": {
+  "month": "2026-07",
+  "saved": true,
+  "values": {
+   "scrapRateOnline": 6000,
+   "burningLossRateOnline": 30000,
+   "shortLengthRateOnline": 3000,
+   "scrapRateOffline": 5000,
+   "burningLossRateOffline": 32000,
+   "shortLengthRateOffline": 2500,
+   "powerRate": 6,
+   "kwhPerMtOnline": 100,
+   "kwhPerMtOffline": 120,
+   "rollRs": 1000000,
+   "storeRs": 2000000,
+   "brandingRs": 500000,
+   "contractorRs": 1500000,
+   "loadingContractorRs": 250000,
+   "salaryRs": 4000000,
+   "coalRs": 1000000,
+   "pciRs": 100000,
+   "reheatingRs": 200000,
+   "salesCommissionPerMt": 400
+  },
+  "savedAt": "2026-12-07T10:00:00Z",
+  "savedBy": "test@example.com"
+ }
+}

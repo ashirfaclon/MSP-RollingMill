@@ -1183,11 +1183,12 @@ test('RMD condition analytics: actual rate and specific energy live, the mimic f
   await dialog.getByRole('button', { name: 'Apply' }).click();
   const main = page.getByRole('main');
   const cards = main.getByRole('region', { name: 'Condition KPIs' });
-  await expect(cards.locator('.rm-card-label:not([aria-hidden="true"] *)')).toHaveText([/^Actual rate/, /^Output opportunity/, /^Specific energy/, /^Conversion cost/, /^Cost variance/, /^Yield material loss/, /^Output margin/]);
+  // The plant's costing sheet in place of the CA inputs (the user, 7 Dec 2026).
+  await expect(cards.locator('.rm-card-label:not([aria-hidden="true"] *)')).toHaveText([/^Actual rate/, /^Specific energy/, /^Conversion cost/, /^Power cost/, /^Losses cost/]);
   // Actual rate = the Visualization running rate (Prime + SL ÷ billet-counter running hours): 16 Oct (09:00 → 09:00) 257.07 MT ÷ 15.6 h = 16.48 TPH.
   await expect(cards.getByRole('button', { name: 'Actual rate', exact: true }).locator('.rm-card-value')).toHaveText(/^16\.48\s*TPH$/, { timeout: 90_000 });
-  for (const i of [1, 3, 4, 5, 6]) await expect(cards.locator('.rm-card-value:not([aria-hidden="true"] *)').nth(i)).toHaveText(/^NA/);
-  for (const t of ['Matched-run performance', 'Costing & impact']) await expect(main.locator('section.panel', { hasText: t }).first()).toBeVisible();
+  for (const i of [2, 3, 4]) await expect(cards.locator('.rm-card-value:not([aria-hidden="true"] *)').nth(i)).toHaveText(/^NA/);   // no costing for Oct
+  await expect(main.getByRole('table', { name: 'RMD conversion cost sheet' })).toBeVisible();
 
   // The mill mimic: the same twin as Visualization, at the bottom of the page (the user, 30 Oct 2026).
   await expect(main.getByRole('img', { name: /^RMD mill:/ })).toBeVisible({ timeout: 60_000 });
@@ -1511,7 +1512,7 @@ for (const c of [
 });
 
 for (const c of [
-  { mill: 'rmd', n: 9 },
+  // RMD: the plant's costing sheet replaced the CA inputs (the user, 7 Dec 2026) — rmd-costing.e2e.spec.ts.
   { mill: 'lsm', n: 9 },
   // HSM: the plant's costing sheet replaced the CA inputs (the user, 7 Dec 2026) — hsm-costing.e2e.spec.ts.
 ] as const) test(`${c.mill.toUpperCase()} condition analytics: CA inputs — the month's targets and costs, ${c.n} fields; Save needs every field`, async ({ page }) => {
@@ -1544,7 +1545,7 @@ for (const c of [
   expect(Object.values(posted!.values).sort((a, b) => a - b)).toEqual(Array.from({ length: c.n }, (_, i) => 10 + i));
 });
 
-test('RMD condition analytics: with the month\'s CA inputs saved, the costing cards and rows show the figures (the CA report caught here)', async ({ page }) => {
+test('LSM condition analytics: with the month\'s CA inputs saved, the costing cards and rows show the figures (the CA report caught here; RMD moved to its costing sheet, 7 Dec 2026)', async ({ page }) => {
   const inputs = {
     benchmarkRateTph: 30, benchmarkKwhPerMt: 100, standardYieldPct: 96, tariffActual: 6, tariffStandard: 5,
     otherConversionActualRs: 310000, otherConversionStandard: 500, netMaterialPerMt: 40000, contributionPerMt: 1200,
@@ -1555,11 +1556,11 @@ test('RMD condition analytics: with the month\'s CA inputs saved, the costing ca
     variance: { tariffRs: 275000, energyRs: 125000, otherRs: -1150000, totalRs: -750000 },
     yieldLossRs: 1040000, marginRs: 600000, otherActualPerMt: 40,
   };
-  await page.route('**/api/ca/rmd?*', (route) => route.fulfill({ json: {
-    mill: 'rmd', from: '2026-10-01', to: '2026-10-10', missing: [], inputs, actual, kpis,
+  await page.route('**/api/ca/lsm?*', (route) => route.fulfill({ json: {
+    mill: 'lsm', from: '2026-10-01', to: '2026-10-10', missing: [], inputs, actual, kpis,
     months: [{ month: '2026-10', from: '2026-10-01', to: '2026-10-10', share: 10 / 31, inputs, actual, kpis }],
   } }));
-  await page.goto('/rmd/condition-analytics');
+  await page.goto('/lsm/condition-analytics');
   const main = page.getByRole('main');
   const cards = main.getByRole('region', { name: 'Condition KPIs' });
   const value = (name: string) => cards.getByRole('button', { name, exact: true }).locator('.rm-card-value');

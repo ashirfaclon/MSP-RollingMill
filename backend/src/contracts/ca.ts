@@ -177,16 +177,100 @@ export interface HsmCostingReport {
   totals: HsmCostingTotals;
 }
 
-/** GET /api/forms/hsm/costing?month= */
-export interface SavedHsmCosting {
+/** GET /api/forms/{hsm,rmd}/costing?month= — a month's typed costing figures. */
+export interface SavedCosting<K extends string> {
   month: string;
   saved: boolean;
-  values: Record<HsmCostingKey, number | null>;
+  values: Record<K, number | null>;
   savedAt: string | null;
   savedBy: string | null;
 }
-/** POST /api/forms/hsm/costing */
-export interface HsmCostingSaveBody {
+/** POST /api/forms/{hsm,rmd}/costing */
+export interface CostingSaveBody<K extends string> {
   month: string;
-  values: Record<HsmCostingKey, number>;
+  values: Record<K, number>;
+}
+export type SavedHsmCosting = SavedCosting<HsmCostingKey>;
+export type HsmCostingSaveBody = CostingSaveBody<HsmCostingKey>;
+
+/**
+ * RMD costing — the plant's own conversion cost sheet ("Conversion_Cost_July26.xlsx", the user, 7 Dec 2026), replacing
+ * the CA inputs on RMD: Online, Offline and Online + Offline columns, each row ₹ per MT of finish production.
+ */
+export interface RmdCostingInputs {
+  /** ₹ per MT — miss roll, end cut and chip off (scrap), burning loss, short length; Online and Offline. */
+  scrapRateOnline: number;
+  burningLossRateOnline: number;
+  shortLengthRateOnline: number;
+  scrapRateOffline: number;
+  burningLossRateOffline: number;
+  shortLengthRateOffline: number;
+  /** ₹ per kWh, and kWh per MT of each rolling (the meters can't tell them apart). */
+  powerRate: number;
+  kwhPerMtOnline: number;
+  kwhPerMtOffline: number;
+  /** ₹ for the month, split between Online and Offline by production. */
+  rollRs: number;
+  storeRs: number;
+  brandingRs: number;
+  contractorRs: number;
+  loadingContractorRs: number;
+  /** ₹ for the month, Online only (as the sheet). */
+  salaryRs: number;
+  /** ₹ for the month, Offline only (as the sheet). */
+  coalRs: number;
+  pciRs: number;
+  reheatingRs: number;
+  /** ₹ per MT of all production. */
+  salesCommissionPerMt: number;
+}
+export type RmdCostingKey = keyof RmdCostingInputs;
+export type SavedRmdCosting = SavedCosting<RmdCostingKey>;
+export type RmdCostingSaveBody = CostingSaveBody<RmdCostingKey>;
+
+export interface RmdCostLine {
+  key: string;
+  label: string;
+  group: 'loss' | 'power' | 'other';
+  source: 'erp' | 'typed';
+  /** ₹ per MT (losses, sales commission) or ₹ per kWh (power); null for a lump sum. */
+  rate: number | null;
+  /** MT (losses) or kWh (power); null otherwise or when its source has nothing. */
+  qty: number | null;
+  /** Losses: qty ÷ billet consumption × 100. */
+  pct?: number | null;
+  /** Power: kWh ÷ production. */
+  kwhPerMt?: number | null;
+  rs: number | null;
+  /** rs ÷ finish production. */
+  rsPerMt: number | null;
+}
+export interface RmdCostColumn {
+  billetMt: number | null;
+  productionMt: number | null;
+  lines: RmdCostLine[];
+  totals: {
+    lossRs: number | null; lossPerMt: number | null;
+    powerKwh: number | null; powerKwhPerMt: number | null; powerRs: number | null; powerPerMt: number | null;
+    otherRs: number | null; otherPerMt: number | null;
+    /** Every row: the sheet's Conversion Cost. */
+    conversionRs: number | null; conversionPerMt: number | null;
+  };
+}
+export type RmdCostColumns = Record<'online' | 'offline' | 'all', RmdCostColumn>;
+export interface RmdCostingMonth {
+  month: string;
+  from: string;
+  to: string;
+  share: number;
+  inputs: RmdCostingInputs | null;
+  columns: RmdCostColumns;
+}
+export interface RmdCostingReport {
+  from: string;
+  to: string;
+  months: RmdCostingMonth[];
+  /** Months with no costing saved: the period's ₹ are then NA. */
+  missing: string[];
+  columns: RmdCostColumns;
 }

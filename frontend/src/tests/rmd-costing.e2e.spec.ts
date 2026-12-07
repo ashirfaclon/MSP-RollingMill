@@ -1,0 +1,96 @@
+/**
+ * RMD costing on Condition Analytics (the user, 7 Dec 2026): the plant's conversion cost sheet replaces the CA inputs
+ * on RMD — cards Actual rate · Specific energy · Conversion cost · Power cost · Losses cost in one row; the sheet's
+ * Online / Offline / Online + Offline column on the matching tab; drill-down; Edit costing. The filled case is a
+ * made-up month worked by the backend's own functions (rmd-costing-sample.json) — never the plant's costing.
+ */
+import { test, expect, type Page } from '@playwright/test';
+import fixture from './rmd-costing-sample.json';
+const S = 'test-results/screenshots';
+
+const strip = (page: Page) => page.getByRole('region', { name: 'Condition KPIs' });
+const card = (page: Page, name: string) => strip(page).locator('.rm-card', { hasText: name });
+const rolling = async (page: Page, name: 'Online' | 'Offline' | 'Both') => {
+  await page.locator('.topbar').getByRole('button', { name: /^Rolling: / }).click();
+  await page.getByRole('listbox', { name: 'Rolling' }).getByRole('option', { name }).click();
+};
+const period = async (page: Page, preset: string) => {
+  await page.getByRole('button', { name: /Duration/ }).click();
+  await page.getByRole('dialog', { name: 'Select period' }).getByRole('button', { name: preset, exact: true }).click();
+  const apply = page.getByRole('dialog', { name: 'Select period' }).getByRole('button', { name: 'Apply' });
+  if (await apply.isVisible().catch(() => false)) await apply.click();
+};
+
+test('real: five cards in one row on every tab, the sheet panel, the old CA costing gone — both widths, a day and a year', async ({ page }) => {
+  test.setTimeout(300_000);
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  for (const w of [1366, 1920]) {
+    await page.setViewportSize({ width: w, height: 1000 });
+    await page.goto('/rmd/condition-analytics');
+    for (const preset of ['Today', 'Current Year']) {
+      await period(page, preset);
+      for (const tab of ['Online', 'Offline', 'Both'] as const) {
+        await rolling(page, tab);
+        await expect(strip(page).locator('.rm-card-label:not([aria-hidden="true"] *)'))
+          .toHaveText([/^Actual rate/, /^Specific energy/, /^Conversion cost/, /^Power cost/, /^Losses cost/]);
+        await expect(page.getByRole('table', { name: 'RMD conversion cost sheet' })).toBeVisible({ timeout: 60_000 });
+        await expect(page.getByText('Matched-run performance')).toHaveCount(0);
+        await expect(page.getByText('Costing & impact')).toHaveCount(0);
+        // One row: every card's top within a few px (the Specific energy card can sit 1 px off by rounding).
+        await expect.poll(async () => {
+          const tops = await strip(page).locator('.rm-card').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().top));
+          return Math.max(...tops) - Math.min(...tops) <= 4;
+        }, { message: `${w} ${preset} ${tab} one row`, timeout: 15_000 }).toBe(true);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      }
+      await page.screenshot({ path: `${S}/rmd-costing-real-${w}-${preset.replace(' ', '')}.png`, fullPage: true });
+    }
+  }
+  expect(errors).toEqual([]);
+});
+
+test('a filled month (made-up figures): each tab its column, drill-down, Edit costing', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.route('**/api/rmd/costing?**', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(fixture.report) }));
+  await page.route('**/api/forms/rmd/costing?**', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(fixture.saved) }));
+  await page.setViewportSize({ width: 1366, height: 1000 });
+  await page.goto('/rmd/condition-analytics');
+  const sheet = page.getByRole('table', { name: 'RMD conversion cost sheet' });
+
+  await rolling(page, 'Online');
+  await expect(card(page, 'Conversion cost').locator('.rm-card-value')).toHaveText(/^2,497\.5\s*₹\/MT$/);
+  await expect(card(page, 'Power cost').locator('.rm-card-value')).toHaveText(/^600\s*₹\/MT$/);
+  await expect(card(page, 'Losses cost').locator('.rm-card-value')).toHaveText(/^472\.5\s*₹\/MT$/);
+  await expect(sheet.locator('tr', { hasText: 'Salary' })).toContainText('500');
+  await sheet.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: `${S}/rmd-costing-sample-online.png`, fullPage: true });
+
+  await rolling(page, 'Offline');
+  await expect(card(page, 'Conversion cost').locator('.rm-card-value')).toHaveText(/^3,060\s*₹\/MT$/);
+  await expect(sheet.locator('tr', { hasText: 'Coal consumption' })).toContainText('500');
+  await expect(sheet.locator('tr', { hasText: 'Salary' }).locator('td').last()).toHaveText('0');
+
+  await rolling(page, 'Both');
+  await expect(card(page, 'Conversion cost').locator('.rm-card-value')).toHaveText(/^2,610\s*₹\/MT$/);
+  await expect(sheet.locator('tr', { hasText: 'Finish production' })).toContainText('10,000');
+
+  await card(page, 'Conversion cost').click();
+  const drawer = page.getByRole('dialog');
+  await expect(drawer.getByRole('table', { name: 'Costing month by month' }).locator('tbody tr')).toHaveCount(1);
+  await expect(drawer).toContainText('Jul 2026');
+  await page.waitForTimeout(700);
+  await page.screenshot({ path: `${S}/rmd-costing-sample-drawer.png` });
+  await page.keyboard.press('Escape');
+
+  await page.getByRole('button', { name: 'Edit costing' }).click();
+  const form = page.getByRole('dialog');
+  await form.locator('input[type="month"]').fill('2026-07');
+  await expect(form.getByRole('region', { name: 'Online · rates, ₹ per MT' }).getByLabel('Burning loss')).toHaveValue('30000');
+  await expect(form.getByLabel('Offline (kWh per MT)')).toHaveValue('120');
+  await expect(form.getByLabel('Salary — Online')).toHaveValue('4000000');
+  await expect(form).toContainText('Last saved by test@example.com');
+  await page.waitForTimeout(700);
+  await page.screenshot({ path: `${S}/rmd-costing-edit.png` });
+});

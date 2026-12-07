@@ -834,3 +834,26 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   HSM CA-inputs case updated for this change only. The user: September NOT saved to the logbook; the costing sheet
   and its figures stay out of git (`.gitignore`; tests use made-up numbers). No month's costing saved yet — the cards
   read "Costing not filled". Not committed.
+- **7 Dec 2026** — **RMD costing = the plant's own conversion cost sheet** (the user: "as done for HSM, same for RMD";
+  `docs/Conversion_Cost_July26.xlsx`, kept out of git like the HSM sheet). Agreed (all eight "yes"): on RMD the CA
+  inputs and everything on them are gone (Output opportunity, Cost variance, Yield material loss, Output margin,
+  Matched-run, Costing & impact, old Edit inputs); LSM / RMS keep theirs. The sheet's three columns are the tabs —
+  Online, Offline, Both (Online + Offline). Cards Actual rate · Specific energy · **Conversion cost** (every row added,
+  the sheet's row 23) · **Power cost** · **Losses cost** (₹ per MT of finish production, Prime + SL); the sheet as a
+  table for the tab; month-by-month drill-down; **Edit costing** (shared with HSM now — `condition/CostingInputs.tsx`),
+  saved by the dashboard to `ca-inputs/rmd-costing`. Rows: miss roll, end cut, chip off (scrap rate), burning loss,
+  short length — ERP MT of the rolling × the typed rate of that rolling, % ÷ billet consumption (the sheet's note);
+  power = typed kWh/MT per rolling × ₹/kWh (no Online / Offline meter split, no July power); roll, store, branding,
+  contractor, loading contractor — the month's ₹ split by production (as the sheet); salary Online only; coal, PCI,
+  re-heating Offline only (as the sheet); sales commission / Bandhan ₹/MT on all production (the sheet left it off
+  Online — a slip). Running hours / sequence gaps / idle / delivery rate rows left out (not costs). ERP as filed:
+  July production exact, a few losses 1–2 MT and short length off the sheet's. Checked locally (not in git): July's
+  sheet quantities + the rates behind its figures reproduce every Online and Offline row; the sheet's hand-typed
+  Online + Offline column is slightly off its own two columns — the dashboard adds them exactly. Backend
+  `modules/rmd/costing.service.ts` (`GET /api/rmd/costing`), `forms-db/costing.store.ts` now one store for both mills,
+  access rule: `/api/forms/rmd/…` is RMD-only. Checked: unit rmd-costing.test.ts (7, made-up figures by hand) +
+  hsm-costing (8); e2e rmd-costing.e2e.spec.ts (2) — real: five cards one row on Online / Offline / Both, 1366 / 1920
+  × Today / Current Year, no console errors (the Specific energy card sits 1 px off by rounding — allowed); made-up
+  month: each tab its column, drill-down, Edit costing; hsm-costing e2e still passes. wiring.e2e: RMD CA card list
+  updated; the CA-inputs-saved case moved to LSM (still its known number-format failure, KNOWN_FAILURES.md); RMD's
+  actual-rate line is its old known failure. Not committed.
