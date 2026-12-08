@@ -48,7 +48,6 @@ Note: some numbers in hsm-rolling, production, rolling-mill and wiring specs wer
 | wiring.e2e.spec.ts:443 | RMD mill flow: route / diverter and finishing open their points, live, with source and formula | Unknown — check before trusting |  |  |
 | wiring.e2e.spec.ts:890 | RMD asset health: roughing group — the 20" and 16" R stands' gearbox oil and bearings from the forms | Header / drive-group control moved |  |  |
 | wiring.e2e.spec.ts:1164 | RMD Mill MPS and chemical composition: MILL1_MPS / MILL2_MPS from Influx, the SMS lollipop form for RMD | Old 1-decimal text (2-decimal rule, 24 Nov) | /^\d+\.\d{2}\s*m\/s$/ | "17.5m/s" |
-| wiring.e2e.spec.ts:1143 | RMD condition analytics: actual rate and specific energy live, the mimic from the historian, cost and benchmar | Number differs — likely 2-decimal rule or newer data | /^16\.48\s*TPH$/ | "20.32TPH" |
 | wiring.e2e.spec.ts:1272 | RMS condition analytics: actual rate = the Visualization running rate, specific energy from the power form; no | Expects NA where the figure is now wired | /^NA/ | "13,98,957.92₹" |
 | wiring.e2e.spec.ts:1191 | HSM condition analytics: as the HSM sheet — actual rate = ERP production ÷ historian running hours; the rest N | Number differs — likely 2-decimal rule or newer data | /^23\.00\s*TPH$/ | "23TPH" |
 | wiring.e2e.spec.ts:1292 | RMS asset health: as the RMS sheet — run hours from the ERP (NET_RUNNING_HRS); offline-sheet and MID items NA; | Header / drive-group control moved |  |  |

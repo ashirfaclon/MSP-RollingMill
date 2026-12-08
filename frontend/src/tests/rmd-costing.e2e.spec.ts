@@ -1,6 +1,7 @@
 /**
  * RMD costing on Condition Analytics (the user, 7 Dec 2026): the plant's conversion cost sheet replaces the CA inputs
- * on RMD — cards Actual rate · Specific energy · Conversion cost · Power cost · Losses cost in one row; the sheet's
+ * on RMD — cards Actual rate (Online / Offline only — not under Both, the user 8 Dec 2026) · Specific energy ·
+ * Conversion cost · Power cost · Losses cost in one row; the sheet's
  * Online / Offline / Online + Offline column on the matching tab; drill-down; Edit costing. The filled case is a
  * made-up month worked by the backend's own functions (rmd-costing-sample.json) — never the plant's costing.
  */
@@ -21,7 +22,7 @@ const period = async (page: Page, preset: string) => {
   if (await apply.isVisible().catch(() => false)) await apply.click();
 };
 
-test('real: five cards in one row on every tab, the sheet panel, the old CA costing gone — both widths, a day and a year', async ({ page }) => {
+test('real: one row of cards on every tab (no Actual rate under Both), the sheet panel, the old CA costing gone — both widths, a day and a year', async ({ page }) => {
   test.setTimeout(300_000);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -33,8 +34,9 @@ test('real: five cards in one row on every tab, the sheet panel, the old CA cost
       await period(page, preset);
       for (const tab of ['Online', 'Offline', 'Both'] as const) {
         await rolling(page, tab);
+        const costCards = [/^Specific energy/, /^Conversion cost/, /^Power cost/, /^Losses cost/];
         await expect(strip(page).locator('.rm-card-label:not([aria-hidden="true"] *)'))
-          .toHaveText([/^Actual rate/, /^Specific energy/, /^Conversion cost/, /^Power cost/, /^Losses cost/]);
+          .toHaveText(tab === 'Both' ? costCards : [/^Actual rate/, ...costCards]);
         await expect(page.getByRole('table', { name: 'RMD conversion cost sheet' })).toBeVisible({ timeout: 60_000 });
         await expect(page.getByText('Matched-run performance')).toHaveCount(0);
         await expect(page.getByText('Costing & impact')).toHaveCount(0);

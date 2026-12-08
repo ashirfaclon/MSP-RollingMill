@@ -857,3 +857,8 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   month: each tab its column, drill-down, Edit costing; hsm-costing e2e still passes. wiring.e2e: RMD CA card list
   updated; the CA-inputs-saved case moved to LSM (still its known number-format failure, KNOWN_FAILURES.md); RMD's
   actual-rate line is its old known failure. Not committed.
+- **8 Dec 2026** — **RMD Condition Analytics: no Actual rate under Both** (the user). Online and Offline keep the card
+  (delivery rate, TPH); Both shows Specific energy · Conversion cost · Power cost · Losses cost, four across one row
+  (`ah-strip--four`); the rate is not fetched there and its drill-down can't open. Same rule as the TPH footer on
+  Visualization (0473ade). Checked: rmd-costing.e2e (cards per tab, one row, 1366 / 1920 × Today / Current Year;
+  filled month); wiring.e2e RMD CA test now expects no Actual rate under Both and passes — off KNOWN_FAILURES.md.

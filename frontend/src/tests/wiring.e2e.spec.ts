@@ -1184,10 +1184,11 @@ test('RMD condition analytics: actual rate and specific energy live, the mimic f
   const main = page.getByRole('main');
   const cards = main.getByRole('region', { name: 'Condition KPIs' });
   // The plant's costing sheet in place of the CA inputs (the user, 7 Dec 2026).
-  await expect(cards.locator('.rm-card-label:not([aria-hidden="true"] *)')).toHaveText([/^Actual rate/, /^Specific energy/, /^Conversion cost/, /^Power cost/, /^Losses cost/]);
-  // Actual rate = the Visualization running rate (Prime + SL ÷ billet-counter running hours): 16 Oct (09:00 → 09:00) 257.07 MT ÷ 15.6 h = 16.48 TPH.
-  await expect(cards.getByRole('button', { name: 'Actual rate', exact: true }).locator('.rm-card-value')).toHaveText(/^16\.48\s*TPH$/, { timeout: 90_000 });
-  for (const i of [2, 3, 4]) await expect(cards.locator('.rm-card-value:not([aria-hidden="true"] *)').nth(i)).toHaveText(/^NA/);   // no costing for Oct
+  // Both (the default): no Actual rate (the user, 8 Dec 2026).
+  await expect(cards.locator('.rm-card-label:not([aria-hidden="true"] *)')).toHaveText([/^Specific energy/, /^Conversion cost/, /^Power cost/, /^Losses cost/]);
+  // Both: the Actual rate card is not shown (Online / Offline only).
+  await expect(cards.getByRole('button', { name: 'Actual rate', exact: true })).toHaveCount(0);
+  for (const i of [1, 2, 3]) await expect(cards.locator('.rm-card-value:not([aria-hidden="true"] *)').nth(i)).toHaveText(/^NA/);   // no costing for Oct
   await expect(main.getByRole('table', { name: 'RMD conversion cost sheet' })).toBeVisible();
 
   // The mill mimic: the same twin as Visualization, at the bottom of the page (the user, 30 Oct 2026).
