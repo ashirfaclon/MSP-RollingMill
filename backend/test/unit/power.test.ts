@@ -189,7 +189,7 @@ describe('RMS power, the form as updated 26 Nov 2026: two meters, the shares giv
       pf1: 0.923, pf2: 0.941, pf: 0.93,
     });
     expect(r.days[0].rms).toEqual(r.totals.rms);
-    expect(r.basis).toBe('prime');
+    expect(r.paired).toBe(true);
   });
 
   test('a blank form total is worked out: VCB-1 + VCB-2, less the shares', async () => {

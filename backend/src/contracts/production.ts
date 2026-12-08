@@ -153,11 +153,11 @@ export interface PowerReport {
     kwh: number | null; entries: number; byEquipment: Record<string, number>; productionMt: number | null; kwhPerMt: number | null;
     /** RMS only: the split over the period. */
     rms?: RmsPowerSplit;
-    /** RMS only: Σ kWh over the days that have both power and prime production — what kwhPerMt divides (productionMt is those days' too). */
+    /** RMS only: Σ kWh over the days that have both power and production — what kwhPerMt divides (productionMt is those days' too). */
     pairedKwh?: number | null;
   };
-  /** RMS: specific energy is over PRIME production, summed over the days with both figures (the user, 26 Nov 2026). */
-  basis?: 'prime';
+  /** RMS: specific energy is summed over the days with both power and production (RMS power is not filed every day). */
+  paired?: boolean;
   /** Every entry in the range, newest date first. */
   entries: PowerEntry[];
   /**

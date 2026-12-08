@@ -42,13 +42,11 @@ export default function SpecificEnergyCard({ mill = 'hsm' }: { mill?: PowerMill 
   const [open, setOpen] = useState(false);
   const note = error ? 'Logbook unavailable'
     : data?.logbook.connection === 'down' ? data.logbook.message
-    // RMS: over prime production (the user, 26 Nov 2026) — said under the figure, the other mills divide by actual.
-    : data?.basis === 'prime' && t?.kwhPerMt != null ? 'per MT of prime'
     : '';
   // Wired, nothing recorded: no power entries, or no production entered for the period.
   const empty = !t || error || data?.logbook.connection === 'down' ? false
     : t.kwh === null ? 'No power entries recorded yet'
-    : !t.productionMt ? (data?.basis === 'prime' ? 'No day with both power and prime production' : 'No production entries recorded yet')
+    : !t.productionMt ? (data?.paired ? 'No day with both power and production' : 'No production entries recorded yet')
     : false;
   return (
     <>

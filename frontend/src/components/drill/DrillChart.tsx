@@ -15,7 +15,7 @@ import { num } from '@/lib/num';
  * A missing value is a gap, never a zero.
  */
 import { useEffect, useRef, useState } from 'react';
-import type { Chart, Options, Series, SeriesOptionsType } from 'highcharts';
+import type { AxisLabelsFormatterContextObject, Chart, Options, Series, SeriesOptionsType } from 'highcharts';
 import { useGlobalSel } from '@/state/globalSel';
 
 const tok = (name: string) =>
@@ -85,7 +85,15 @@ function options(p: {
       title: { text: a.title, style: { color: muted, fontSize: '10.5px' } },
       opposite: a.opposite, min: a.min, max: a.max,
       gridLineColor: i === 0 ? grid : 'transparent',
-      labels: { style: { color: muted, fontSize: '10.5px' } },
+      // A lone point makes a lone tick at its raw value ("76.6790912318069", the plant's screen 8 Dec 2026): a fraction
+      // is rounded to 2 places; whole ticks keep Highcharts' own labels (20k …).
+      labels: {
+        style: { color: muted, fontSize: '10.5px' },
+        formatter(this: AxisLabelsFormatterContextObject) {
+          const v = Number(this.value);
+          return Number.isInteger(v) ? this.axis.defaultLabelFormatter.call(this) : fmtNum(v, 2);
+        },
+      },
       plotLines: [
         ...(i === 0 ? [{ value: 0, color: tok('--border-hi'), width: 1, zIndex: 2 }] : []),
         ...(a.line ? [{

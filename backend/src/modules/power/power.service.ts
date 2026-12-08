@@ -17,7 +17,7 @@
  *        the HSM share, crusher and colony, and `total-rms-actual-power-kwh` = total − the three —
  *        RMS's own power, the figure shown. An entry of the old form (to 22 Nov 2026) has
  *        `actual-kwh-vcb-1-1250amp` only: shown as it is, marked as a meter reading with no sharing.
- *        Specific energy is over PRIME production (PRIME_MT1 + PRIME_MT2), the days with both.
+ *        Specific energy is over production (PRODUCTION_MT), the days with both (was prime until 8 Dec 2026).
  *
  * An entry whose remark (any of the form's remarks boxes) says "test entry" is left out.
  *
@@ -40,7 +40,7 @@ import { dateRange, plantDayStart, productionComparison, round2 } from '../hsm/p
 import { rmdLogRows, rmdProductionByDay, sumOf } from '../rmd/production.service';
 import { readErpRmdProduction } from '../../integrations/erp/cache';
 import { lsmProductionByDay } from '../lsm/production.service';
-import { rmsPrimeByDay } from '../rms/production.service';
+import { rmsProductionByDay } from '../rms/production.service';
 
 export type PowerMill = 'hsm' | 'rmd' | 'lsm' | 'rms';
 
@@ -303,12 +303,13 @@ export function lsmPowerReport(env: Env, from: string, to: string, nowMs = Date.
 }
 
 /**
- * RMS: the RMS Daily Power Consumption Record — RMS's own power — over the ERP log sheet's PRIME production
- * (PRIME_MT1 + PRIME_MT2), the days with both (the user, 26 Nov 2026).
+ * RMS: the RMS Daily Power Consumption Record — RMS's own power — over the ERP log sheet's production (PRODUCTION_MT,
+ * the Production card's figure), the days with both. The plant, 8 Dec 2026: "it will be production basis — power kWh ÷
+ * production" (it was prime, PRIME_MT1 + PRIME_MT2, from 26 Nov) — now as every other mill.
  */
 export async function rmsPowerReport(env: Env, from: string, to: string, nowMs = Date.now()): Promise<PowerReport> {
-  const byDay = rmsPrimeByDay(env, dateRange(from, to));
+  const byDay = rmsProductionByDay(env, dateRange(from, to));
   const vals = [...byDay.values()].filter((v): v is number => v !== null);
   const production = Promise.resolve({ byDay, total: vals.length ? round2(vals.reduce((a, b) => a + b, 0)) : null });
-  return { ...(await report(env, 'rms', from, to, nowMs, production, true)), basis: 'prime' };
+  return { ...(await report(env, 'rms', from, to, nowMs, production, true)), paired: true };
 }

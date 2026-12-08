@@ -1,9 +1,11 @@
 /**
  * RMS power (the user, 26 Nov 2026), from the RMS Daily Power Consumption Record as updated: Power consumption is RMS's
- * own power, Specific energy is over prime production, Power factor is its own card — ten cards, two rows of five. The
- * drill-down has three views: Power sharing, VCB-1 vs VCB-2, Power factor.
+ * own power, Power factor is its own card — ten cards, two rows of five. The drill-down has three views: Power sharing,
+ * VCB-1 vs VCB-2, Power factor. Specific energy = RMS power ÷ production (PRODUCTION_MT), the days with both — the
+ * plant, 8 Dec 2026 ("production basis"; it was prime production from 26 Nov).
  *
- * Test 1 reads the real logbook: to 22 Nov 2026 only the old form exists (VCB-1 only, no sharing).
+ * Test 1 reads the real logbook and ERP (the plant has since filed the new form back to 1 Nov; 17 Nov's VCB-2 reading
+ * jumps — a meter change — so the checked periods start after it).
  * Test 2 checks the layout of the new form's figures before the plant has filed any: the API reply is replaced, in this
  * test only, by a year of large made-up figures — nothing of it exists in the app.
  */
@@ -18,43 +20,40 @@ const period = async (page: Page, from: string, to: string) => {
   await dialog.getByRole('button', { name: 'Apply' }).click();
 };
 
-test('RMS power on the real logbook: old-form days are the VCB-1 reading; specific energy on prime; power factor', async ({ page }) => {
+test('RMS specific energy on the real logbook and ERP: power ÷ production (the plant, 8 Dec 2026); the chart\'s axis rounded', async ({ page }) => {
   test.setTimeout(180_000);
   const errors: string[] = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   await page.goto('/rms/visualization');
   const strip = page.getByRole('region', { name: 'Headline KPIs' });
-  await period(page, '2026-11-01', '2026-11-22');
-  // 1–22 Nov: Σ VCB-1 actual kWh of the 13 entries = 200,212 kWh; kVAh 218,314 → 0.917.
-  const power = strip.getByRole('button', { name: 'Power consumption', exact: true });
-  await expect(power.locator('.rm-card-value')).toContainText('200.21', { timeout: 60_000 });
-  await expect(power.locator('.rm-card-note')).toHaveText('VCB-1 reading · not shared out');
-  const pf = strip.getByRole('button', { name: 'Power factor', exact: true });
-  await expect(pf.locator('.rm-card-value')).toContainText('0.92');
-  await expect(pf.locator('.rm-card-note')).toHaveText('VCB-1: 0.92 · VCB-2: —');
-  // Specific energy: the days with both power and prime — 179,581 kWh ÷ 4,504.06 MT prime = 39.87.
   const se = strip.getByRole('button', { name: 'Specific energy', exact: true });
-  await expect(se.locator('.rm-card-value')).toContainText('39.87');
-  await expect(se.locator('.rm-card-note')).toHaveText('per MT of prime');
-
-  await power.click();
-  const d = page.getByRole('dialog', { name: 'Power · logbook' });
-  await expect(d.getByRole('table', { name: 'Power sharing by period' }).locator('tfoot td')).toHaveText(['Total', '2,00,212', '—', '—', '—', '—', '—']);
-  await expect(d).toContainText('sharing was not recorded');
-  await d.getByRole('group', { name: 'Power view' }).getByRole('button', { name: 'VCB-1 vs VCB-2' }).click();
-  await expect(d.getByRole('table', { name: 'VCB-1 and VCB-2 by period' }).locator('tfoot td')).toHaveText(['Total', '2,00,212', '—', '2,00,212', '2,18,314', '—']);
-  await d.getByRole('group', { name: 'Power view' }).getByRole('button', { name: 'Power factor' }).click();
-  await expect(d.getByRole('table', { name: 'Power factor by period' }).locator('tfoot td').last()).toHaveText('0.92');
-  await expect(d.getByRole('region', { name: 'Formula' })).toHaveText(/Power factor = kWh ÷ kVAh/);
-  await page.waitForTimeout(1000);
-  await d.screenshot({ path: `${SHOTS}/rms-power-factor-real.png` });
-  await d.getByRole('button', { name: 'Close' }).click();
-
-  await se.click();
   const sd = page.getByRole('dialog', { name: /Specific energy/ });
-  await expect(sd.getByRole('table', { name: 'Specific energy by period' }).locator('thead')).toContainText('Prime production (MT)');
-  await expect(sd.getByRole('table', { name: 'Specific energy by period' }).locator('tfoot td')).toHaveText(['Total', '1,79,581', '4,504.06', '39.87']);
-  await expect(sd.getByRole('region', { name: 'Formula' })).toHaveText(/RMS power \(kWh\) ÷ Prime production \(MT\)/);
+  const table = sd.getByRole('table', { name: 'Specific energy by period' });
+
+  // 3 Dec, the plant's screen: 21,600.5 kWh ÷ 285 MT production = 75.79 (was ÷ 281.7 MT prime = 76.68).
+  await period(page, '2026-12-03', '2026-12-03');
+  await expect(se.locator('.rm-card-value')).toContainText('75.79', { timeout: 60_000 });
+  await expect(se.locator('.rm-card-note')).not.toContainText('prime');
+  await se.click();
+  await expect(table.locator('thead')).toContainText('Production (MT)');
+  await expect(table.locator('tfoot td')).toHaveText(['Total', '21,600.5', '285', '75.79']);
+  await expect(sd.getByRole('region', { name: 'Formula' })).toHaveText(/RMS power \(kWh\) ÷ ERP production \(MT\)/);
+  await expect(sd).toContainText("'PRODUCTION_MT'");
+  await expect(sd).not.toContainText('PRIME_MT');
+  // One point, one tick: rounded, never the raw 75.7912…
+  await page.waitForTimeout(800);
+  const ticks = await sd.locator('.highcharts-yaxis-labels text').allTextContents();
+  expect(ticks.length).toBeGreaterThan(0);
+  for (const t of ticks) expect(t, `axis label ${t}`).toMatch(/^-?[\d,.k]+$/);
+  for (const t of ticks) expect((t.split('.')[1] ?? '').length, `axis label ${t}`).toBeLessThanOrEqual(2);
+  await sd.screenshot({ path: `${SHOTS}/rms-specific-energy-3dec.png` });
+  await sd.getByRole('button', { name: 'Close' }).click();
+
+  // 23 Nov – 6 Dec: 339,988.5 kWh ÷ 5,199.83 MT = 65.38.
+  await period(page, '2026-11-23', '2026-12-06');
+  await expect(se.locator('.rm-card-value')).toContainText('65.38', { timeout: 60_000 });
+  await se.click();
+  await expect(table.locator('tfoot td')).toHaveText(['Total', '3,39,988.5', '5,199.83', '65.38']);
   expect(errors).toEqual([]);
 });
 
@@ -76,7 +75,7 @@ function fixture(from: string, to: string) {
     });
   }
   return {
-    from, to, form: 'rms-electrical-logbook/daily-power-consumption-record', basis: 'prime',
+    from, to, form: 'rms-electrical-logbook/daily-power-consumption-record', paired: true,
     logbook: { connection: 'up', message: 'Logbook connected', readSince: null }, equipment: [], days, entries: [], lastDate: to,
     totals: {
       kwh: sum.rmsKwh, entries: days.length, byEquipment: {}, productionMt: prod, kwhPerMt: sum.rmsKwh / prod, pairedKwh: sum.rmsKwh,

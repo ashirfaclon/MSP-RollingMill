@@ -879,3 +879,16 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   "0 MT · 0 %"). Checked 1–24 Nov against the ERP cache: Online 2.05 / 0.92 %, Offline 0 / 2.15 %, Both 1.34 / 1.34 %.
   rmd-performance e2e balance-strip test extended (every tab × Today → Current Year × 1366 / 1920: one row, nothing
   spills; the % figures; drill-downs) — passes. Not committed.
+- **8 Dec 2026** — **RMS Specific energy back on production** (the plant, via the user: "it will be production basis —
+  power kWh ÷ production"; screenshot of 3 Dec showing 76.68 on prime). RMS power ÷ ERP PRODUCTION_MT (the Production
+  card's figure; was PRIME_MT1 + 2 since 26 Nov), still over the days with both (RMS power isn't filed every day) — as
+  every other mill now. `rmsPowerReport` uses `rmsProductionByDay`; contract `basis: 'prime'` → `paired: true`. Card
+  note "per MT of prime" gone; drill-down: "Production (ERP)" stat / column, source PRODUCTION_MT, formula. Same
+  report feeds Condition Analytics. 3 Dec: 21,600.5 ÷ 285 = 75.79 (was 76.68); 23 Nov–6 Dec 339,988.5 ÷ 5,199.83 = 65.38.
+  Also (every drill-down chart): a lone point made a lone y-axis tick at its raw value ("76.6790912318069" on the
+  plant's screen) — a fractional tick is now rounded to 2 places, whole ticks keep Highcharts' labels (DrillChart).
+  rms-power e2e rewritten for the new rule (the old test read the old form to 22 Nov, since back-filled), 2 / 2; power
+  unit 12 / 12. **Flags for the plant:** (1) the RMS power entry of 28 Nov had blank previous readings (RMS power
+  −6,478) — the plant has since fixed it (26,652 now); (2) **17 Nov VCB-2**: previous 59,917,535, present 16,693
+  (meter changed / reset?) → VCB-2 actual −59,900,842 kWh, so any RMS power or specific energy period with 17 Nov is
+  hugely negative (e.g. Current Year). The plant needs to correct that entry (VCB-2 actual for the day). Not committed.

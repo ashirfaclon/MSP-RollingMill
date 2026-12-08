@@ -1,7 +1,7 @@
 /**
  * The power report's days grouped by day / week / month for the Power and Specific energy
  * drawers — the same sums the backend makes for the totals: kWh and production added up,
- * specific energy = Σ kWh ÷ Σ production. `paired` (RMS, on prime production): both summed over
+ * specific energy = Σ kWh ÷ Σ production. `paired` (RMS): both summed over
  * the days that have both, so a day without one of them doesn't bend the figure. RMS days carry
  * the form's split (meters, shares, power factor), summed the same way.
  */
