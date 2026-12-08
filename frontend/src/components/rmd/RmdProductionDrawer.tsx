@@ -24,11 +24,21 @@ import { useGlobalSel } from '@/state/globalSel';
 export type RmdProductionView = 'production' | 'yield' | 'balance' | 'performance' | 'efficiency' | 'coal' | BalanceKey;
 /** The balance strip's bypasses and short length (the user, 25 Nov 2026): each its own drill-down. */
 export type BalanceKey = 'ccmBypassMt' | 'millBypassMt' | 'shortLengthMt';
-export const BALANCE: Record<BalanceKey, { name: string; field: string; token: string }> = {
-  ccmBypassMt: { name: 'CCM bypass', field: 'CCM_BYPASS_MT', token: '--s-pred' },
-  millBypassMt: { name: 'RMD bypass', field: 'MILL_BYPASS_MT', token: '--s-alt' },
-  shortLengthMt: { name: 'Short length', field: 'FINISH_PRODUCT_SLENGTH_MT', token: '--s-order' },
+export const BALANCE: Record<BalanceKey, { name: string; field: string; token: string; pct: boolean }> = {
+  ccmBypassMt: { name: 'CCM bypass', field: 'CCM_BYPASS_MT', token: '--s-pred', pct: false },
+  millBypassMt: { name: 'RMD bypass', field: 'MILL_BYPASS_MT', token: '--s-alt', pct: true },
+  shortLengthMt: { name: 'Short length', field: 'FINISH_PRODUCT_SLENGTH_MT', token: '--s-order', pct: true },
 };
+/**
+ * RMD bypass and Short length as a % of billet input (the user, 8 Dec 2026) — the ERP's own rule: its
+ * MILL_BYPASS_PERCENTAGE is MILL_BYPASS_MT ÷ INPUT_MT on 241 / 243 entries, FINISH_PRODUCT_SLENGTHPERCENT is
+ * FINISH_PRODUCT_SLENGTH_MT ÷ INPUT_MT on 605 / 615. Tonnes first: Σ MT ÷ Σ INPUT_MT of the period, never an average
+ * of daily %. CCM bypass stays MT only.
+ */
+export function balancePct(x: { billetInputMt: number | null } & Partial<Record<BalanceKey, number | null>>, k: BalanceKey): number | null {
+  const v = x[k];
+  return BALANCE[k].pct && v != null && x.billetInputMt != null && x.billetInputMt > 0 ? (v / x.billetInputMt) * 100 : null;
+}
 
 const f = (v: number | null) => (v === null ? '—' : fmtNum(v, 2));
 
@@ -178,6 +188,7 @@ function BalanceMetricContent({ data, k }: { data: RmdProductionReport; k: Balan
     <>
       <Stats items={[
         { label: c.name, value: f(t[k]), unit: 'MT' },
+        ...(c.pct ? [{ label: `${c.name} %`, value: f(balancePct(t, k)), unit: '%', title: 'Of billet input (INPUT_MT)' }] : []),
         { label: 'Billet input', value: f(t.billetInputMt), unit: 'MT' },
         { label: 'Days entered', value: String(t.entryDays), unit: `of ${t.days}` },
       ]} />
@@ -185,12 +196,18 @@ function BalanceMetricContent({ data, k }: { data: RmdProductionReport; k: Balan
         ariaLabel={`${c.name} by period: ${rows.map((x) => `${x.label} ${f(x[k])} MT`).join('; ')}`} />
       <div className="pd-table-wrap">
         <table className="grid pd-table" aria-label={`${c.name} by period`}>
-          <thead><tr><th>Period</th><th className="r">{c.name} (MT)</th><th className="r">Billet input (MT)</th></tr></thead>
+          <thead><tr><th>Period</th><th className="r">{c.name} (MT)</th>{c.pct && <th className="r">{c.name} (%)</th>}<th className="r">Billet input (MT)</th></tr></thead>
           <tbody>{rows.map((x) => <BalanceMetricRow key={x.key} x={x} k={k} />)}</tbody>
           <tfoot><BalanceMetricRow x={t} k={k} /></tfoot>
         </table>
       </div>
-      <SourceBox sources={sources([c.field, 'INPUT_MT'])} formula={[`${c.name} = Σ ${c.field} of the period's entries, for the Rolling chosen`]} />
+      <SourceBox sources={sources([c.field, 'INPUT_MT'])} formula={[
+        `${c.name} = Σ ${c.field} of the period's entries, for the Rolling chosen`,
+        ...(c.pct ? [
+          `${c.name} % = Σ ${c.field} ÷ Σ INPUT_MT × 100 — of billet input, as the ERP's own %`,
+          'Several days: tonnes added first, then divided — not an average of the daily %',
+        ] : []),
+      ]} />
       {data.erp.connection === 'down' && <p className="v-warn">{data.erp.message}</p>}
     </>
   );
@@ -201,6 +218,7 @@ function BalanceMetricRow({ x, k }: { x: RmdProductionPeriod; k: BalanceKey }) {
     <tr>
       {label(x)}
       <td className="num r v-val"><b>{f(x[k])}</b></td>
+      {BALANCE[k].pct && <td className="num r">{f(balancePct(x, k))}</td>}
       <td className="num r">{f(x.billetInputMt)}</td>
     </tr>
   );

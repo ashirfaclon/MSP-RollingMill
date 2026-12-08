@@ -24,7 +24,7 @@ import { useState, type KeyboardEvent } from 'react';
 import { useSelection } from '@/services/hsmProduction';
 import { rangeUrl, useApi, type RmdBilletsReport, type RmdRunningRateReport } from '@/services/hsmApi';
 import RmdKpiStrip from './RmdKpiStrip';
-import RmdProductionDrawer, { BALANCE, useRmdProduction, type BalanceKey } from './RmdProductionDrawer';
+import RmdProductionDrawer, { BALANCE, balancePct, useRmdProduction, type BalanceKey } from './RmdProductionDrawer';
 import { useGlobalSel } from '@/state/globalSel';
 import RmdMillMimic from './RmdMillMimic';
 import RmdBilletsDrawer from './RmdBilletsDrawer';
@@ -93,7 +93,8 @@ const mt = (v: number | null | undefined) => (v === null || v === undefined ? 'N
  * (Prime + SL) and the losses come from the ERP log sheet; mass difference and yield are
  * computed in the backend. The whole balance is one click: the drawer shows it per day. The strip under it
  * (the user, 25 Nov 2026, the plant's sheet): Billets in, CCM bypass (Online and Both only), RMD bypass and Short
- * length, each opening its own per-day drill-down.
+ * length, each opening its own per-day drill-down. RMD bypass and Short length show their % of billet input beside the
+ * MT (the user, 8 Dec 2026; balancePct).
  */
 function MaterialBalance() {
   const { dates } = useSelection();
@@ -166,7 +167,7 @@ function MaterialBalance() {
         { key: 'in', label: 'Billets in', value: billets, unit: 'pcs', whole: true, loading, onOpen: () => setBilletsOpen(true),
           title: 'Billets in per day, from the Influx plant counters (not the ERP)', note: influxDown ? 'Influx not answering' : undefined },
         ...keys.map((k) => ({
-          key: k, label: BALANCE[k].name, value: t?.[k] ?? null, unit: 'MT', loading: !prod.data && !prod.error,
+          key: k, label: BALANCE[k].name, value: t?.[k] ?? null, unit: 'MT', pct: t ? balancePct(t, k) : null, loading: !prod.data && !prod.error,
           onOpen: () => setMetric(k), title: `${BALANCE[k].name} per day, from the ERP log sheet`,
         })),
       ]} />

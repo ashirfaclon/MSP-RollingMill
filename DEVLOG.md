@@ -869,3 +869,13 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   Offline it is "Rolling in delivery · ERP log sheet": delivery only, everywhere in it; the card's hover label says
   delivery only. Online unchanged (both); Both has neither card (27 Nov). Checked: rmd-performance e2e — Offline drill-down
   has no "Rolling in casting" text and no ROLLING_IN_TOTAL_PERCENTAGE; passes.
+- **8 Dec 2026** — **RMD bypass and Short length show their % too** (the user: "add percentage for Short Length and
+  Mill Bypass", RMD only; CCM bypass stays MT only). Visualization → Material & operating balance tiles now read
+  "128.36 MT · 1.34 %", like HSM's bypass tiles. % = Σ MT ÷ Σ INPUT_MT × 100 (tonnes first, never an average of daily %)
+  — the ERP's own rule: its stored MILL_BYPASS_PERCENTAGE = MILL_BYPASS_MT ÷ INPUT_MT on 241 / 243 entries,
+  FINISH_PRODUCT_SLENGTHPERCENT = FINISH_PRODUCT_SLENGTH_MT ÷ INPUT_MT on 605 / 615 (read-only ERP check). Worked in the
+  frontend from the MT already in the report (`balancePct` in RmdProductionDrawer.tsx). Each tile's drill-down: a "% "
+  stat, a % column per period and in the total, and the formula. All three Rolling tabs (Offline: RMD bypass is 0, shows
+  "0 MT · 0 %"). Checked 1–24 Nov against the ERP cache: Online 2.05 / 0.92 %, Offline 0 / 2.15 %, Both 1.34 / 1.34 %.
+  rmd-performance e2e balance-strip test extended (every tab × Today → Current Year × 1366 / 1920: one row, nothing
+  spills; the % figures; drill-downs) — passes. Not committed.

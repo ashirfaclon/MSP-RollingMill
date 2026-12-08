@@ -149,8 +149,8 @@ test('RMD Breakdown: the sheet\'s seven items added, hours; opens each on its ow
   await d.screenshot({ path: `${SHOTS}/rmd-breakdown-drill.png` });
 });
 
-test('RMD balance strip: Billets in, CCM bypass (not under Offline), RMD bypass, Short length — each opens its days (the user, 25 Nov 2026)', async ({ page }) => {
-  test.setTimeout(240_000);
+test('RMD balance strip: Billets in, CCM bypass (not under Offline), RMD bypass, Short length — each opens its days (the user, 25 Nov 2026); RMD bypass and Short length with their % of billet input (8 Dec 2026)', async ({ page }) => {
+  test.setTimeout(300_000);
   const errors: string[] = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   const tiles = page.getByRole('group', { name: 'Billets and operating figures' }).locator('.rm-mb-stat');
@@ -169,29 +169,49 @@ test('RMD balance strip: Billets in, CCM bypass (not under Offline), RMD bypass,
     await page.goto('/rmd/visualization');
     for (const preset of ['Today', 'Yesterday', 'Current Month', 'Current Year']) {
       await pick(preset);
-      await expect(tiles).toHaveText([/^Billets in/, /^CCM bypass/, /^RMD bypass/, /^Short length/]);
-      const tops = new Set(await tiles.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top))));
-      expect(tops.size, `${w} ${preset}: one row`).toBe(1);
-      const spill = await tiles.evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1).length);
-      expect(spill, `${w} ${preset}`).toBe(0);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      for (const tab of ['Online', 'Offline', 'Both']) {
+        await rolling(tab);
+        await expect(tiles).toHaveText(tab === 'Offline' ? [/^Billets in/, /^RMD bypass/, /^Short length/] : [/^Billets in/, /^CCM bypass/, /^RMD bypass/, /^Short length/]);
+        const tops = new Set(await tiles.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top))));
+        expect(tops.size, `${w} ${preset} ${tab}: one row`).toBe(1);
+        const spill = await tiles.evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1).length);
+        expect(spill, `${w} ${preset} ${tab}`).toBe(0);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      }
     }
     await page.getByRole('group', { name: 'Billets and operating figures' }).screenshot({ path: `${SHOTS}/rmd-balance-strip-${w}.png` });
   }
-  await rolling('Offline');
-  await expect(tiles).toHaveText([/^Billets in/, /^RMD bypass/, /^Short length/]);
-  await rolling('Both');
-  // 1–24 Nov, both rollings, as the ERP holds it.
+  // 1–24 Nov as the ERP holds it: % = Σ MT ÷ Σ INPUT_MT (Online 6,275.05, Offline 3,312.67, Both 9,587.72 MT).
   await page.getByRole('button', { name: /Duration/ }).click();
   const dialog = page.getByRole('dialog', { name: 'Select period' });
   await dialog.getByLabel('Start Date').fill('2026-11-01');
   await dialog.getByLabel('End Date').fill('2026-11-24');
   await dialog.getByRole('button', { name: 'Apply' }).click();
-  await expect(tiles).toHaveText([/^Billets in/, /^CCM bypass\s*359\.54/, /^RMD bypass\s*128\.36/, /^Short length\s*128\.89/], { timeout: 60_000 });
+  await rolling('Online');
+  await expect(tiles).toHaveText([/^Billets in/, /^CCM bypass\s*[\d.,]+\s*MT\s*›?$/, /^RMD bypass\s*128\.36\s*MT\s*·\s*2\.05\s*%\s*›?$/, /^Short length\s*57\.8\s*MT\s*·\s*0\.92\s*%\s*›?$/], { timeout: 60_000 });
+  await rolling('Offline');
+  await expect(tiles).toHaveText([/^Billets in/, /^RMD bypass\s*0\s*MT\s*·\s*0\s*%\s*›?$/, /^Short length\s*71\.09\s*MT\s*·\s*2\.15\s*%\s*›?$/], { timeout: 60_000 });
+  await rolling('Both');
+  await expect(tiles).toHaveText([/^Billets in/, /^CCM bypass\s*359\.54\s*MT\s*›?$/, /^RMD bypass\s*128\.36\s*MT\s*·\s*1\.34\s*%\s*›?$/, /^Short length\s*128\.89\s*MT\s*·\s*1\.34\s*%\s*›?$/], { timeout: 60_000 });
+  await page.getByRole('group', { name: 'Billets and operating figures' }).screenshot({ path: `${SHOTS}/rmd-balance-strip-pct-both.png` });
   await tiles.filter({ hasText: 'Short length' }).click();
   const d = page.getByRole('dialog', { name: /Short length/ });
-  await expect(d.getByRole('table', { name: 'Short length by period' }).locator('tfoot')).toContainText('128.89');
+  const table = d.getByRole('table', { name: 'Short length by period' });
+  await expect(table.locator('thead')).toContainText('Short length (%)');
+  await expect(table.locator('tfoot')).toContainText('128.89');
+  await expect(table.locator('tfoot')).toContainText('1.34');
+  await expect(d.locator('.pd-stats')).toContainText('Short length %');
+  await expect(d).toContainText('Σ FINISH_PRODUCT_SLENGTH_MT ÷ Σ INPUT_MT × 100');
+  await page.waitForTimeout(700);
   await d.screenshot({ path: `${SHOTS}/rmd-short-length-drill.png` });
+  await page.keyboard.press('Escape');
+  await tiles.filter({ hasText: 'RMD bypass' }).click();
+  const b = page.getByRole('dialog', { name: /RMD bypass/ });
+  await expect(b.getByRole('table', { name: 'RMD bypass by period' }).locator('tfoot')).toContainText('1.34');
+  await page.keyboard.press('Escape');
+  await tiles.filter({ hasText: 'CCM bypass' }).click();
+  const c = page.getByRole('dialog', { name: /CCM bypass/ });
+  await expect(c.getByRole('table', { name: 'CCM bypass by period' }).locator('thead')).not.toContainText('(%)');
   expect(errors).toEqual([]);
 });
 
