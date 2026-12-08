@@ -19,6 +19,7 @@ import SectionsCell from '@/components/drill/SectionsCell';
 import { useDrillRange } from '@/components/drill/useDrillRange';
 import { dm } from '@/services/hsmProduction';
 import { rangeUrl, useApi, type RmdProductionPeriod, type RmdProductionReport } from '@/services/hsmApi';
+import { useGlobalSel } from '@/state/globalSel';
 
 export type RmdProductionView = 'production' | 'yield' | 'balance' | 'performance' | 'efficiency' | 'coal' | BalanceKey;
 /** The balance strip's bypasses and short length (the user, 25 Nov 2026): each its own drill-down. */
@@ -45,11 +46,13 @@ export default function RmdProductionDrawer({ open, onClose, view }: { open: boo
   const r = useDrillRange(['selection'], 'selection');
   const url = open && r.dates ? rangeUrl('/api/rmd/production', { ...r.dates, grain: r.grain }) : null;
   const { data, dataUrl, loading, error } = useApi<RmdProductionReport>(url);
+  // Offline: Rolling in delivery only — no Rolling in casting anywhere under Offline (the plant, 25 Nov / 8 Dec 2026).
+  const deliveryOnly = useGlobalSel().rmdMode === 'offline';
   return (
     <DrillDrawer
       open={open}
       onClose={onClose}
-      title={TITLE[view]}
+      title={view === 'performance' && deliveryOnly ? 'Rolling in delivery · ERP log sheet' : TITLE[view]}
       sub={view === 'yield' || view === 'performance' || view === 'efficiency' ? 'RMD · %' : 'RMD · MT'}
       controls={r.controls}
       loading={loading}
@@ -58,7 +61,7 @@ export default function RmdProductionDrawer({ open, onClose, view }: { open: boo
       hasData={!!data}
     >
       {data && (view === 'production' ? <ProductionContent data={data} /> : view === 'yield' ? <YieldContent data={data} />
-        : view === 'performance' ? <PerformanceContent data={data} /> : view === 'efficiency' ? <EfficiencyContent data={data} /> : view === 'coal' ? <CoalContent data={data} />
+        : view === 'performance' ? <PerformanceContent data={data} deliveryOnly={deliveryOnly} /> : view === 'efficiency' ? <EfficiencyContent data={data} /> : view === 'coal' ? <CoalContent data={data} />
         : view in BALANCE ? <BalanceMetricContent data={data} k={view as BalanceKey} /> : <BalanceContent data={data} />)}
     </DrillDrawer>
   );
@@ -263,35 +266,35 @@ function YieldRow({ x }: { x: RmdProductionPeriod }) {
   );
 }
 
-function PerformanceContent({ data }: { data: RmdProductionReport }) {
+function PerformanceContent({ data, deliveryOnly }: { data: RmdProductionReport; deliveryOnly: boolean }) {
   const rows = data.rows;
   const t = data.totals;
   const categories = useMemo(() => rows.map((x) => x.label), [rows]);
   const series = useMemo<DrillSeries[]>(() => [
-    { id: 'casting', name: 'Rolling in casting', token: '--s-prod', type: 'column', data: rows.map((x) => x.rollingInCastingPct), dp: 2 },
+    ...(deliveryOnly ? [] : [{ id: 'casting', name: 'Rolling in casting', token: '--s-prod', type: 'column', data: rows.map((x) => x.rollingInCastingPct), dp: 2 } as DrillSeries]),
     { id: 'delivery', name: 'Rolling in delivery', token: '--s-order', type: 'column', data: rows.map((x) => x.rollingInDeliveryPct), dp: 2 },
-  ], [rows]);
+  ], [rows, deliveryOnly]);
   const axes = useMemo(() => [{ title: '%', unit: '%' }], []);
 
   return (
     <>
       <Stats items={[
-        { label: 'Rolling in casting', value: f(t.rollingInCastingPct), unit: '%' },
+        ...(deliveryOnly ? [] : [{ label: 'Rolling in casting', value: f(t.rollingInCastingPct), unit: '%' }]),
         { label: 'Rolling in delivery', value: f(t.rollingInDeliveryPct), unit: '%' },
       ]} />
       <DrillChart series={series} categories={categories} axes={axes}
-        ariaLabel={`Rolling performance by period: ${rows.map((x) => `${x.label} casting ${f(x.rollingInCastingPct)}%, delivery ${f(x.rollingInDeliveryPct)}%`).join('; ')}`} />
+        ariaLabel={`Rolling performance by period: ${rows.map((x) => `${x.label}${deliveryOnly ? '' : ` casting ${f(x.rollingInCastingPct)}%,`} delivery ${f(x.rollingInDeliveryPct)}%`).join('; ')}`} />
       <div className="pd-table-wrap">
         <table className="grid pd-table" aria-label="Rolling performance by period">
-          <thead><tr><th>Period</th><th className="r">Rolling in casting (%)</th><th className="r">Rolling in delivery (%)</th><th className="r">Billet input (MT)</th></tr></thead>
-          <tbody>{rows.map((x) => <PerformanceRow key={x.key} x={x} />)}</tbody>
-          <tfoot><PerformanceRow x={t} /></tfoot>
+          <thead><tr><th>Period</th>{!deliveryOnly && <th className="r">Rolling in casting (%)</th>}<th className="r">Rolling in delivery (%)</th><th className="r">Billet input (MT)</th></tr></thead>
+          <tbody>{rows.map((x) => <PerformanceRow key={x.key} x={x} deliveryOnly={deliveryOnly} />)}</tbody>
+          <tfoot><PerformanceRow x={t} deliveryOnly={deliveryOnly} /></tfoot>
         </table>
       </div>
       <SourceBox
-        sources={sources(['ROLLING_IN_TOTAL_PERCENTAGE', 'ROLLING_IN_DELIVERY_PRCNT', 'INPUT_MT'])}
+        sources={sources(deliveryOnly ? ['ROLLING_IN_DELIVERY_PRCNT', 'INPUT_MT'] : ['ROLLING_IN_TOTAL_PERCENTAGE', 'ROLLING_IN_DELIVERY_PRCNT', 'INPUT_MT'])}
         formula={[
-          'Rolling in casting = Σ INPUT_MT ÷ Σ (INPUT_MT ÷ ROLLING_IN_TOTAL_PERCENTAGE) × 100',
+          ...(deliveryOnly ? [] : ['Rolling in casting = Σ INPUT_MT ÷ Σ (INPUT_MT ÷ ROLLING_IN_TOTAL_PERCENTAGE) × 100']),
           'Rolling in delivery = Σ INPUT_MT ÷ Σ (INPUT_MT ÷ ROLLING_IN_DELIVERY_PRCNT) × 100',
         ]}
       />
@@ -300,11 +303,11 @@ function PerformanceContent({ data }: { data: RmdProductionReport }) {
   );
 }
 
-function PerformanceRow({ x }: { x: RmdProductionPeriod }) {
+function PerformanceRow({ x, deliveryOnly }: { x: RmdProductionPeriod; deliveryOnly: boolean }) {
   return (
     <tr>
       {label(x)}
-      <td className="num r v-val">{f(x.rollingInCastingPct)}</td>
+      {!deliveryOnly && <td className="num r v-val">{f(x.rollingInCastingPct)}</td>}
       <td className="num r v-val">{f(x.rollingInDeliveryPct)}</td>
       <td className="num r">{f(x.billetInputMt)}</td>
     </tr>

@@ -61,6 +61,16 @@ test('RMD: rolling in casting, rolling in delivery and plant efficiency, per rol
   const rows = new Set(await strip.locator('.rm-card').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top / 10)))).size;
   expect(rows).toBe(2);
   await strip.screenshot({ path: `${SHOTS}/rmd-offline-cards.png` });
+  // Its drill-down too: Rolling in delivery only — no Rolling in casting anywhere under Offline (the plant, 8 Dec 2026).
+  await strip.getByRole('button', { name: /^Rolling in delivery/ }).click();
+  const off = page.getByRole('dialog', { name: 'Rolling in delivery · ERP log sheet' });
+  await expect(off.getByRole('table', { name: 'Rolling performance by period' }).locator('thead th'))
+    .toHaveText(['Period', 'Rolling in delivery (%)', 'Billet input (MT)']);
+  await expect(off.getByText(/rolling in casting/i)).toHaveCount(0);
+  await expect(off.getByText('ROLLING_IN_TOTAL_PERCENTAGE', { exact: false })).toHaveCount(0);
+  await page.waitForTimeout(1500);   // the bars grow in
+  await off.screenshot({ path: `${SHOTS}/rmd-offline-delivery-drill.png` });
+  await page.keyboard.press('Escape');
   await rolling.click();
   await page.getByRole('listbox', { name: 'Rolling' }).getByRole('option', { name: 'Online' }).click();
 

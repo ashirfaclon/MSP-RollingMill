@@ -138,7 +138,7 @@ export default function RmdKpiStrip() {
           series="ok"
           loading={!data && !error}
           onOpen={() => setPerfOpen(true)}
-          openLabel="Rolling in casting and rolling in delivery per day, from the ERP log sheet"
+          openLabel={offline ? 'Rolling in delivery per day, from the ERP log sheet' : 'Rolling in casting and rolling in delivery per day, from the ERP log sheet'}
         />
       ))}
       <RmdProductionDrawer view="performance" open={perfOpen} onClose={() => setPerfOpen(false)} />

@@ -862,3 +862,10 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   (`ah-strip--four`); the rate is not fetched there and its drill-down can't open. Same rule as the TPH footer on
   Visualization (0473ade). Checked: rmd-costing.e2e (cards per tab, one row, 1366 / 1920 × Today / Current Year;
   filled month); wiring.e2e RMD CA test now expects no Actual rate under Both and passes — off KNOWN_FAILURES.md.
+- **8 Dec 2026** — **RMD Offline: Rolling in casting gone from the drill-down too** (the plant, via the user, with a
+  screenshot of 1 Dec Offline: "only Rolling in Delivery should remain in the Offline section"). The card went on 25 Nov,
+  but the Rolling in delivery card opens the shared "Rolling in casting and delivery" drill-down, which still showed
+  casting (stat, chart bars, table column, ROLLING_IN_TOTAL_PERCENTAGE source and formula) under Offline. Now under
+  Offline it is "Rolling in delivery · ERP log sheet": delivery only, everywhere in it; the card's hover label says
+  delivery only. Online unchanged (both); Both has neither card (27 Nov). Checked: rmd-performance e2e — Offline drill-down
+  has no "Rolling in casting" text and no ROLLING_IN_TOTAL_PERCENTAGE; passes.
