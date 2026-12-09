@@ -11,7 +11,8 @@ import DrillChart, { fmtNum, type DrillSeries } from './DrillChart';
 import SourceBox from './SourceBox';
 import { useDrillRange } from './useDrillRange';
 import { dm } from '@/services/hsmProduction';
-import { rangeUrl, useApi, type LogPeriod, type LogSheetReport } from '@/services/hsmApi';
+import { rangeUrl, useApi, type HsmDelaysReport, type LogPeriod, type LogSheetReport } from '@/services/hsmApi';
+import HsmBreakdownSplit from './HsmBreakdownSplit';
 import { RMD_MODE_LABELS, useGlobalSel } from '@/state/globalSel';
 
 export type LogMetric = 'rollingDefectMt' | 'ccmBypassMt' | 'hsmBypassMt' | 'breakdownHrs';
@@ -50,12 +51,18 @@ export default function LogMetricDrawer({ metric, onClose }: { metric: LogMetric
   const r = useDrillRange(['selection'], 'selection');
   const url = metric && r.dates ? rangeUrl('/api/hsm/logsheet', { ...r.dates, grain: r.grain }) : null;
   const { data, dataUrl, loading, error } = useApi<LogSheetReport>(url);
+  // Breakdown under Online / Both: the department checklist's split beside the ERP total (the user, 9 Dec 2026).
+  const split = metric === 'breakdownHrs' && mode !== 'offline';
+  const dUrl = split && r.dates ? rangeUrl('/api/hsm/delays', r.dates) : null;
+  const delays = useApi<HsmDelaysReport>(dUrl);
   const m = LOG_METRICS[metric ?? 'breakdownHrs'];
   return (
     <DrillDrawer open={metric !== null} onClose={onClose} title={`${m.name} · ERP log sheet`}
       sub={`HSM · ${mode === 'all' ? 'Online + Offline' : RMD_MODE_LABELS[mode]} · ${m.unit === 'h' ? 'hours' : m.unit}`}
       controls={r.controls} loading={loading} stale={!!data && dataUrl !== url} error={error} hasData={!!data}>
-      {data && metric && <Content data={data} metric={metric} />}
+      {data && metric && (split
+        ? <HsmBreakdownSplit data={data} delays={delays.data && delays.dataUrl === dUrl ? delays.data : null} delaysError={delays.error} />
+        : <Content data={data} metric={metric} />)}
     </DrillDrawer>
   );
 }

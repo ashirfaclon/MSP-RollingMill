@@ -40,10 +40,10 @@ export const PUMPS: { pump: number; toMill: boolean }[] = [
 ];
 
 /** A field name with case, spaces, signs and units dropped: "Roughing HP Tank Oil Level (%)" → "roughinghptankoillevel". */
-const bare = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+export const bare = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 /** The value of the field whose name starts with `stem` (bare) — a filled one before a blank one. */
-function field(res: Record<string, unknown>, stem: string): unknown {
+export function field(res: Record<string, unknown>, stem: string): unknown {
   const want = bare(stem);
   let blank: unknown = undefined;
   for (const [k, v] of Object.entries(res)) {
@@ -53,8 +53,8 @@ function field(res: Record<string, unknown>, stem: string): unknown {
   }
   return blank;
 }
-const text = (v: unknown) => (v === undefined || v === null || String(v).trim() === '' ? null : String(v).trim());
-const isTest = (...vals: (string | null)[]) => vals.some((v) => v !== null && /\btest\b/i.test(v));
+export const text = (v: unknown) => (v === undefined || v === null || String(v).trim() === '' ? null : String(v).trim());
+export const isTest = (...vals: (string | null)[]) => vals.some((v) => v !== null && /\btest\b/i.test(v));
 
 export function toMediaEntry(r: InsightEntry): HsmMediaEntry | null {
   const res = r.result ?? {};

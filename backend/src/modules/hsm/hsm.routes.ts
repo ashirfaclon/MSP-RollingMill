@@ -17,6 +17,7 @@ import { hsmMillLoad } from './mill-load.service';
 import { hsmBearingTemp } from './bearing-temp.service';
 import { hsmHeaterPower } from './heater-power.service';
 import { hsmHydraulics } from './hydraulics.service';
+import { hsmDelays } from './delays.service';
 import { hsmCosting } from './costing.service';
 import { STAND_METRICS, hsmLive, standTrend, type StandMetric } from './live.service';
 import { yieldComparison } from './yield.service';
@@ -130,6 +131,12 @@ export async function hsmRoutes(app: FastifyInstance) {
   app.get('/hydraulics', { config: { errorCode: 'hsm_hydraulics_failed' } }, async (req) => {
     const { from, to } = parseRange(searchParams(req));
     return hsmHydraulics(loadEnv(), from, to);
+  });
+
+  /** Delay hours by department, from the daily checklist (the user, 9 Dec 2026): the Breakdown drill-down's split. */
+  app.get('/delays', { config: { errorCode: 'hsm_delays_failed' } }, async (req) => {
+    const { from, to } = parseRange(searchParams(req));
+    return hsmDelays(loadEnv(), from, to);
   });
 
   /** Costing: the plant's conversion cost sheet, month by month (the user, 7 Dec 2026). */

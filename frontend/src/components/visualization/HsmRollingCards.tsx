@@ -111,7 +111,7 @@ export default function HsmRollingCards() {
         series="reject"
         loading={log.loading}
         onOpen={() => setBreakdownOpen(true)}
-        openLabel="Breakdown hours per day, from the ERP log sheet"
+        openLabel="Breakdown hours per day, from the ERP log sheet, split by department"
       />
       <LogMetricDrawer metric={breakdownOpen ? 'breakdownHrs' : null} onClose={() => setBreakdownOpen(false)} />
       <HsmRollingDrawer open={open} onClose={() => setOpen(false)} />

@@ -258,3 +258,22 @@ export interface HsmHeaterPowerReport {
   /** The latest date up to `to` with an entry; null when none in the last six months. */
   lastDate: string | null;
 }
+
+/** One day of the HSM delay-hours checklist (department-wise; the user, 9 Dec 2026). Hours; null = left blank. */
+export interface HsmDelayDay {
+  date: string;
+  electricalHrs: number | null;
+  mechanicalHrs: number | null;
+  operationHrs: number | null;
+  remarks: string | null;
+  filledBy: string | null;
+}
+
+/** GET /api/hsm/delays — the checklist's days in the range, oldest first (one per date: the latest filed). */
+export interface HsmDelaysReport {
+  from: string;
+  to: string;
+  form: string;
+  logbook: { connection: 'up' | 'down'; message: string };
+  days: HsmDelayDay[];
+}
