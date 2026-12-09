@@ -5,7 +5,8 @@
  * it replaces the Order allocation panel): the ERP stock at the end of the Duration period, with
  * the date it is counted to beside the label ("as of 26 Oct 2026").
  *   HSM            the ERP stock ledger; opens the stock drawer (received, issued, held per day).
- *   RMD, LSM, RMS  the total of Finished stock by size; opens the stock by size, largest first.
+ *   RMD, LSM, RMS  the total of Finished stock by size; opens the stock by size, largest first. RMD's total includes
+ *                  the plant's miss roll items (9 Dec 2026), said under the figure and listed after the bars.
  */
 import { useMemo, useState } from 'react';
 import KpiCard from '@/components/visualization/KpiCard';
@@ -13,7 +14,7 @@ import StockDrawer from '@/components/drill/StockDrawer';
 import DrillDrawer, { Stats } from '@/components/drill/DrillDrawer';
 import SourceBox from '@/components/drill/SourceBox';
 import { fmtNum } from '@/components/drill/DrillChart';
-import { useRmdStock } from '@/components/rmd/RmdStockBySize';
+import { byStock, isMissRow, useRmdStock } from '@/components/rmd/RmdStockBySize';
 import { fixed } from '@/lib/num';
 import { dm } from '@/services/hsmProduction';
 import { useFinishedStock } from './useFinishedStock';
@@ -58,8 +59,9 @@ function SizeStockCard({ mill }: { mill: Exclude<Mill, 'hsm'> }) {
   const [open, setOpen] = useState(false);
   const up = !!data && data.erp.connection === 'up';
   const mt = up ? data!.totalMt : null;
-  const sizes = useMemo(() => (data ? [...data.sizes].sort((a, b) => b.stockMt - a.stockMt) : []), [data]);
+  const sizes = useMemo(() => (data ? [...data.sizes].sort(byStock((x) => x.stockMt, (x) => x)) : []), [data]);
   const date = data ? stockDate(data.asOf, data.erp.lastDate) : null;
+  const missMt = up && data && 'missRollMt' in data ? Number(data.missRollMt) || 0 : 0;
   return (
     <>
       <KpiCard
@@ -67,7 +69,7 @@ function SizeStockCard({ mill }: { mill: Exclude<Mill, 'hsm'> }) {
         term={up ? stockAsOfText(data!.asOf, data!.erp.lastDate) : null}
         value={mt === null ? 'NA' : fixed(mt, 1)}
         unit="MT"
-        note={error ? 'ERP data unavailable' : data && !up ? data.erp.message : ''}
+        note={error ? 'ERP data unavailable' : data && !up ? data.erp.message : missMt > 0 ? `incl. ${fixed(missMt, 1)} MT miss roll` : ''}
         series="free"
         loading={!data && !error}
         onOpen={() => setOpen(true)}
@@ -79,7 +81,8 @@ function SizeStockCard({ mill }: { mill: Exclude<Mill, 'hsm'> }) {
           <>
             <Stats items={[
               { label: 'Finished stock', value: fmtNum(data!.totalMt, 1), unit: date ? `MT · as of ${dm(date)}` : 'MT' },
-              { label: 'Sizes', value: String(sizes.length), unit: '' },
+              ...(missMt > 0 ? [{ label: 'Of which miss roll', value: fmtNum(missMt, 1), unit: 'MT' }] : []),
+              { label: 'Sizes', value: String(sizes.filter((x) => !isMissRow(x)).length), unit: missMt > 0 ? '+ miss roll' : '' },
             ]} />
             <div className="pd-table-wrap">
               <table className="grid pd-table" aria-label="Finished stock by size">
@@ -99,7 +102,10 @@ function SizeStockCard({ mill }: { mill: Exclude<Mill, 'hsm'> }) {
             </div>
             <SourceBox
               sources={[{ name: 'ERP', rows: [['Table', SOURCE[mill]], ['Date', `VRDATE up to ${dm(data!.asOf)}`]] }]}
-              formula={['Stock = Σ QTYRECD − Σ QTYISSUED of every ledger entry up to the date', 'Finished stock = Σ stock of every size']}
+              formula={[
+                'Stock = Σ QTYRECD − Σ QTYISSUED of every ledger entry up to the date',
+                missMt > 0 ? 'Finished stock = Σ stock of every size, miss roll included (the plant\'s 7 sized MISS ROLL TMT BAR items)' : 'Finished stock = Σ stock of every size',
+              ]}
             />
           </>
         )}

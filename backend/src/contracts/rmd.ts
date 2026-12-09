@@ -249,8 +249,13 @@ export interface RmdStockReport {
   erp: { connection: 'up' | 'down'; message: string; syncedAt: string | null; lastDate: string | null };
   /** One row per bar size, smallest first, then 'Other' (the plant's items with no bar size). Every
    *  item of the plant's list in stock is in exactly one row (largest first); items and rows at 0 are left out. */
-  sizes: { key: string; label: string; sizeMm: number | null; stockMt: number; items: { code: string; name: string; stockMt: number }[] }[];
+  sizes: { key: string; label: string; sizeMm: number | null; stockMt: number; items: { code: string; name: string; stockMt: number }[];
+    /** A "Miss roll 8 mm" row — the plant's miss roll items, after the bars (9 Dec 2026). */
+    missRoll?: boolean }[];
+  /** Every row, miss roll included. */
   totalMt: number;
+  /** Of which miss roll. */
+  missRollMt: number;
 }
 
 /** GET /api/rmd/plan — the month-wise plan spread to days and shifts, against ERP Prime + SL. */

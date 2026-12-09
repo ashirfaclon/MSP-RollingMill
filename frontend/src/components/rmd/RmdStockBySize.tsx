@@ -3,7 +3,8 @@
 /**
  * RMD finished stock by size, by the plant's stock query (ERP ITEMTRAN_BODY, godown FGYRDP) counted to the end of
  * the Duration period. Overview: one row per bar size, every SKU of that size summed. Items with
- * no bar size and miss-roll bars are left out (the plant, 16 Oct 2026). All of it is free stock,
+ * no bar size are left out (the plant, 16 Oct 2026). Miss roll (the plant, 9 Dec 2026): their seven sized miss roll
+ * items as "Miss roll 8 mm" … rows after the bars, in violet, counted in the total. All of it is free stock,
  * so there is no with-order / free split. Clicking a row opens its breakdown by SKU; a SKU or row
  * at 0 isn't shown.
  *
@@ -30,6 +31,11 @@ type Report = RmdStockReport | LsmStockReport;
 type Size = Report['sizes'][number];
 type Tab = 'all' | 'prime' | 'defective';
 
+/** An RMD "Miss roll 8 mm" row (the plant, 9 Dec 2026). */
+export const isMissRow = (s: Size) => 'missRoll' in s && !!s.missRoll;
+/** Bars first, then miss roll; each largest stock first. */
+export const byStock = <T,>(stockOf: (x: T) => number, sizeOf: (x: T) => Size) => (a: T, b: T) =>
+  Number(isMissRow(sizeOf(a))) - Number(isMissRow(sizeOf(b))) || stockOf(b) - stockOf(a);
 /** A defective SKU: the ERP names it so ("MS CHANNEL 300 MM  DEFECTIVE"). */
 const isDefective = (name: string) => /defective/i.test(name);
 /** A section split into its grades; a grade below zero is not stock. */
@@ -73,7 +79,7 @@ export default function RmdStockBySize({ mill = 'rmd' }: { mill?: StockMill }) {
   const rows = useMemo(() => {
     const all = (s.data?.sizes ?? []).map((x) => ({ size: x, ...gradesOf(x) }));
     const shown = (r: (typeof all)[number]) => (!graded || tab === 'all' ? r.size.stockMt : tab === 'prime' ? r.primeMt : r.defectiveMt);
-    return all.map((r) => ({ ...r, shownMt: shown(r) })).filter((r) => r.shownMt > 0.005).sort((a, b) => b.shownMt - a.shownMt);
+    return all.map((r) => ({ ...r, shownMt: shown(r) })).filter((r) => r.shownMt > 0.005).sort(byStock((r) => r.shownMt, (r) => r.size));
   }, [s.data, graded, tab]);
   const data = s.data;
   const max = Math.max(...rows.map((r) => r.shownMt), 0.01);
@@ -81,6 +87,7 @@ export default function RmdStockBySize({ mill = 'rmd' }: { mill?: StockMill }) {
   const totalMt = !graded || tab === 'all' ? data?.totalMt ?? 0 : rows.reduce((a, r) => a + r.shownMt, 0);
   const grades = useMemo(() => (s.data?.sizes ?? []).reduce((a, x) => { const g = gradesOf(x); return { prime: a.prime + g.primeMt, defective: a.defective + g.defectiveMt }; }, { prime: 0, defective: 0 }), [s.data]);
   const word = tab === 'defective' ? 'defective ' : tab === 'prime' ? 'prime ' : '';
+  const anyMiss = rows.some((r) => isMissRow(r.size));
 
   return (
     <Panel
@@ -118,6 +125,9 @@ export default function RmdStockBySize({ mill = 'rmd' }: { mill?: StockMill }) {
           {graded && tab === 'all' && (
             <div className="rm-sizes-legend" aria-hidden><i className="rm-tone--free" />Prime<i className="rm-tone--subprime" />Defective</div>
           )}
+          {anyMiss && (
+            <div className="rm-sizes-legend" aria-hidden><i className="rm-tone--free" />TMT bar<i className="rm-tone--subprime" />Miss roll</div>
+          )}
           <div className="rm-sizes-scroll">
             <ul className="rm-sizes" aria-label={`${word}stock in ${rows.length} groups`}>
               {rows.map((r) => (
@@ -134,7 +144,7 @@ export default function RmdStockBySize({ mill = 'rmd' }: { mill?: StockMill }) {
                     {/* Prime amber, then the defective part violet on the same bar — as HSM's prime / subprime. */}
                     <span className={`rm-size-stack${graded ? ' rm-size-stack--flush' : ''}`} aria-hidden>
                       {!graded
-                        ? <i className="rm-tone--free" style={{ width: `${(r.shownMt / max) * 100}%` }} />
+                        ? <i className={isMissRow(r.size) ? 'rm-tone--subprime' : 'rm-tone--free'} style={{ width: `${(r.shownMt / max) * 100}%` }} />
                         : <>
                           {tab !== 'defective' && r.primeMt > 0 && <i className="rm-tone--free" style={{ width: `${(r.primeMt / max) * 100}%` }} />}
                           {tab !== 'prime' && r.defectiveMt > 0 && <i className="rm-tone--subprime" style={{ width: `${(r.defectiveMt / max) * 100}%` }} />}
