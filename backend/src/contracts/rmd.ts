@@ -271,8 +271,8 @@ export interface RmdStockReport {
   /** One row per bar size, smallest first, then 'Other' (the plant's items with no bar size). Every
    *  item of the plant's list in stock is in exactly one row (largest first); items and rows at 0 are left out. */
   sizes: { key: string; label: string; sizeMm: number | null; stockMt: number; items: { code: string; name: string; stockMt: number }[];
-    /** A "Miss roll 8 mm" row — the plant's miss roll items, after the bars (9 Dec 2026). */
-    missRoll?: boolean }[];
+    /** Of the row's stock, the plant's miss roll item of that size (9 Dec 2026); 0 when none. */
+    missRollMt: number }[];
   /** Every row, miss roll included. */
   totalMt: number;
   /** Of which miss roll. */

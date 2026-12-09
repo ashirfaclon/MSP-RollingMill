@@ -4,8 +4,8 @@
  * 2023 opening. All of it is free stock (no order link); every item of one bar size is
  * summed. Left out, as the plant asked (16 Oct 2026): the items with no bar size (the former
  * 'Other' row). Miss roll (the plant, 9 Dec 2026 — "please add in finished stock"): the seven sized MISS ROLL TMT BAR
- * items of their list (MISS_ROLL_CODES) are in, each size its own "Miss roll 8 mm" row after the bars, counted in the
- * total and also given apart (missRollMt). Any other miss roll item (e.g. F01140300021 "MISS ROLL TMT BAR", no size)
+ * items of their list (MISS_ROLL_CODES) are in — within their size's row (the plant, 9 Dec 2026: "no separate rows,
+ * miss roll under 8 mm … 32 mm"), given apart in it (missRollMt) and over all sizes. Any other miss roll item (e.g. F01140300021 "MISS ROLL TMT BAR", no size)
  * stays out until the plant asks.
  */
 import type { Env } from '../../config/env';
@@ -58,24 +58,24 @@ export function stockBySize(moves: RmdStockMove[], asOf: string, items: { code: 
     if (!ITEM.has(m.item) || m.date > asOf) continue;
     byItem.set(m.item, byItem.get(m.item)! + kg(m.netMt));
   }
-  const groups = new Map<string, { sizeMm: number | null; missRoll: boolean; items: { code: string; name: string; kg: number }[] }>();
+  const groups = new Map<string, { sizeMm: number | null; items: { code: string; name: string; kg: number; missRoll: boolean }[] }>();
   for (const i of SHOWN) {
-    const key = i.missRoll ? `miss-${i.sizeMm}` : String(i.sizeMm);
-    const g = groups.get(key) ?? { sizeMm: i.sizeMm, missRoll: i.missRoll, items: [] };
-    g.items.push({ code: i.code, name: i.name, kg: byItem.get(i.code)! });
+    const key = String(i.sizeMm);
+    const g = groups.get(key) ?? { sizeMm: i.sizeMm, items: [] };
+    g.items.push({ code: i.code, name: i.name, kg: byItem.get(i.code)!, missRoll: i.missRoll });
     groups.set(key, g);
   }
   return [...groups].map(([key, g]) => ({
     key,
-    label: g.missRoll ? `Miss roll ${g.sizeMm} mm` : `${g.sizeMm} mm`,
+    label: `${g.sizeMm} mm`,
     sizeMm: g.sizeMm,
-    ...(g.missRoll ? { missRoll: true } : {}),
     stockMt: mtOf(g.items.reduce((a, i) => a + i.kg, 0)),
+    missRollMt: mtOf(g.items.filter((i) => i.missRoll).reduce((a, i) => a + i.kg, 0)),
     items: g.items.map((i) => ({ code: i.code, name: i.name, stockMt: mtOf(i.kg) }))
       .filter((i) => i.stockMt >= MIN_MT)
       .sort((a, b) => b.stockMt - a.stockMt || a.name.localeCompare(b.name)),
   })).filter((g) => g.stockMt >= MIN_MT)
-    .sort((a, b) => Number(!!a.missRoll) - Number(!!b.missRoll) || (a.sizeMm ?? Infinity) - (b.sizeMm ?? Infinity));
+    .sort((a, b) => (a.sizeMm ?? Infinity) - (b.sizeMm ?? Infinity));
 }
 
 export function rmdStock(env: Env, asOf: string): RmdStockReport {
@@ -92,6 +92,6 @@ export function rmdStock(env: Env, asOf: string): RmdStockReport {
     },
     sizes,
     totalMt: mtOf(sizes.reduce((a, s) => a + kg(s.stockMt), 0)),
-    missRollMt: mtOf(sizes.filter((s) => s.missRoll).reduce((a, s) => a + kg(s.stockMt), 0)),
+    missRollMt: mtOf(sizes.reduce((a, s) => a + kg(s.missRollMt), 0)),
   };
 }

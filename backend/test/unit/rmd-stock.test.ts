@@ -1,6 +1,6 @@
 /**
  * RMD finished stock by size: every F0114 item, the ERP item ledger netted to a date; no unsized items. Miss roll: the
- * plant's seven sized items (9 Dec 2026) as their own rows after the bars; any other miss roll item stays out.
+ * plant's seven sized items (9 Dec 2026) within their size's row, given apart (missRollMt); any other miss roll item stays out.
  */
 import { describe, expect, test } from 'vitest';
 import { barSizeOf, stockBySize } from '../../src/modules/rmd/stock.service';
@@ -41,20 +41,19 @@ describe('bar size from the name', () => {
 });
 
 describe('RMD stock by size', () => {
-  test('stock at the end of a date: a size = Σ its items, smallest first, then miss roll; no rings, round bar or unsized; 0 not shown', () => {
+  test('stock at the end of a date: a size = Σ its items, miss roll within it; smallest first; no rings, round bar or unsized; 0 not shown', () => {
     const s = stockBySize(MOVES, '2026-10-08', ITEMS);
-    expect(s.map((x) => x.key)).toEqual(['8', '12', '32', 'miss-8']);
-    expect(s[3]).toEqual({ key: 'miss-8', label: 'Miss roll 8 mm', sizeMm: 8, missRoll: true, stockMt: 7, items: [
-      { code: 'F01140200007', name: 'MISS ROLL TMT BAR 8 MM', stockMt: 7 },
-    ] });
-    expect(s[0]).toEqual({ key: '8', label: '8 mm', sizeMm: 8, stockMt: 17.75, items: [
+    expect(s.map((x) => x.key)).toEqual(['8', '12', '32']);
+    expect(s[0]).toEqual({ key: '8', label: '8 mm', sizeMm: 8, stockMt: 24.75, missRollMt: 7, items: [
       { code: 'F01140200014', name: 'MS PREMIUM TMT BARS 8 MM', stockMt: 15.5 },
+      { code: 'F01140200007', name: 'MISS ROLL TMT BAR 8 MM', stockMt: 7 },
       { code: 'F01140300053', name: 'MS TMT BAR 8 MM SL', stockMt: 2.25 },
     ] });
+    expect(s[1]!.missRollMt).toBe(0);   // 12 mm: the unlisted 12 mm miss roll stays out
     expect(s[2].stockMt).toBe(21.05);   // 32 mm 550 D special length — not on the old list, now counted
-    expect(stockBySize(MOVES, '2026-10-09', ITEMS).map((x) => x.key)).toEqual(['8', '32', 'miss-8']);   // 12 mm sold out
+    expect(stockBySize(MOVES, '2026-10-09', ITEMS).map((x) => x.key)).toEqual(['8', '32']);   // 12 mm sold out
     expect(stockBySize(MOVES, '2026-10-06', ITEMS)).toEqual([
-      { key: '8', label: '8 mm', sizeMm: 8, stockMt: 10, items: [{ code: 'F01140200014', name: 'MS PREMIUM TMT BARS 8 MM', stockMt: 10 }] },
+      { key: '8', label: '8 mm', sizeMm: 8, stockMt: 10, missRollMt: 0, items: [{ code: 'F01140200014', name: 'MS PREMIUM TMT BARS 8 MM', stockMt: 10 }] },
     ]);
   });
 });

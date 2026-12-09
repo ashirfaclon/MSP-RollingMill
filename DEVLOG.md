@@ -970,3 +970,10 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   % · Cost/Mt, the sheet's row names; power's kWh/MT and the month's ₹ in the Mt column and coal's kg/MT in its name
   ("Coal Consumption @… kg"), as the sheet; rate and ₹ columns, subtotal rows, section headings and source tags gone; a
   row of the other rolling only is blank on that tab (as the sheet). Cards and drill-down unchanged. Not committed.
+- **9 Dec 2026** — **RMD miss roll inside each size row** (the plant: "remove the separate rows; miss roll under 8 mm …
+  32 mm"). `stockBySize` puts each listed miss roll item in its size's row (no `miss-N` rows) and gives it apart per
+  row (`missRollMt`; the report's total `missRollMt` = their sum). Panel: one bar per size — TMT bar amber, miss roll
+  the violet end, hover "TMT bar … · Miss roll …", legend; a size's SKU drill-down lists the miss roll item with an "Of
+  which miss roll" stat; the card's drill-down: seven sizes with an "Of which miss roll (MT)" column. The total rounds
+  per size now (1,961.57 at 8 Dec, was 1,961.58 over 14 rows). Tests: rmd-stock unit 7 / 7; rmd-stock-miss-roll and
+  rms-stock-grades e2e pass. Not committed.
