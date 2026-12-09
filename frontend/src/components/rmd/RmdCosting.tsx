@@ -1,11 +1,12 @@
 'use client';
 
 /**
- * RMD costing on Condition Analytics — the plant's own conversion cost sheet ("Conversion_Cost_July26.xlsx"; the user,
- * 7 Dec 2026), replacing the CA inputs on RMD. The sheet's three columns are the tabs: Online, Offline, Both (Online +
+ * RMD costing on Condition Analytics — the plant's own conversion cost sheet (the user, 7 Dec 2026; with the plant's
+ * notes on each row, 9 Dec 2026), replacing the CA inputs on RMD. The sheet's three columns are the tabs: Online, Offline, Both (Online +
  * Offline). Cards: Conversion cost (every row added — the sheet's row 23), Power cost, Losses cost, ₹ per MT of finish
  * production; the sheet as a table for the tab; the month-by-month drill-down; Edit costing (CostingInputs).
- * Quantities: the ERP log sheet of the rolling (/api/rmd/costing).
+ * Quantities: the ERP log sheet of the rolling and the dashboard's power and coal from it (/api/rmd/costing); every rate
+ * one figure for both rollings.
  */
 import { useState } from 'react';
 import DrillDrawer, { Stats } from '@/components/drill/DrillDrawer';
@@ -52,14 +53,23 @@ export function RmdCostingCards({ c, onOpen }: { c: RmdCostingView; onOpen: () =
   );
 }
 
-const SRC: Record<RmdCostLine['source'], string> = { erp: 'ERP', typed: 'Typed' };
-const WHO: Record<string, string> = { salary: 'Online only', coal: 'Offline only', pci: 'Offline only', reheating: 'Offline only' };
+const mt = (v: number | null | undefined) => (v == null ? '—' : fixed(v, 2));
+/** The sheet's own row names; coal says its kg/MT, as the sheet's "Coal Consumption @… kg". */
+const SHEET_NAME: Record<string, string> = {
+  missRoll: 'Miss roll', endCut: 'Endcut', chipOff: 'Chip off', burningLoss: 'Burning Loss', shortLength: 'Short Length',
+  power: 'Power Consumption (Kwh/Mt)', roll: 'Roll Consumption', store: 'Store Consumption', branding: 'Branding', salary: 'Salary',
+  contractor: 'Contractor Cost', loading: 'Loading Contractor Cost', pci: 'PCI Cost', reheating: 'Re-Heating Furnace',
+  salesCommission: 'Sales Commission/Bandhan',
+};
+const OFFLINE_ONLY = new Set(['coal', 'pci', 'reheating']);
+const nameOf = (l: RmdCostLine) => (l.key === 'coal'
+  ? `Coal Consumption${l.kgPerMt != null && l.kgPerMt > 0 ? ` @${fixed(l.kgPerMt, 2)} kg` : ''}`
+  : SHEET_NAME[l.key] ?? l.label);
 
 /** The plant's sheet for the tab: every row and the Conversion cost; Edit costing. */
 export function RmdCostingPanel({ c }: { c: RmdCostingView }) {
   const [edit, setEdit] = useState(false);
   const r = c.report, col = c.col;
-  const rows = (g: RmdCostLine['group']) => (col ? col.lines.filter((l) => l.group === g) : []);
   const months = !r ? '' : r.months.length === 1 ? monthName(r.months[0]!.month) : `${monthName(r.months[0]!.month)} – ${monthName(r.months[r.months.length - 1]!.month)}`;
   return (
     <Panel title="Conversion cost" sub={months ? `${TAB[c.mode]} · ${months} · ₹ per MT of finish production` : undefined} className="rm-panel" bodyClass="rm-body"
@@ -67,65 +77,46 @@ export function RmdCostingPanel({ c }: { c: RmdCostingView }) {
       {!r || !col ? <p className="v-na">{c.error ?? 'Loading…'}</p> : (
         <>
           {r.missing.length > 0 && <p className="v-warn hc-note">Costing not filled for {list(r.missing)} — Edit costing.</p>}
+          {/* As the plant's sheet, and nothing it doesn't have (the user, 9 Dec 2026): Particular · Mt · % · Cost/Mt. As the
+              sheet, power's kWh/MT and the month's ₹ sit in the Mt column, coal's kg/MT in its name. */}
           <div className="pd-table-wrap">
             <table className="grid pd-table hc-table" aria-label="RMD conversion cost sheet">
-              <thead><tr><th>Item</th><th className="r">Rate (₹)</th><th className="r">Quantity</th><th className="r">% · kWh/MT</th><th className="r">Cost (₹)</th><th className="r">₹/MT</th></tr></thead>
+              <thead><tr><th>Particular</th><th className="r">Mt</th><th className="r">%</th><th className="r">Cost/Mt</th></tr></thead>
               <tbody>
-                <tr><td><b>Billet consumption</b> <span className="hc-src">ERP</span></td><td /><td className="num r">{col.billetMt == null ? '—' : `${fixed(col.billetMt, 2)} MT`}</td><td /><td /><td /></tr>
-                <tr><td><b>Finish production</b> <span className="hc-src">ERP · Prime + SL</span></td><td /><td className="num r">{col.productionMt == null ? '—' : `${fixed(col.productionMt, 2)} MT`}</td><td /><td /><td /></tr>
-                <tr className="hc-sec"><td colSpan={6}>Losses · ₹ per MT</td></tr>
-                {rows('loss').map((l) => (
-                  <tr key={l.key}>
-                    <td><b>{l.label}</b> <span className="hc-src">{SRC[l.source]}</span></td>
-                    <td className="num r">{rs0(l.rate)}</td>
-                    <td className="num r">{l.qty == null ? '—' : `${fixed(l.qty, 2)} MT`}</td>
-                    <td className="num r">{l.pct == null ? '—' : `${fixed(l.pct, 2)} %`}</td>
-                    <td className="num r">{rs0(l.rs)}</td>
-                    <td className="num r">{rs2(l.rsPerMt)}</td>
-                  </tr>
-                ))}
-                <tr className="hc-sec"><td colSpan={6}>Power · ₹ per kWh</td></tr>
-                {rows('power').map((l) => (
-                  <tr key={l.key}>
-                    <td><b>{l.label}</b> <span className="hc-src">Typed kWh/MT</span></td>
-                    <td className="num r">{rs2(l.rate)}</td>
-                    <td className="num r">{l.qty == null ? '—' : `${fixed(l.qty, 0)} kWh`}</td>
-                    <td className="num r">{l.kwhPerMt == null ? '—' : fixed(l.kwhPerMt, 2)}</td>
-                    <td className="num r">{rs0(l.rs)}</td>
-                    <td className="num r">{rs2(l.rsPerMt)}</td>
-                  </tr>
-                ))}
-                <tr className="hc-sec"><td colSpan={6}>Other costs</td></tr>
-                {rows('other').map((l) => (
-                  <tr key={l.key}>
-                    <td><b>{l.label}</b> <span className="hc-src">{l.key === 'salesCommission' ? 'Typed ₹/MT' : WHO[l.key] ? `Typed · ${WHO[l.key]}` : 'Typed · by production'}</span></td>
-                    <td className="num r">{rs0(l.rate)}</td><td /><td />
-                    <td className="num r">{rs0(l.rs)}</td>
-                    <td className="num r">{rs2(l.rsPerMt)}</td>
-                  </tr>
-                ))}
-                <tr className="hc-total"><td>Losses</td><td /><td /><td /><td className="num r">{rs0(col.totals.lossRs)}</td><td className="num r">{rs2(col.totals.lossPerMt)}</td></tr>
-                <tr className="hc-total"><td>Power</td><td /><td /><td /><td className="num r">{rs0(col.totals.powerRs)}</td><td className="num r">{rs2(col.totals.powerPerMt)}</td></tr>
-                <tr className="hc-total"><td>Other costs</td><td /><td /><td /><td className="num r">{rs0(col.totals.otherRs)}</td><td className="num r">{rs2(col.totals.otherPerMt)}</td></tr>
-                <tr className="hc-total hc-key"><td>Conversion cost</td><td /><td /><td /><td className="num r">{rs0(col.totals.conversionRs)}</td><td className="num r">{rs2(col.totals.conversionPerMt)}</td></tr>
+                <tr><td><b>Billet Consumption (Mt)</b></td><td className="num r">{mt(col.billetMt)}</td><td /><td /></tr>
+                <tr><td><b>Finish Production (Mt)</b></td><td className="num r">{mt(col.productionMt)}</td><td /><td /></tr>
+                {col.lines.map((l) => {
+                  // A row of the other rolling only is blank on this tab, as the sheet leaves it.
+                  const off = (c.mode === 'online' && OFFLINE_ONLY.has(l.key)) || (c.mode === 'offline' && l.key === 'salary');
+                  return (
+                    <tr key={l.key}>
+                      <td><b>{nameOf(l)}</b></td>
+                      <td className="num r">{off || l.key === 'salesCommission' ? '' : l.group === 'loss' ? mt(l.qty) : l.group === 'power' ? rs2(l.kwhPerMt) : rs0(l.rs)}</td>
+                      <td className="num r">{l.group === 'loss' ? (l.pct == null ? '—' : `${fixed(l.pct, 2)} %`) : ''}</td>
+                      <td className="num r">{off ? '' : rs2(l.rsPerMt)}</td>
+                    </tr>
+                  );
+                })}
+                <tr className="hc-total hc-key"><td>Conversion Cost (Total)</td><td /><td /><td className="num r">{rs2(col.totals.conversionPerMt)}</td></tr>
               </tbody>
             </table>
           </div>
         </>
       )}
       <CostingInputs mill="rmd" open={edit} onClose={() => setEdit(false)} fields={FIELDS}
-        note="Miss roll, end cut, chip off, burning loss, short length, billet consumption and finish production come from the ERP, per rolling. Monthly ₹ are split between Online and Offline by production; salary goes to Online, coal, PCI and re-heating to Offline." />
+        note="One rate for both rollings. The losses, billet consumption, finish production, power kWh/MT and coal MT come from the ERP, per rolling. Monthly ₹ are split between Online and Offline by production; salary goes to Online, PCI and re-heating to Offline; sales commission is on all production." />
     </Panel>
   );
 }
 
 const FORMULA = [
-  'Each row ₹ ÷ finish production (Prime + SL) of the tab = its ₹/MT; Conversion cost = every row added (the sheet\'s row 23)',
-  'Miss roll, end cut, chip off = ERP MT × scrap rate; burning loss and short length × their own rates — per rolling; % = MT ÷ billet consumption × 100',
-  'Power = typed kWh/MT of the rolling × production × ₹/kWh (the meters can\'t split Online and Offline)',
-  'Roll, store, branding, contractor, loading contractor: the month\'s ₹ split between Online and Offline by production; salary Online only; coal, PCI, re-heating furnace Offline only (as the sheet)',
-  'Sales commission / Bandhan: ₹/MT on all production (the sheet left it off Online — corrected, the user)',
-  'Online + Offline: ₹ and MT added, ÷ all production. Part of a month: the days\' ERP MT, the month\'s rates, typed ₹ by the share of the month\'s days; several months added up',
+  'Billet consumption = finish production (Prime + SL) + miss roll + end cut + chip off + burning loss',
+  'Miss roll, end cut, chip off, burning loss, short length: % = MT ÷ billet consumption × 100; ₹/MT = MT × the row\'s rate ÷ billet consumption',
+  'Power ₹/MT = kWh/MT (the dashboard\'s: ERP TOTAL_POWER_CONSUMPTION ÷ Prime + SL of the rolling) × ₹/kWh',
+  'Coal ₹/MT = coal MT (ERP, Offline) × ₹ per MT of coal ÷ finish production — Offline only; kg/MT as the dashboard\'s',
+  'Roll, store, branding, contractor, loading contractor: the month\'s ₹ split between Online and Offline by production, ÷ finish production; salary Online only; PCI, re-heating furnace Offline only',
+  'Sales commission / Bandhan: ₹/MT on all production, Online and Offline (the plant, 9 Dec 2026)',
+  'Conversion cost = every row\'s ₹/MT added (the sheet\'s row 23). Online + Offline: ₹ and MT added. Part of a month: the days\' ERP MT, the month\'s rates, typed ₹ by the share of the month\'s days',
 ];
 
 export function RmdCostingDrawer({ open, onClose, c }: { open: boolean; onClose: () => void; c: RmdCostingView }) {
@@ -168,9 +159,9 @@ export function RmdCostingDrawer({ open, onClose, c }: { open: boolean; onClose:
             sources={[
               { name: 'ERP', rows: [
                 ['Table', 'ATTR_TRAN_DATA_HEAD / BODY, Production Log Sheet FA-SKJ; Online RO001, Offline RO002'],
-                ['Field', 'INPUT_MT (billet consumption), PRODUCT_PRIME_SLENGTH_MT (finish production), MISROLL_MT, ENDCUT_MT, CHIP_OFF_MT, BLOSS_MT, FINISH_PRODUCT_SLENGTH_MT'],
+                ['Field', 'PRODUCT_PRIME_SLENGTH_MT (finish production), MISROLL_MT, ENDCUT_MT, CHIP_OFF_MT, BLOSS_MT, FINISH_PRODUCT_SLENGTH_MT, TOTAL_POWER_CONSUMPTION, TOTAL_COAL_CONSUMPTION'],
               ] },
-              { name: 'Dashboard', rows: [['Edit costing', 'the month\'s rates per rolling, ₹/kWh and kWh/MT per rolling, roll, store, branding, salary, contractor, loading contractor, coal, PCI, re-heating furnace, sales commission — saved to the logbook (ca-inputs/rmd-costing)']] },
+              { name: 'Dashboard', rows: [['Edit costing', 'the month\'s loss rates, ₹/kWh, ₹ per MT of coal, roll, store, branding, salary, contractor, loading contractor, PCI, re-heating furnace, sales commission — saved to the logbook (ca-inputs/rmd-costing)']] },
             ]}
             formula={FORMULA}
           />
@@ -181,25 +172,19 @@ export function RmdCostingDrawer({ open, onClose, c }: { open: boolean; onClose:
 }
 
 const FIELDS: CostingFieldGroup<RmdCostingKey>[] = [
-  { group: 'Online · rates, ₹ per MT', items: [
-    { key: 'scrapRateOnline', label: 'Scrap — miss roll, end cut, chip off' }, { key: 'burningLossRateOnline', label: 'Burning loss' },
-    { key: 'shortLengthRateOnline', label: 'Short length' },
+  { group: 'Loss rates · ₹ per MT', items: [
+    { key: 'missRollRate', label: 'Miss roll' }, { key: 'endCutRate', label: 'End cut' }, { key: 'chipOffRate', label: 'Chip off' },
+    { key: 'burningLossRate', label: 'Burning loss' }, { key: 'shortLengthRate', label: 'Short length' },
   ] },
-  { group: 'Offline · rates, ₹ per MT', items: [
-    { key: 'scrapRateOffline', label: 'Scrap — miss roll, end cut, chip off' }, { key: 'burningLossRateOffline', label: 'Burning loss' },
-    { key: 'shortLengthRateOffline', label: 'Short length' },
-  ] },
-  { group: 'Power', items: [
-    { key: 'powerRate', label: 'Power rate (₹ per kWh)' }, { key: 'kwhPerMtOnline', label: 'Online (kWh per MT)' },
-    { key: 'kwhPerMtOffline', label: 'Offline (kWh per MT)' },
+  { group: 'Power and coal', items: [
+    { key: 'powerRate', label: 'Power rate (₹ per kWh)' }, { key: 'coalRate', label: 'Coal rate (₹ per MT of coal)' },
   ] },
   { group: 'Costs for the month · ₹ (split by production)', items: [
     { key: 'rollRs', label: 'Roll consumption' }, { key: 'storeRs', label: 'Store consumption' }, { key: 'brandingRs', label: 'Branding' },
     { key: 'contractorRs', label: 'Contractor cost' }, { key: 'loadingContractorRs', label: 'Loading contractor cost' },
   ] },
   { group: 'Costs for the month · ₹ (one rolling)', items: [
-    { key: 'salaryRs', label: 'Salary — Online' }, { key: 'coalRs', label: 'Coal consumption — Offline' },
-    { key: 'pciRs', label: 'PCI cost — Offline' }, { key: 'reheatingRs', label: 'Re-heating furnace — Offline' },
+    { key: 'salaryRs', label: 'Salary — Online' }, { key: 'pciRs', label: 'PCI cost — Offline' }, { key: 'reheatingRs', label: 'Re-heating furnace — Offline' },
   ] },
   { group: 'Sales', items: [{ key: 'salesCommissionPerMt', label: 'Sales commission / Bandhan (₹ per MT)' }] },
 ];

@@ -263,7 +263,7 @@ export function rmdPowerReport(env: Env, from: string, to: string, nowMs = Date.
 const ERP_METER = 'ERP log sheet';
 
 /** RMD Online / Offline power: the ERP log sheet entries of that rolling, shaped as the logbook report. */
-function rmdErpPowerReport(env: Env, from: string, to: string, mode: 'online' | 'offline'): PowerReport {
+export function rmdErpPowerReport(env: Env, from: string, to: string, mode: 'online' | 'offline'): PowerReport {
   const cache = readErpRmdProduction(env);
   const rows = rmdLogRows(env, mode);
   const inRange = rows.filter((r) => r.date >= from && r.date <= to);

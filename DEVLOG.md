@@ -949,3 +949,24 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   (`fetchFormEntries`; nothing written) — the only entries so far are the 7 Dec test ones ("test" in Checked By, left
   out), so the four cards have nothing to show until the plant files real entries. Tests: hsm-delays unit 5 / 5;
   hsm-breakdown-split e2e 2 / 2 (the live one now checks the real 8 Dec entry). Not committed.
+- **9 Dec 2026** — **RMD costing follows the plant's annotated sheet** ("RMD Costing Sheet.xlsx", repo root, now
+  gitignored — it holds the plant's ₹; no plant figures here). Rules from the plant's notes and the user's answers:
+  billet consumption = finish (Prime + SL) + miss roll + end cut + chip off + burning loss; each loss % = MT ÷ billet ×
+  100 and ₹/MT = MT × its own rate ÷ billet (was ÷ production, one scrap rate for three rows); power kWh/MT from the
+  dashboard (`rmdErpPowerReport`, now exported — Specific energy per rolling) × ₹/kWh (typed kWh/MT boxes gone); coal =
+  the dashboard's coal MT (ERP, Offline) × ₹ per MT of coal ÷ Offline production, kg/MT as the dashboard's (Offline
+  production also on the Both column); roll, store, branding, contractor, loading contractor, salary (Online only),
+  PCI and re-heating (Offline only) typed ₹ — the plant asked for roll / store / branding to be typed (their figures
+  matched no ERP query, incl. branding's item list); sales commission ₹/MT on all production (the plant confirmed,
+  after their sheet left Online blank); one rate per item for both rollings; running-hours rows stay out. Conversion
+  cost = the rows' ₹/MT added (losses ÷ billet, power ÷ its MT, the rest ÷ production), as the sheet's row 23. Inputs
+  re-keyed (`missRollRate` … `shortLengthRate`, `coalRate`; per-rolling rates, `kwhPerMt*`, `coalRs` gone);
+  `costingStore` gained a legacy-key fallback, so the month the plant already saved (November) keeps its rates and ₹ —
+  only the new coal rate is empty, so it shows "not filled" until that is typed. Checked locally (not kept) with the
+  plant's July sheet: every row matches but three of the sheet's own inconsistencies (a rounded typed loading figure,
+  a combined kWh/MT that isn't the mix of its two columns, Online sales commission — confirmed). Tests (made-up
+  figures): rmd-costing unit 9 / 9; rmd-costing e2e 2 / 2 (fixture regenerated from the backend). Then (the user:
+  "anything not in the sheet should not be in the conversion cost table"): the table is the sheet's — Particular · Mt ·
+  % · Cost/Mt, the sheet's row names; power's kWh/MT and the month's ₹ in the Mt column and coal's kg/MT in its name
+  ("Coal Consumption @… kg"), as the sheet; rate and ₹ columns, subtotal rows, section headings and source tags gone; a
+  row of the other rolling only is blank on that tab (as the sheet). Cards and drill-down unchanged. Not committed.

@@ -1,12 +1,12 @@
 {
- "note": "Made-up figures for the e2e test — not the plant's costing.",
+ "note": "Made-up figures (not the plant's), worked by the backend's own rmdColumns — regenerate when the costing rules change (9 Dec 2026).",
  "report": {
   "from": "2026-07-01",
   "to": "2026-07-31",
   "missing": [],
   "columns": {
    "online": {
-    "billetMt": 8300,
+    "billetMt": 8280,
     "productionMt": 8000,
     "lines": [
      {
@@ -17,30 +17,30 @@
       "rate": 6000,
       "qty": 40,
       "rs": 240000,
-      "rsPerMt": 30,
-      "pct": 0.48192771084337355
+      "rsPerMt": 28.985507246376812,
+      "pct": 0.4830917874396135
      },
      {
       "key": "endCut",
       "label": "End cut",
       "group": "loss",
       "source": "erp",
-      "rate": 6000,
+      "rate": 5000,
       "qty": 120,
-      "rs": 720000,
-      "rsPerMt": 90,
-      "pct": 1.4457831325301205
+      "rs": 600000,
+      "rsPerMt": 72.46376811594203,
+      "pct": 1.4492753623188406
      },
      {
       "key": "chipOff",
       "label": "Chip off",
       "group": "loss",
       "source": "erp",
-      "rate": 6000,
+      "rate": 4000,
       "qty": 40,
-      "rs": 240000,
-      "rsPerMt": 30,
-      "pct": 0.48192771084337355
+      "rs": 160000,
+      "rsPerMt": 19.32367149758454,
+      "pct": 0.4830917874396135
      },
      {
       "key": "burningLoss",
@@ -50,8 +50,8 @@
       "rate": 30000,
       "qty": 80,
       "rs": 2400000,
-      "rsPerMt": 300,
-      "pct": 0.9638554216867471
+      "rsPerMt": 289.8550724637681,
+      "pct": 0.966183574879227
      },
      {
       "key": "shortLength",
@@ -61,16 +61,17 @@
       "rate": 3000,
       "qty": 60,
       "rs": 180000,
-      "rsPerMt": 22.5,
-      "pct": 0.7228915662650602
+      "rsPerMt": 21.73913043478261,
+      "pct": 0.7246376811594203
      },
      {
       "key": "power",
       "label": "Power consumption",
       "group": "power",
-      "source": "typed",
+      "source": "erp",
       "rate": 6,
       "qty": 800000,
+      "mt": 8000,
       "rs": 4800000,
       "rsPerMt": 600,
       "kwhPerMt": 100
@@ -139,11 +140,13 @@
       "key": "coal",
       "label": "Coal consumption",
       "group": "other",
-      "source": "typed",
-      "rate": null,
-      "qty": null,
+      "source": "erp",
+      "rate": 10000,
+      "qty": 0,
+      "mt": 0,
       "rs": 0,
-      "rsPerMt": 0
+      "rsPerMt": 0,
+      "kgPerMt": null
      },
      {
       "key": "pci",
@@ -177,20 +180,20 @@
      }
     ],
     "totals": {
-     "lossRs": 3780000,
-     "lossPerMt": 472.5,
+     "lossRs": 3580000,
+     "lossPerMt": 432.3671497584541,
      "powerKwh": 800000,
      "powerKwhPerMt": 100,
      "powerRs": 4800000,
      "powerPerMt": 600,
      "otherRs": 11400000,
      "otherPerMt": 1425,
-     "conversionRs": 19980000,
-     "conversionPerMt": 2497.5
+     "conversionRs": 19780000,
+     "conversionPerMt": 2457.367149758454
     }
    },
    "offline": {
-    "billetMt": 2100,
+    "billetMt": 2080,
     "productionMt": 2000,
     "lines": [
      {
@@ -198,11 +201,11 @@
       "label": "Miss roll",
       "group": "loss",
       "source": "erp",
-      "rate": 5000,
+      "rate": 6000,
       "qty": 10,
-      "rs": 50000,
-      "rsPerMt": 25,
-      "pct": 0.4761904761904762
+      "rs": 60000,
+      "rsPerMt": 28.846153846153847,
+      "pct": 0.4807692307692308
      },
      {
       "key": "endCut",
@@ -212,15 +215,15 @@
       "rate": 5000,
       "qty": 30,
       "rs": 150000,
-      "rsPerMt": 75,
-      "pct": 1.4285714285714286
+      "rsPerMt": 72.11538461538461,
+      "pct": 1.4423076923076923
      },
      {
       "key": "chipOff",
       "label": "Chip off",
       "group": "loss",
       "source": "erp",
-      "rate": 5000,
+      "rate": 4000,
       "qty": 0,
       "rs": 0,
       "rsPerMt": 0,
@@ -231,30 +234,31 @@
       "label": "Burning loss",
       "group": "loss",
       "source": "erp",
-      "rate": 32000,
+      "rate": 30000,
       "qty": 40,
-      "rs": 1280000,
-      "rsPerMt": 640,
-      "pct": 1.9047619047619049
+      "rs": 1200000,
+      "rsPerMt": 576.9230769230769,
+      "pct": 1.9230769230769231
      },
      {
       "key": "shortLength",
       "label": "Short length",
       "group": "loss",
       "source": "erp",
-      "rate": 2500,
+      "rate": 3000,
       "qty": 20,
-      "rs": 50000,
-      "rsPerMt": 25,
-      "pct": 0.9523809523809524
+      "rs": 60000,
+      "rsPerMt": 28.846153846153847,
+      "pct": 0.9615384615384616
      },
      {
       "key": "power",
       "label": "Power consumption",
       "group": "power",
-      "source": "typed",
+      "source": "erp",
       "rate": 6,
       "qty": 240000,
+      "mt": 2000,
       "rs": 1440000,
       "rsPerMt": 720,
       "kwhPerMt": 120
@@ -323,11 +327,13 @@
       "key": "coal",
       "label": "Coal consumption",
       "group": "other",
-      "source": "typed",
-      "rate": null,
-      "qty": null,
-      "rs": 1000000,
-      "rsPerMt": 500
+      "source": "erp",
+      "rate": 10000,
+      "qty": 200,
+      "mt": 2000,
+      "rs": 2000000,
+      "rsPerMt": 1000,
+      "kgPerMt": 100
      },
      {
       "key": "pci",
@@ -361,20 +367,20 @@
      }
     ],
     "totals": {
-     "lossRs": 1530000,
-     "lossPerMt": 765,
+     "lossRs": 1470000,
+     "lossPerMt": 706.7307692307693,
      "powerKwh": 240000,
      "powerKwhPerMt": 120,
      "powerRs": 1440000,
      "powerPerMt": 720,
-     "otherRs": 3150000,
-     "otherPerMt": 1575,
-     "conversionRs": 6120000,
-     "conversionPerMt": 3060
+     "otherRs": 4150000,
+     "otherPerMt": 2075,
+     "conversionRs": 7060000,
+     "conversionPerMt": 3501.7307692307695
     }
    },
    "all": {
-    "billetMt": 10400,
+    "billetMt": 10360,
     "productionMt": 10000,
     "lines": [
      {
@@ -382,63 +388,64 @@
       "label": "Miss roll",
       "group": "loss",
       "source": "erp",
-      "rate": 5800,
+      "rate": 6000,
       "qty": 50,
-      "rs": 290000,
-      "rsPerMt": 29,
-      "pct": 0.4807692307692308
+      "rs": 300000,
+      "rsPerMt": 28.957528957528957,
+      "pct": 0.4826254826254826
      },
      {
       "key": "endCut",
       "label": "End cut",
       "group": "loss",
       "source": "erp",
-      "rate": 5800,
+      "rate": 5000,
       "qty": 150,
-      "rs": 870000,
-      "rsPerMt": 87,
-      "pct": 1.4423076923076923
+      "rs": 750000,
+      "rsPerMt": 72.39382239382239,
+      "pct": 1.4478764478764479
      },
      {
       "key": "chipOff",
       "label": "Chip off",
       "group": "loss",
       "source": "erp",
-      "rate": 6000,
+      "rate": 4000,
       "qty": 40,
-      "rs": 240000,
-      "rsPerMt": 24,
-      "pct": 0.38461538461538464
+      "rs": 160000,
+      "rsPerMt": 15.444015444015443,
+      "pct": 0.3861003861003861
      },
      {
       "key": "burningLoss",
       "label": "Burning loss",
       "group": "loss",
       "source": "erp",
-      "rate": 30666.666666666668,
+      "rate": 30000,
       "qty": 120,
-      "rs": 3680000,
-      "rsPerMt": 368,
-      "pct": 1.153846153846154
+      "rs": 3600000,
+      "rsPerMt": 347.4903474903475,
+      "pct": 1.1583011583011582
      },
      {
       "key": "shortLength",
       "label": "Short length",
       "group": "loss",
       "source": "erp",
-      "rate": 2875,
+      "rate": 3000,
       "qty": 80,
-      "rs": 230000,
-      "rsPerMt": 23,
-      "pct": 0.7692307692307693
+      "rs": 240000,
+      "rsPerMt": 23.166023166023166,
+      "pct": 0.7722007722007722
      },
      {
       "key": "power",
       "label": "Power consumption",
       "group": "power",
-      "source": "typed",
+      "source": "erp",
       "rate": 6,
       "qty": 1040000,
+      "mt": 10000,
       "rs": 6240000,
       "rsPerMt": 624,
       "kwhPerMt": 104
@@ -507,11 +514,13 @@
       "key": "coal",
       "label": "Coal consumption",
       "group": "other",
-      "source": "typed",
-      "rate": null,
-      "qty": null,
-      "rs": 1000000,
-      "rsPerMt": 100
+      "source": "erp",
+      "rate": 10000,
+      "qty": 200,
+      "mt": 2000,
+      "rs": 2000000,
+      "rsPerMt": 200,
+      "kgPerMt": 100
      },
      {
       "key": "pci",
@@ -545,16 +554,16 @@
      }
     ],
     "totals": {
-     "lossRs": 5310000,
-     "lossPerMt": 531,
+     "lossRs": 5050000,
+     "lossPerMt": 487.4517374517375,
      "powerKwh": 1040000,
      "powerKwhPerMt": 104,
      "powerRs": 6240000,
      "powerPerMt": 624,
-     "otherRs": 14550000,
-     "otherPerMt": 1455,
-     "conversionRs": 26100000,
-     "conversionPerMt": 2610
+     "otherRs": 15550000,
+     "otherPerMt": 1555,
+     "conversionRs": 26840000,
+     "conversionPerMt": 2666.4517374517372
     }
    }
   },
@@ -565,29 +574,26 @@
     "to": "2026-07-31",
     "share": 1,
     "inputs": {
-     "scrapRateOnline": 6000,
-     "burningLossRateOnline": 30000,
-     "shortLengthRateOnline": 3000,
-     "scrapRateOffline": 5000,
-     "burningLossRateOffline": 32000,
-     "shortLengthRateOffline": 2500,
+     "missRollRate": 6000,
+     "endCutRate": 5000,
+     "chipOffRate": 4000,
+     "burningLossRate": 30000,
+     "shortLengthRate": 3000,
      "powerRate": 6,
-     "kwhPerMtOnline": 100,
-     "kwhPerMtOffline": 120,
+     "coalRate": 10000,
      "rollRs": 1000000,
      "storeRs": 2000000,
      "brandingRs": 500000,
      "contractorRs": 1500000,
      "loadingContractorRs": 250000,
      "salaryRs": 4000000,
-     "coalRs": 1000000,
      "pciRs": 100000,
      "reheatingRs": 200000,
      "salesCommissionPerMt": 400
     },
     "columns": {
      "online": {
-      "billetMt": 8300,
+      "billetMt": 8280,
       "productionMt": 8000,
       "lines": [
        {
@@ -598,30 +604,30 @@
         "rate": 6000,
         "qty": 40,
         "rs": 240000,
-        "rsPerMt": 30,
-        "pct": 0.48192771084337355
+        "rsPerMt": 28.985507246376812,
+        "pct": 0.4830917874396135
        },
        {
         "key": "endCut",
         "label": "End cut",
         "group": "loss",
         "source": "erp",
-        "rate": 6000,
+        "rate": 5000,
         "qty": 120,
-        "rs": 720000,
-        "rsPerMt": 90,
-        "pct": 1.4457831325301205
+        "rs": 600000,
+        "rsPerMt": 72.46376811594203,
+        "pct": 1.4492753623188406
        },
        {
         "key": "chipOff",
         "label": "Chip off",
         "group": "loss",
         "source": "erp",
-        "rate": 6000,
+        "rate": 4000,
         "qty": 40,
-        "rs": 240000,
-        "rsPerMt": 30,
-        "pct": 0.48192771084337355
+        "rs": 160000,
+        "rsPerMt": 19.32367149758454,
+        "pct": 0.4830917874396135
        },
        {
         "key": "burningLoss",
@@ -631,8 +637,8 @@
         "rate": 30000,
         "qty": 80,
         "rs": 2400000,
-        "rsPerMt": 300,
-        "pct": 0.9638554216867471
+        "rsPerMt": 289.8550724637681,
+        "pct": 0.966183574879227
        },
        {
         "key": "shortLength",
@@ -642,16 +648,17 @@
         "rate": 3000,
         "qty": 60,
         "rs": 180000,
-        "rsPerMt": 22.5,
-        "pct": 0.7228915662650602
+        "rsPerMt": 21.73913043478261,
+        "pct": 0.7246376811594203
        },
        {
         "key": "power",
         "label": "Power consumption",
         "group": "power",
-        "source": "typed",
+        "source": "erp",
         "rate": 6,
         "qty": 800000,
+        "mt": 8000,
         "rs": 4800000,
         "rsPerMt": 600,
         "kwhPerMt": 100
@@ -720,11 +727,13 @@
         "key": "coal",
         "label": "Coal consumption",
         "group": "other",
-        "source": "typed",
-        "rate": null,
-        "qty": null,
+        "source": "erp",
+        "rate": 10000,
+        "qty": 0,
+        "mt": 0,
         "rs": 0,
-        "rsPerMt": 0
+        "rsPerMt": 0,
+        "kgPerMt": null
        },
        {
         "key": "pci",
@@ -758,20 +767,20 @@
        }
       ],
       "totals": {
-       "lossRs": 3780000,
-       "lossPerMt": 472.5,
+       "lossRs": 3580000,
+       "lossPerMt": 432.3671497584541,
        "powerKwh": 800000,
        "powerKwhPerMt": 100,
        "powerRs": 4800000,
        "powerPerMt": 600,
        "otherRs": 11400000,
        "otherPerMt": 1425,
-       "conversionRs": 19980000,
-       "conversionPerMt": 2497.5
+       "conversionRs": 19780000,
+       "conversionPerMt": 2457.367149758454
       }
      },
      "offline": {
-      "billetMt": 2100,
+      "billetMt": 2080,
       "productionMt": 2000,
       "lines": [
        {
@@ -779,11 +788,11 @@
         "label": "Miss roll",
         "group": "loss",
         "source": "erp",
-        "rate": 5000,
+        "rate": 6000,
         "qty": 10,
-        "rs": 50000,
-        "rsPerMt": 25,
-        "pct": 0.4761904761904762
+        "rs": 60000,
+        "rsPerMt": 28.846153846153847,
+        "pct": 0.4807692307692308
        },
        {
         "key": "endCut",
@@ -793,15 +802,15 @@
         "rate": 5000,
         "qty": 30,
         "rs": 150000,
-        "rsPerMt": 75,
-        "pct": 1.4285714285714286
+        "rsPerMt": 72.11538461538461,
+        "pct": 1.4423076923076923
        },
        {
         "key": "chipOff",
         "label": "Chip off",
         "group": "loss",
         "source": "erp",
-        "rate": 5000,
+        "rate": 4000,
         "qty": 0,
         "rs": 0,
         "rsPerMt": 0,
@@ -812,30 +821,31 @@
         "label": "Burning loss",
         "group": "loss",
         "source": "erp",
-        "rate": 32000,
+        "rate": 30000,
         "qty": 40,
-        "rs": 1280000,
-        "rsPerMt": 640,
-        "pct": 1.9047619047619049
+        "rs": 1200000,
+        "rsPerMt": 576.9230769230769,
+        "pct": 1.9230769230769231
        },
        {
         "key": "shortLength",
         "label": "Short length",
         "group": "loss",
         "source": "erp",
-        "rate": 2500,
+        "rate": 3000,
         "qty": 20,
-        "rs": 50000,
-        "rsPerMt": 25,
-        "pct": 0.9523809523809524
+        "rs": 60000,
+        "rsPerMt": 28.846153846153847,
+        "pct": 0.9615384615384616
        },
        {
         "key": "power",
         "label": "Power consumption",
         "group": "power",
-        "source": "typed",
+        "source": "erp",
         "rate": 6,
         "qty": 240000,
+        "mt": 2000,
         "rs": 1440000,
         "rsPerMt": 720,
         "kwhPerMt": 120
@@ -904,11 +914,13 @@
         "key": "coal",
         "label": "Coal consumption",
         "group": "other",
-        "source": "typed",
-        "rate": null,
-        "qty": null,
-        "rs": 1000000,
-        "rsPerMt": 500
+        "source": "erp",
+        "rate": 10000,
+        "qty": 200,
+        "mt": 2000,
+        "rs": 2000000,
+        "rsPerMt": 1000,
+        "kgPerMt": 100
        },
        {
         "key": "pci",
@@ -942,20 +954,20 @@
        }
       ],
       "totals": {
-       "lossRs": 1530000,
-       "lossPerMt": 765,
+       "lossRs": 1470000,
+       "lossPerMt": 706.7307692307693,
        "powerKwh": 240000,
        "powerKwhPerMt": 120,
        "powerRs": 1440000,
        "powerPerMt": 720,
-       "otherRs": 3150000,
-       "otherPerMt": 1575,
-       "conversionRs": 6120000,
-       "conversionPerMt": 3060
+       "otherRs": 4150000,
+       "otherPerMt": 2075,
+       "conversionRs": 7060000,
+       "conversionPerMt": 3501.7307692307695
       }
      },
      "all": {
-      "billetMt": 10400,
+      "billetMt": 10360,
       "productionMt": 10000,
       "lines": [
        {
@@ -963,63 +975,64 @@
         "label": "Miss roll",
         "group": "loss",
         "source": "erp",
-        "rate": 5800,
+        "rate": 6000,
         "qty": 50,
-        "rs": 290000,
-        "rsPerMt": 29,
-        "pct": 0.4807692307692308
+        "rs": 300000,
+        "rsPerMt": 28.957528957528957,
+        "pct": 0.4826254826254826
        },
        {
         "key": "endCut",
         "label": "End cut",
         "group": "loss",
         "source": "erp",
-        "rate": 5800,
+        "rate": 5000,
         "qty": 150,
-        "rs": 870000,
-        "rsPerMt": 87,
-        "pct": 1.4423076923076923
+        "rs": 750000,
+        "rsPerMt": 72.39382239382239,
+        "pct": 1.4478764478764479
        },
        {
         "key": "chipOff",
         "label": "Chip off",
         "group": "loss",
         "source": "erp",
-        "rate": 6000,
+        "rate": 4000,
         "qty": 40,
-        "rs": 240000,
-        "rsPerMt": 24,
-        "pct": 0.38461538461538464
+        "rs": 160000,
+        "rsPerMt": 15.444015444015443,
+        "pct": 0.3861003861003861
        },
        {
         "key": "burningLoss",
         "label": "Burning loss",
         "group": "loss",
         "source": "erp",
-        "rate": 30666.666666666668,
+        "rate": 30000,
         "qty": 120,
-        "rs": 3680000,
-        "rsPerMt": 368,
-        "pct": 1.153846153846154
+        "rs": 3600000,
+        "rsPerMt": 347.4903474903475,
+        "pct": 1.1583011583011582
        },
        {
         "key": "shortLength",
         "label": "Short length",
         "group": "loss",
         "source": "erp",
-        "rate": 2875,
+        "rate": 3000,
         "qty": 80,
-        "rs": 230000,
-        "rsPerMt": 23,
-        "pct": 0.7692307692307693
+        "rs": 240000,
+        "rsPerMt": 23.166023166023166,
+        "pct": 0.7722007722007722
        },
        {
         "key": "power",
         "label": "Power consumption",
         "group": "power",
-        "source": "typed",
+        "source": "erp",
         "rate": 6,
         "qty": 1040000,
+        "mt": 10000,
         "rs": 6240000,
         "rsPerMt": 624,
         "kwhPerMt": 104
@@ -1088,11 +1101,13 @@
         "key": "coal",
         "label": "Coal consumption",
         "group": "other",
-        "source": "typed",
-        "rate": null,
-        "qty": null,
-        "rs": 1000000,
-        "rsPerMt": 100
+        "source": "erp",
+        "rate": 10000,
+        "qty": 200,
+        "mt": 2000,
+        "rs": 2000000,
+        "rsPerMt": 200,
+        "kgPerMt": 100
        },
        {
         "key": "pci",
@@ -1126,16 +1141,16 @@
        }
       ],
       "totals": {
-       "lossRs": 5310000,
-       "lossPerMt": 531,
+       "lossRs": 5050000,
+       "lossPerMt": 487.4517374517375,
        "powerKwh": 1040000,
        "powerKwhPerMt": 104,
        "powerRs": 6240000,
        "powerPerMt": 624,
-       "otherRs": 14550000,
-       "otherPerMt": 1455,
-       "conversionRs": 26100000,
-       "conversionPerMt": 2610
+       "otherRs": 15550000,
+       "otherPerMt": 1555,
+       "conversionRs": 26840000,
+       "conversionPerMt": 2666.4517374517372
       }
      }
     }
@@ -1145,28 +1160,25 @@
  "saved": {
   "month": "2026-07",
   "saved": true,
+  "savedAt": "2026-08-02T10:00:00.000Z",
+  "savedBy": "test@example.com",
   "values": {
-   "scrapRateOnline": 6000,
-   "burningLossRateOnline": 30000,
-   "shortLengthRateOnline": 3000,
-   "scrapRateOffline": 5000,
-   "burningLossRateOffline": 32000,
-   "shortLengthRateOffline": 2500,
+   "missRollRate": 6000,
+   "endCutRate": 5000,
+   "chipOffRate": 4000,
+   "burningLossRate": 30000,
+   "shortLengthRate": 3000,
    "powerRate": 6,
-   "kwhPerMtOnline": 100,
-   "kwhPerMtOffline": 120,
+   "coalRate": 10000,
    "rollRs": 1000000,
    "storeRs": 2000000,
    "brandingRs": 500000,
    "contractorRs": 1500000,
    "loadingContractorRs": 250000,
    "salaryRs": 4000000,
-   "coalRs": 1000000,
    "pciRs": 100000,
    "reheatingRs": 200000,
    "salesCommissionPerMt": 400
-  },
-  "savedAt": "2026-12-07T10:00:00Z",
-  "savedBy": "test@example.com"
+  }
  }
 }

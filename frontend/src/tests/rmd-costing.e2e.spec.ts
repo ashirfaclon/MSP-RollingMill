@@ -1,5 +1,5 @@
 /**
- * RMD costing on Condition Analytics (the user, 7 Dec 2026): the plant's conversion cost sheet replaces the CA inputs
+ * RMD costing on Condition Analytics (the user, 7 Dec 2026; the plant's notes on each row, 9 Dec 2026): the plant's conversion cost sheet replaces the CA inputs
  * on RMD — cards Actual rate (Online / Offline only — not under Both, the user 8 Dec 2026) · Specific energy ·
  * Conversion cost · Power cost · Losses cost in one row; the sheet's
  * Online / Offline / Online + Offline column on the matching tab; drill-down; Edit costing. The filled case is a
@@ -62,21 +62,33 @@ test('a filled month (made-up figures): each tab its column, drill-down, Edit co
   const sheet = page.getByRole('table', { name: 'RMD conversion cost sheet' });
 
   await rolling(page, 'Online');
-  await expect(card(page, 'Conversion cost').locator('.rm-card-value')).toHaveText(/^2,497\.5\s*₹\/MT$/);
+  await expect(card(page, 'Conversion cost').locator('.rm-card-value')).toHaveText(/^2,457\.37\s*₹\/MT$/);
   await expect(card(page, 'Power cost').locator('.rm-card-value')).toHaveText(/^600\s*₹\/MT$/);
-  await expect(card(page, 'Losses cost').locator('.rm-card-value')).toHaveText(/^472\.5\s*₹\/MT$/);
-  await expect(sheet.locator('tr', { hasText: 'Salary' })).toContainText('500');
+  await expect(card(page, 'Losses cost').locator('.rm-card-value')).toHaveText(/^432\.37\s*₹\/MT$/);
+  // Only what the plant's sheet has: Particular · Mt · % · Cost/Mt (the user, 9 Dec 2026).
+  await expect(sheet.locator('thead th')).toHaveText(['Particular', 'Mt', '%', 'Cost/Mt']);
+  await expect(sheet.getByRole('row', { name: /^Salary/ }).locator('td').last()).toHaveText('500');
+  // Losses ÷ billet consumption (8,280 MT): miss roll 40 MT → 0.48 %, ₹ 2,40,000 → 28.99 ₹/MT.
+  await expect(sheet.getByRole('row', { name: /^Miss roll/ })).toContainText('0.48 %');
+  await expect(sheet.getByRole('row', { name: /^Miss roll/ }).locator('td').last()).toHaveText('28.99');
+  await expect(sheet.getByRole('row', { name: /^Billet Consumption/ })).toContainText('8,280');
+  await expect(sheet.getByRole('row', { name: /^Power Consumption/ }).locator('td').nth(1)).toHaveText('100');   // kWh/MT, as the sheet
+  await expect(sheet.getByRole('row', { name: /^Power Consumption/ }).locator('td').last()).toHaveText('600');
+  for (const gone of ['Losses', 'Power', 'Other costs']) await expect(sheet.getByRole('row', { name: gone, exact: true })).toHaveCount(0);
+  await expect(sheet.getByRole('row', { name: /^Sales Commission/ }).locator('td').last()).toHaveText('400');
+  await expect(sheet.getByRole('row', { name: /^PCI Cost/ }).locator('td').last()).toHaveText('');   // Offline only: blank on Online
   await sheet.scrollIntoViewIfNeeded();
   await page.screenshot({ path: `${S}/rmd-costing-sample-online.png`, fullPage: true });
 
   await rolling(page, 'Offline');
-  await expect(card(page, 'Conversion cost').locator('.rm-card-value')).toHaveText(/^3,060\s*₹\/MT$/);
-  await expect(sheet.locator('tr', { hasText: 'Coal consumption' })).toContainText('500');
-  await expect(sheet.locator('tr', { hasText: 'Salary' }).locator('td').last()).toHaveText('0');
+  await expect(card(page, 'Conversion cost').locator('.rm-card-value')).toHaveText(/^3,501\.73\s*₹\/MT$/);
+  // Coal: 200 MT × ₹10,000 ÷ 2,000 MT = 1,000 ₹/MT; 100 kg/MT.
+  await expect(sheet.getByRole('row', { name: /^Coal Consumption @100 kg/ }).locator('td').last()).toHaveText('1,000');
+  await expect(sheet.getByRole('row', { name: /^Salary/ }).locator('td').last()).toHaveText('');   // Online only: blank here, as the sheet
 
   await rolling(page, 'Both');
-  await expect(card(page, 'Conversion cost').locator('.rm-card-value')).toHaveText(/^2,610\s*₹\/MT$/);
-  await expect(sheet.locator('tr', { hasText: 'Finish production' })).toContainText('10,000');
+  await expect(card(page, 'Conversion cost').locator('.rm-card-value')).toHaveText(/^2,666\.45\s*₹\/MT$/);
+  await expect(sheet.getByRole('row', { name: /^Finish Production/ })).toContainText('10,000');
 
   await card(page, 'Conversion cost').click();
   const drawer = page.getByRole('dialog');
@@ -89,9 +101,13 @@ test('a filled month (made-up figures): each tab its column, drill-down, Edit co
   await page.getByRole('button', { name: 'Edit costing' }).click();
   const form = page.getByRole('dialog');
   await form.locator('input[type="month"]').fill('2026-07');
-  await expect(form.getByRole('region', { name: 'Online · rates, ₹ per MT' }).getByLabel('Burning loss')).toHaveValue('30000');
-  await expect(form.getByLabel('Offline (kWh per MT)')).toHaveValue('120');
+  // One rate per row for both rollings: no Online / Offline rate groups, no typed kWh/MT.
+  await expect(form.getByRole('region', { name: 'Loss rates · ₹ per MT' }).getByLabel('Burning loss')).toHaveValue('30000');
+  await expect(form.getByLabel('Chip off')).toHaveValue('4000');
+  await expect(form.getByLabel('Coal rate (₹ per MT of coal)')).toHaveValue('10000');
   await expect(form.getByLabel('Salary — Online')).toHaveValue('4000000');
+  await expect(form).not.toContainText('Online · rates');
+  await expect(form).not.toContainText('kWh per MT');
   await expect(form).toContainText('Last saved by test@example.com');
   await page.waitForTimeout(700);
   await page.screenshot({ path: `${S}/rmd-costing-edit.png` });

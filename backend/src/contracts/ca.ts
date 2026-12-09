@@ -190,21 +190,21 @@ export type SavedHsmCosting = SavedCosting<HsmCostingKey>;
 export type HsmCostingSaveBody = CostingSaveBody<HsmCostingKey>;
 
 /**
- * RMD costing — the plant's own conversion cost sheet ("Conversion_Cost_July26.xlsx", the user, 7 Dec 2026), replacing
- * the CA inputs on RMD: Online, Offline and Online + Offline columns, each row ₹ per MT of finish production.
+ * RMD costing — the plant's own conversion cost sheet (the user, 7 Dec 2026; as the plant annotated it, 9 Dec 2026),
+ * replacing the CA inputs on RMD: Online, Offline and Online + Offline columns. The month's typed figures — every rate
+ * one figure for both rollings (the user, 9 Dec 2026).
  */
 export interface RmdCostingInputs {
-  /** ₹ per MT — miss roll, end cut and chip off (scrap), burning loss, short length; Online and Offline. */
-  scrapRateOnline: number;
-  burningLossRateOnline: number;
-  shortLengthRateOnline: number;
-  scrapRateOffline: number;
-  burningLossRateOffline: number;
-  shortLengthRateOffline: number;
-  /** ₹ per kWh, and kWh per MT of each rolling (the meters can't tell them apart). */
+  /** ₹ per MT of each loss. */
+  missRollRate: number;
+  endCutRate: number;
+  chipOffRate: number;
+  burningLossRate: number;
+  shortLengthRate: number;
+  /** ₹ per kWh (kWh/MT from the dashboard). */
   powerRate: number;
-  kwhPerMtOnline: number;
-  kwhPerMtOffline: number;
+  /** ₹ per MT of coal (coal MT from the dashboard, Offline). */
+  coalRate: number;
   /** ₹ for the month, split between Online and Offline by production. */
   rollRs: number;
   storeRs: number;
@@ -214,10 +214,9 @@ export interface RmdCostingInputs {
   /** ₹ for the month, Online only (as the sheet). */
   salaryRs: number;
   /** ₹ for the month, Offline only (as the sheet). */
-  coalRs: number;
   pciRs: number;
   reheatingRs: number;
-  /** ₹ per MT of all production. */
+  /** ₹ per MT of all production, Online and Offline (the plant, 9 Dec 2026). */
   salesCommissionPerMt: number;
 }
 export type RmdCostingKey = keyof RmdCostingInputs;
@@ -229,16 +228,20 @@ export interface RmdCostLine {
   label: string;
   group: 'loss' | 'power' | 'other';
   source: 'erp' | 'typed';
-  /** ₹ per MT (losses, sales commission) or ₹ per kWh (power); null for a lump sum. */
+  /** ₹ per MT (losses, coal, sales commission) or ₹ per kWh (power); null for a lump sum. */
   rate: number | null;
-  /** MT (losses) or kWh (power); null otherwise or when its source has nothing. */
+  /** MT (losses, coal) or kWh (power); null otherwise or when its source has nothing. */
   qty: number | null;
+  /** Power: the Prime + SL its kWh are for (the days with both); coal: the Offline Prime + SL it is for. */
+  mt?: number | null;
   /** Losses: qty ÷ billet consumption × 100. */
   pct?: number | null;
-  /** Power: kWh ÷ production. */
+  /** Power: kWh ÷ mt — the dashboard's kWh/MT. */
   kwhPerMt?: number | null;
+  /** Coal: kg per MT of Offline finish production (as the dashboard's coal). */
+  kgPerMt?: number | null;
   rs: number | null;
-  /** rs ÷ finish production. */
+  /** Losses: rs ÷ billet consumption; power: rs ÷ mt; the rest: rs ÷ finish production. */
   rsPerMt: number | null;
 }
 export interface RmdCostColumn {

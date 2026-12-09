@@ -15,8 +15,11 @@ const checkMonth = (m: unknown) => {
   if (!/^\d{4}-\d{2}$/.test(String(m))) throw new HttpError(400, 'bad_month', 'month must be YYYY-MM');
 };
 
-/** One mill's costing entries: the popup's field → the entry's key. */
-function costingStore<K extends string>(formId: string, keys: Record<K, string>) {
+/**
+ * One mill's costing entries: the popup's field → the entry's key. `legacy`: older keys a field is read from when its
+ * own is not in a saved entry (a month saved before the fields changed keeps what still applies).
+ */
+function costingStore<K extends string>(formId: string, keys: Record<K, string>, legacy: Partial<Record<K, string[]>> = {}) {
   const fields = Object.keys(keys) as K[];
   const entry = (body: CostingSaveBody<K>): Record<string, unknown> => {
     checkMonth(body?.month);
@@ -42,7 +45,8 @@ function costingStore<K extends string>(formId: string, keys: Record<K, string>)
     const meta = last.metadata ?? {};
     return {
       month, saved: true,
-      values: Object.fromEntries(fields.map((k) => [k, num(last.result?.[keys[k]])])) as Record<K, number | null>,
+      values: Object.fromEntries(fields.map((k) => [k,
+        num(last.result?.[keys[k]]) ?? (legacy[k] ?? []).map((o) => num(last.result?.[o])).find((v) => v !== null) ?? null])) as Record<K, number | null>,
       savedAt: String(meta['editedAt'] ?? last.createdAt ?? '') || null,
       savedBy: String(meta['editedBy'] ?? meta['filledBy'] ?? '') || null,
     };
@@ -75,27 +79,36 @@ export const savedHsmCosting = hsm.saved;
 
 /** RMD — "Conversion_Cost_July26.xlsx". */
 export const RMD_COSTING_KEYS: Record<RmdCostingKey, string> = {
-  scrapRateOnline: 'online-scrap-rate-rs-mt',
-  burningLossRateOnline: 'online-burning-loss-rate-rs-mt',
-  shortLengthRateOnline: 'online-short-length-rate-rs-mt',
-  scrapRateOffline: 'offline-scrap-rate-rs-mt',
-  burningLossRateOffline: 'offline-burning-loss-rate-rs-mt',
-  shortLengthRateOffline: 'offline-short-length-rate-rs-mt',
+  missRollRate: 'miss-roll-rate-rs-mt',
+  endCutRate: 'end-cut-rate-rs-mt',
+  chipOffRate: 'chip-off-rate-rs-mt',
+  burningLossRate: 'burning-loss-rate-rs-mt',
+  shortLengthRate: 'short-length-rate-rs-mt',
   powerRate: 'power-rate-rs-kwh',
-  kwhPerMtOnline: 'online-power-kwh-mt',
-  kwhPerMtOffline: 'offline-power-kwh-mt',
+  coalRate: 'coal-rate-rs-mt',
   rollRs: 'roll-consumption-rs',
   storeRs: 'store-consumption-rs',
   brandingRs: 'branding-rs',
   contractorRs: 'contractor-cost-rs',
   loadingContractorRs: 'loading-contractor-cost-rs',
   salaryRs: 'salary-rs',
-  coalRs: 'coal-consumption-rs',
   pciRs: 'pci-cost-rs',
   reheatingRs: 're-heating-furnace-rs',
   salesCommissionPerMt: 'sales-commission-bandhan-rs-mt',
 };
-const rmd = costingStore(RMD_COSTING_FORM, RMD_COSTING_KEYS);
+/**
+ * Months saved before the rates became one per row for both rollings (9 Dec 2026): the Online rate carries over (the
+ * scrap rate to miss roll, end cut and chip off). Power kWh/MT now comes from the dashboard, and coal is a rate per MT
+ * of coal — no old figure carries over to that.
+ */
+const RMD_LEGACY: Partial<Record<RmdCostingKey, string[]>> = {
+  missRollRate: ['online-scrap-rate-rs-mt'],
+  endCutRate: ['online-scrap-rate-rs-mt'],
+  chipOffRate: ['online-scrap-rate-rs-mt'],
+  burningLossRate: ['online-burning-loss-rate-rs-mt'],
+  shortLengthRate: ['online-short-length-rate-rs-mt'],
+};
+const rmd = costingStore(RMD_COSTING_FORM, RMD_COSTING_KEYS, RMD_LEGACY);
 export const RMD_COSTING_FIELDS = rmd.fields;
 export const rmdCostingEntry = rmd.entry;
 export const saveRmdCosting = rmd.save;
