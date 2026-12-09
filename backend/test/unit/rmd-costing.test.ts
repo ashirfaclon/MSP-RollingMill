@@ -14,7 +14,7 @@ const IN: RmdCostingInputs = {
   missRollRate: 6000, endCutRate: 5000, chipOffRate: 4000, burningLossRate: 30000, shortLengthRate: 3000,
   powerRate: 6, coalRate: 10_000,
   rollRs: 1_000_000, storeRs: 2_000_000, brandingRs: 500_000, contractorRs: 1_500_000, loadingContractorRs: 250_000,
-  salaryRs: 4_000_000, pciRs: 100_000, reheatingRs: 200_000, salesCommissionPerMt: 400,
+  salaryRs: 4_000_000, pciRs: 100_000, reheatingRs: 200_000, salesCommissionOnlinePerMt: 400, salesCommissionOfflinePerMt: 500,
 };
 // Online 8000 MT, Offline 2000 MT: the month's split ₹ go 80 / 20.
 const ON: RmdCostQuantities = { productionMt: 8000, missRollMt: 40, endCutMt: 120, chipOffMt: 40, burningLossMt: 80, shortLengthMt: 60, powerKwh: 800_000, powerMt: 8000, coalMt: null };
@@ -67,7 +67,9 @@ describe('one month, three columns', () => {
     expect(row(c.online, 'pci').rs).toBe(0);
     expect(row(c.offline, 'reheating').rsPerMt).toBe(100);
     expect(row(c.online, 'salesCommission')).toMatchObject({ rate: 400, rs: 3_200_000, rsPerMt: 400 });
-    expect(row(c.offline, 'salesCommission').rsPerMt).toBe(400);
+    expect(row(c.offline, 'salesCommission')).toMatchObject({ rate: 500, rs: 1_000_000, rsPerMt: 500 });
+    // Both: ₹ added ÷ all production; the rate is then ₹ ÷ MT.
+    expect(row(c.all, 'salesCommission').rsPerMt).toBe(420);
     expect(row(c.all, 'salary').rsPerMt).toBe(400);
   });
 
@@ -75,8 +77,8 @@ describe('one month, three columns', () => {
     // Online other: roll 100 + store 200 + branding 50 + salary 500 + contractor 150 + loading 25 + sales 400.
     expect(c.online.totals.otherPerMt).toBeCloseTo(1425, 9);
     expect(c.online.totals.conversionPerMt).toBeCloseTo(3_580_000 / 8280 + 600 + 1425, 9);
-    // Offline other: roll 100 + store 200 + branding 50 + contractor 150 + loading 25 + coal 1000 + PCI 50 + re-heating 100 + sales 400.
-    expect(c.offline.totals.otherPerMt).toBeCloseTo(2075, 9);
+    // Offline other: roll 100 + store 200 + branding 50 + contractor 150 + loading 25 + coal 1000 + PCI 50 + re-heating 100 + sales 500.
+    expect(c.offline.totals.otherPerMt).toBeCloseTo(2175, 9);
   });
 });
 

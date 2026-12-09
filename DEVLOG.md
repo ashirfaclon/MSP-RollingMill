@@ -977,3 +977,7 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   which miss roll" stat; the card's drill-down: seven sizes with an "Of which miss roll (MT)" column. The total rounds
   per size now (1,961.57 at 8 Dec, was 1,961.58 over 14 rows). Tests: rmd-stock unit 7 / 7; rmd-stock-miss-roll and
   rms-stock-grades e2e pass. Not committed.
+- **9 Dec 2026** — **RMD sales commission: one rate for Online, one for Offline** (the user) — two boxes in Edit
+  costing (`salesCommissionOnlinePerMt`, `salesCommissionOfflinePerMt`), each × its rolling's production; Both = ₹
+  added ÷ all production. A month saved with the single rate fills both from it (legacy key). Tests: rmd-costing unit
+  9 / 9, e2e 2 / 2 (fixture regenerated). Not committed.

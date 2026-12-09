@@ -81,13 +81,14 @@ test('a filled month (made-up figures): each tab its column, drill-down, Edit co
   await page.screenshot({ path: `${S}/rmd-costing-sample-online.png`, fullPage: true });
 
   await rolling(page, 'Offline');
-  await expect(card(page, 'Conversion cost').locator('.rm-card-value')).toHaveText(/^3,501\.73\s*₹\/MT$/);
+  await expect(card(page, 'Conversion cost').locator('.rm-card-value')).toHaveText(/^3,601\.73\s*₹\/MT$/);
   // Coal: 200 MT × ₹10,000 ÷ 2,000 MT = 1,000 ₹/MT; 100 kg/MT.
   await expect(sheet.getByRole('row', { name: /^Coal Consumption @100 kg/ }).locator('td').last()).toHaveText('1,000');
+  await expect(sheet.getByRole('row', { name: /^Sales Commission/ }).locator('td').last()).toHaveText('500');
   await expect(sheet.getByRole('row', { name: /^Salary/ }).locator('td').last()).toHaveText('');   // Online only: blank here, as the sheet
 
   await rolling(page, 'Both');
-  await expect(card(page, 'Conversion cost').locator('.rm-card-value')).toHaveText(/^2,666\.45\s*₹\/MT$/);
+  await expect(card(page, 'Conversion cost').locator('.rm-card-value')).toHaveText(/^2,686\.45\s*₹\/MT$/);
   await expect(sheet.getByRole('row', { name: /^Finish Production/ })).toContainText('10,000');
 
   await card(page, 'Conversion cost').click();
@@ -106,6 +107,10 @@ test('a filled month (made-up figures): each tab its column, drill-down, Edit co
   await expect(form.getByLabel('Chip off')).toHaveValue('4000');
   await expect(form.getByLabel('Coal rate (₹ per MT of coal)')).toHaveValue('10000');
   await expect(form.getByLabel('Salary — Online')).toHaveValue('4000000');
+  // Sales commission: one rate for Online, one for Offline (the user, 9 Dec 2026).
+  const sales = form.getByRole('region', { name: 'Sales commission / Bandhan · ₹ per MT' });
+  await expect(sales.getByLabel('Online')).toHaveValue('400');
+  await expect(sales.getByLabel('Offline')).toHaveValue('500');
   await expect(form).not.toContainText('Online · rates');
   await expect(form).not.toContainText('kWh per MT');
   await expect(form).toContainText('Last saved by test@example.com');

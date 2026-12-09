@@ -94,7 +94,8 @@ export const RMD_COSTING_KEYS: Record<RmdCostingKey, string> = {
   salaryRs: 'salary-rs',
   pciRs: 'pci-cost-rs',
   reheatingRs: 're-heating-furnace-rs',
-  salesCommissionPerMt: 'sales-commission-bandhan-rs-mt',
+  salesCommissionOnlinePerMt: 'online-sales-commission-bandhan-rs-mt',
+  salesCommissionOfflinePerMt: 'offline-sales-commission-bandhan-rs-mt',
 };
 /**
  * Months saved before the rates became one per row for both rollings (9 Dec 2026): the Online rate carries over (the
@@ -107,6 +108,9 @@ const RMD_LEGACY: Partial<Record<RmdCostingKey, string[]>> = {
   chipOffRate: ['online-scrap-rate-rs-mt'],
   burningLossRate: ['online-burning-loss-rate-rs-mt'],
   shortLengthRate: ['online-short-length-rate-rs-mt'],
+  // One sales commission rate until 9 Dec 2026: it carries to both.
+  salesCommissionOnlinePerMt: ['sales-commission-bandhan-rs-mt'],
+  salesCommissionOfflinePerMt: ['sales-commission-bandhan-rs-mt'],
 };
 const rmd = costingStore(RMD_COSTING_FORM, RMD_COSTING_KEYS, RMD_LEGACY);
 export const RMD_COSTING_FIELDS = rmd.fields;

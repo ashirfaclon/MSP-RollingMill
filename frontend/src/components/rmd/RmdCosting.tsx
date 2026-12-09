@@ -104,7 +104,7 @@ export function RmdCostingPanel({ c }: { c: RmdCostingView }) {
         </>
       )}
       <CostingInputs mill="rmd" open={edit} onClose={() => setEdit(false)} fields={FIELDS}
-        note="One rate for both rollings. The losses, billet consumption, finish production, power kWh/MT and coal MT come from the ERP, per rolling. Monthly ₹ are split between Online and Offline by production; salary goes to Online, PCI and re-heating to Offline; sales commission is on all production." />
+        note="One rate for both rollings, except sales commission (Online and Offline). The losses, billet consumption, finish production, power kWh/MT and coal MT come from the ERP, per rolling. Monthly ₹ are split between Online and Offline by production; salary goes to Online, PCI and re-heating to Offline; sales commission is on each rolling's production at its own rate." />
     </Panel>
   );
 }
@@ -115,7 +115,7 @@ const FORMULA = [
   'Power ₹/MT = kWh/MT (the dashboard\'s: ERP TOTAL_POWER_CONSUMPTION ÷ Prime + SL of the rolling) × ₹/kWh',
   'Coal ₹/MT = coal MT (ERP, Offline) × ₹ per MT of coal ÷ finish production — Offline only; kg/MT as the dashboard\'s',
   'Roll, store, branding, contractor, loading contractor: the month\'s ₹ split between Online and Offline by production, ÷ finish production; salary Online only; PCI, re-heating furnace Offline only',
-  'Sales commission / Bandhan: ₹/MT on all production, Online and Offline (the plant, 9 Dec 2026)',
+  'Sales commission / Bandhan: ₹/MT of each rolling\'s production — one rate for Online, one for Offline',
   'Conversion cost = every row\'s ₹/MT added (the sheet\'s row 23). Online + Offline: ₹ and MT added. Part of a month: the days\' ERP MT, the month\'s rates, typed ₹ by the share of the month\'s days',
 ];
 
@@ -186,5 +186,7 @@ const FIELDS: CostingFieldGroup<RmdCostingKey>[] = [
   { group: 'Costs for the month · ₹ (one rolling)', items: [
     { key: 'salaryRs', label: 'Salary — Online' }, { key: 'pciRs', label: 'PCI cost — Offline' }, { key: 'reheatingRs', label: 'Re-heating furnace — Offline' },
   ] },
-  { group: 'Sales', items: [{ key: 'salesCommissionPerMt', label: 'Sales commission / Bandhan (₹ per MT)' }] },
+  { group: 'Sales commission / Bandhan · ₹ per MT', items: [
+    { key: 'salesCommissionOnlinePerMt', label: 'Online' }, { key: 'salesCommissionOfflinePerMt', label: 'Offline' },
+  ] },
 ];

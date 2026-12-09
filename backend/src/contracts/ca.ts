@@ -216,8 +216,9 @@ export interface RmdCostingInputs {
   /** ₹ for the month, Offline only (as the sheet). */
   pciRs: number;
   reheatingRs: number;
-  /** ₹ per MT of all production, Online and Offline (the plant, 9 Dec 2026). */
-  salesCommissionPerMt: number;
+  /** ₹ per MT of each rolling's production — one rate for Online, one for Offline (the user, 9 Dec 2026). */
+  salesCommissionOnlinePerMt: number;
+  salesCommissionOfflinePerMt: number;
 }
 export type RmdCostingKey = keyof RmdCostingInputs;
 export type SavedRmdCosting = SavedCosting<RmdCostingKey>;

@@ -13,9 +13,10 @@
  *   Salary                  typed ₹, Online only
  *   Coal                    the dashboard's coal (ERP, Offline) MT × ₹ per MT of coal ÷ Offline production — Offline only
  *   PCI, Re-heating furnace typed ₹, Offline only
- *   Sales commission / Bandhan   typed ₹/MT on all production (the plant, 9 Dec 2026: Online and Offline)
+ *   Sales commission / Bandhan   typed ₹/MT of each rolling's production — its own rate for Online and Offline (the
+ *                           user, 9 Dec 2026)
  *   Every other row's ₹/MT ÷ finish production; Conversion cost = the rows' ₹/MT added (the sheet's row 23).
- * Every rate is one figure for both rollings (the user). The sheet's running hours, sequence gaps, idle hours and
+ * Every rate is one figure for both rollings (the user), but sales commission's (one per rolling). The sheet's running hours, sequence gaps, idle hours and
  * delivery rate are not costs: left out (the plant: "remove, not important"). Part of a month: the days' ERP MT, the
  * month's rates, typed ₹ by the share of the month's days; several months: ₹ and MT added up.
  */
@@ -102,7 +103,7 @@ export function rmdCostLines(i: RmdCostingInputs | null, q: Record<Rolling, RmdC
   for (const l of OFFLINE_LUMPS) {
     lines.push({ key: l.key, label: l.label, group: 'other', source: 'typed', rate: null, qty: null, rs: i ? (m === 'offline' ? i[l.rs] * share : 0) : null, rsPerMt: null });
   }
-  const sc = i ? i.salesCommissionPerMt : null;
+  const sc = i ? (m === 'online' ? i.salesCommissionOnlinePerMt : i.salesCommissionOfflinePerMt) : null;
   lines.push({ key: 'salesCommission', label: 'Sales commission / Bandhan', group: 'other', source: 'typed', rate: sc, qty: null, rs: rs(sc, prod), rsPerMt: null });
   return lines;
 }

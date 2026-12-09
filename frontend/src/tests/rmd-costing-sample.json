@@ -360,10 +360,10 @@
       "label": "Sales commission / Bandhan",
       "group": "other",
       "source": "typed",
-      "rate": 400,
+      "rate": 500,
       "qty": null,
-      "rs": 800000,
-      "rsPerMt": 400
+      "rs": 1000000,
+      "rsPerMt": 500
      }
     ],
     "totals": {
@@ -373,10 +373,10 @@
      "powerKwhPerMt": 120,
      "powerRs": 1440000,
      "powerPerMt": 720,
-     "otherRs": 4150000,
-     "otherPerMt": 2075,
-     "conversionRs": 7060000,
-     "conversionPerMt": 3501.7307692307695
+     "otherRs": 4350000,
+     "otherPerMt": 2175,
+     "conversionRs": 7260000,
+     "conversionPerMt": 3601.7307692307695
     }
    },
    "all": {
@@ -547,10 +547,10 @@
       "label": "Sales commission / Bandhan",
       "group": "other",
       "source": "typed",
-      "rate": 400,
+      "rate": 420,
       "qty": null,
-      "rs": 4000000,
-      "rsPerMt": 400
+      "rs": 4200000,
+      "rsPerMt": 420
      }
     ],
     "totals": {
@@ -560,10 +560,10 @@
      "powerKwhPerMt": 104,
      "powerRs": 6240000,
      "powerPerMt": 624,
-     "otherRs": 15550000,
-     "otherPerMt": 1555,
-     "conversionRs": 26840000,
-     "conversionPerMt": 2666.4517374517372
+     "otherRs": 15750000,
+     "otherPerMt": 1575,
+     "conversionRs": 27040000,
+     "conversionPerMt": 2686.4517374517372
     }
    }
   },
@@ -589,7 +589,8 @@
      "salaryRs": 4000000,
      "pciRs": 100000,
      "reheatingRs": 200000,
-     "salesCommissionPerMt": 400
+     "salesCommissionOnlinePerMt": 400,
+     "salesCommissionOfflinePerMt": 500
     },
     "columns": {
      "online": {
@@ -947,10 +948,10 @@
         "label": "Sales commission / Bandhan",
         "group": "other",
         "source": "typed",
-        "rate": 400,
+        "rate": 500,
         "qty": null,
-        "rs": 800000,
-        "rsPerMt": 400
+        "rs": 1000000,
+        "rsPerMt": 500
        }
       ],
       "totals": {
@@ -960,10 +961,10 @@
        "powerKwhPerMt": 120,
        "powerRs": 1440000,
        "powerPerMt": 720,
-       "otherRs": 4150000,
-       "otherPerMt": 2075,
-       "conversionRs": 7060000,
-       "conversionPerMt": 3501.7307692307695
+       "otherRs": 4350000,
+       "otherPerMt": 2175,
+       "conversionRs": 7260000,
+       "conversionPerMt": 3601.7307692307695
       }
      },
      "all": {
@@ -1134,10 +1135,10 @@
         "label": "Sales commission / Bandhan",
         "group": "other",
         "source": "typed",
-        "rate": 400,
+        "rate": 420,
         "qty": null,
-        "rs": 4000000,
-        "rsPerMt": 400
+        "rs": 4200000,
+        "rsPerMt": 420
        }
       ],
       "totals": {
@@ -1147,10 +1148,10 @@
        "powerKwhPerMt": 104,
        "powerRs": 6240000,
        "powerPerMt": 624,
-       "otherRs": 15550000,
-       "otherPerMt": 1555,
-       "conversionRs": 26840000,
-       "conversionPerMt": 2666.4517374517372
+       "otherRs": 15750000,
+       "otherPerMt": 1575,
+       "conversionRs": 27040000,
+       "conversionPerMt": 2686.4517374517372
       }
      }
     }
@@ -1178,7 +1179,8 @@
    "salaryRs": 4000000,
    "pciRs": 100000,
    "reheatingRs": 200000,
-   "salesCommissionPerMt": 400
+   "salesCommissionOnlinePerMt": 400,
+   "salesCommissionOfflinePerMt": 500
   }
  }
 }
