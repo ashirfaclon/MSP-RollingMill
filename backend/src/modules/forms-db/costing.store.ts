@@ -66,7 +66,6 @@ export const COSTING_KEYS: Record<HsmCostingKey, string> = {
   contractRs: 'contract-worker-rs',
   recoilerMt: 'recoiler-mt',
   recoilerRate: 'recoiler-rate-rs-mt',
-  capexRs: 'capex-recoiler-units-rs',
 };
 const hsm = costingStore(HSM_COSTING_FORM, COSTING_KEYS);
 export const COSTING_FIELDS = hsm.fields;

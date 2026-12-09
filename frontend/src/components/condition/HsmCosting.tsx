@@ -65,8 +65,7 @@ export function HsmCostingPanel({ c }: { c: HsmCostingView }) {
   const [edit, setEdit] = useState(false);
   const r = c.report;
   const t = r?.totals;
-  const rows = (g: HsmCostLine['group']) => (r ? r.lines.filter((l) => l.group === g && l.key !== 'capex') : []);
-  const capex = r?.lines.find((l) => l.key === 'capex');
+  const rows = (g: HsmCostLine['group']) => (r ? r.lines.filter((l) => l.group === g) : []);
   const months = !r ? '' : r.months.length === 1 ? monthName(r.months[0]!.month) : `${monthName(r.months[0]!.month)} – ${monthName(r.months[r.months.length - 1]!.month)}`;
   return (
     <Panel title="Conversion cost" sub={months ? `${months} · ₹ per MT of production` : undefined} className="rm-panel" bodyClass="rm-body"
@@ -137,13 +136,6 @@ export function HsmCostingPanel({ c }: { c: HsmCostingView }) {
                   <td className="num r">{rs0(t?.totalRs)}</td>
                   <td className="num r">{rs2(t?.totalPerMt)}</td>
                 </tr>
-                {capex && (
-                  <tr>
-                    <td><b>{capex.label}</b> <span className="hc-src">Typed · not in the totals</span></td><td /><td /><td />
-                    <td className="num r">{rs0(capex.rs)}</td>
-                    <td className="num r">{rs2(capex.rsPerMt)}</td>
-                  </tr>
-                )}
               </tbody>
             </table>
           </div>
@@ -160,7 +152,7 @@ const FORMULA = [
   'Power ₹ = kWh × the power rate; kWh/MT = kWh ÷ the row\'s MT; total power kWh/MT and power ₹/MT ÷ the form\'s mill power MT (the tonnes the kWh are for — the sheet\'s production)',
   'Conversion cost ₹/MT = (losses + other costs) ÷ production + power ₹/MT',
   'Conversion cost = the sheet\'s Total variable cost: losses + power + spares & stores + roll + salary + contract workers + recoiler, ÷ production',
-  'Total expenses = production ₹ + conversion cost ₹, ÷ production. Capex is shown, not added (as the sheet)',
+  'Total expenses = production ₹ + conversion cost ₹, ÷ production',
   'Recoiler ₹ = MT recoiled × rate, ÷ production like every row; reject\'s ₹ in the ₹ total; side trimming % ÷ total billet — the sheet\'s three slips fixed (the user, 7 Dec 2026)',
   'Part of a month: ERP and power-form quantities for its days, the month\'s rates, typed MT and ₹ by the share of the month\'s days; several months: ₹ and MT added up, ÷ the period\'s production',
   'A month without a power entry: its power rows "not filled", left out of the totals. The whole mill on every tab',
@@ -203,7 +195,7 @@ export function HsmCostingDrawer({ open, onClose, c }: { open: boolean; onClose:
             sources={[
               { name: 'ERP', rows: [['Table', 'ATTR_TRAN_DATA_HEAD / BODY, log sheet L6P (division S1)'], ['Field', 'PRODUCTION_MT, BLOSS_MT (burning loss), MISSROLL_MT, ENDCUT_MT, REJECT_MT — Online and Offline together']] },
               { name: 'Logbook', rows: [['Form', 'Electrical HSM → Billet Heater Performance & Mill Power'], ['Field', 'cold billet, hot billet and mill power — MT and kWh']] },
-              { name: 'Dashboard', rows: [['Edit costing', 'the month\'s rates, side trimming MT, spares & stores, roll, salary, contract workers, recoiler MT and rate, capex — saved to the logbook (ca-inputs/hsm-costing)']] },
+              { name: 'Dashboard', rows: [['Edit costing', 'the month\'s rates, side trimming MT, spares & stores, roll, salary, contract workers, recoiler MT and rate — saved to the logbook (ca-inputs/hsm-costing)']] },
             ]}
             formula={FORMULA}
           />
@@ -228,7 +220,7 @@ const FIELDS: CostingFieldGroup<HsmCostingKey>[] = [
   ] },
   { group: 'Costs for the month · ₹', items: [
     { key: 'sparesRs', label: 'Spares & stores' }, { key: 'rollRs', label: 'Roll' }, { key: 'salaryRs', label: 'Salary to employees' },
-    { key: 'contractRs', label: 'Contract workers' }, { key: 'capexRs', label: 'Capex (recoiler units)' },
+    { key: 'contractRs', label: 'Contract workers' },
   ] },
 ];
 const HsmCostingInputs = ({ open, onClose }: { open: boolean; onClose: () => void }) => (

@@ -23,8 +23,7 @@
      "salaryRs": 1500000,
      "contractRs": 2000000,
      "recoilerMt": 4000,
-     "recoilerRate": 100,
-     "capexRs": 50000
+     "recoilerRate": 100
     },
     "powerDays": 30,
     "lines": [
@@ -179,16 +178,6 @@
       "qty": 4000,
       "rs": 400000,
       "rsPerMt": 80
-     },
-     {
-      "key": "capex",
-      "label": "Capex (recoiler units)",
-      "group": "other",
-      "source": "typed",
-      "rate": null,
-      "qty": null,
-      "rs": 50000,
-      "rsPerMt": 10
      }
     ],
     "totals": {
@@ -202,9 +191,7 @@
      "variableRs": 11740000,
      "conversionPerMt": 2348,
      "totalRs": 211740000,
-     "totalPerMt": 42348,
-     "capexRs": 50000,
-     "capexPerMt": 10
+     "totalPerMt": 42348
     }
    }
   ],
@@ -362,16 +349,6 @@
     "qty": 4000,
     "rs": 400000,
     "rsPerMt": 80
-   },
-   {
-    "key": "capex",
-    "label": "Capex (recoiler units)",
-    "group": "other",
-    "source": "typed",
-    "rate": null,
-    "qty": null,
-    "rs": 50000,
-    "rsPerMt": 10
    }
   ],
   "totals": {
@@ -385,9 +362,7 @@
    "variableRs": 11740000,
    "conversionPerMt": 2348,
    "totalRs": 211740000,
-   "totalPerMt": 42348,
-   "capexRs": 50000,
-   "capexPerMt": 10
+   "totalPerMt": 42348
   }
  },
  "saved": {
@@ -407,8 +382,7 @@
    "salaryRs": 1500000,
    "contractRs": 2000000,
    "recoilerMt": 4000,
-   "recoilerRate": 100,
-   "capexRs": 50000
+   "recoilerRate": 100
   },
   "savedAt": "2026-12-07T10:00:00Z",
   "savedBy": "test@example.com"

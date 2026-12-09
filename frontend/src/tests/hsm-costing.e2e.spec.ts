@@ -56,6 +56,7 @@ test('a filled month (made-up figures): cards, table, drill-down, Edit costing',
   await expect(sheet.locator('tr', { hasText: 'Power (mill)' })).toContainText('80');
   await expect(sheet.locator('tr', { hasText: 'Total power' })).toContainText('708');
   await expect(sheet.locator('tr', { hasText: 'Conversion cost' })).toContainText('2,348');
+  await expect(sheet).not.toContainText('Capex');   // removed from the sheet (the user, 9 Dec 2026)
   await sheet.scrollIntoViewIfNeeded();
   await page.screenshot({ path: `${S}/hsm-costing-sample-sheet.png`, fullPage: true });
 
@@ -74,6 +75,7 @@ test('a filled month (made-up figures): cards, table, drill-down, Edit costing',
   await expect(form.getByLabel('Power rate (₹ per kWh)')).toHaveValue('6');
   await expect(form.getByLabel('Contract workers')).toHaveValue('2000000');
   await expect(form).toContainText('Last saved by test@example.com');
+  await expect(form).not.toContainText('Capex');
   await page.waitForTimeout(700);
   await page.screenshot({ path: `${S}/hsm-costing-edit.png` });
 });

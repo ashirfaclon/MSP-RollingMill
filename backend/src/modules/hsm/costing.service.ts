@@ -8,7 +8,7 @@
  *                                                         ₹ = kWh × the power rate
  *   Spares & stores, Roll, Salary, Contract workers       typed ₹ for the month
  *   Recoiler                                              typed MT recoiled × typed rate
- *   Capex (recoiler units)                                typed ₹ — shown, not in the totals (as the sheet)
+ * Capex (recoiler units) — on the sheet, shown and not in the totals — removed (the user, 9 Dec 2026).
  * Agreed with the user: Conversion cost = the sheet's Total variable cost (losses + power + the rest, ÷ production);
  * the sheet's three slips fixed — side trimming % ÷ total billet consumed (the sheet ÷ 2800), reject's ₹ in the ₹
  * total (the sheet's F11 stops at F9), recoiler ₹/MT ÷ production (the sheet ÷ MT recoiled). "Power online
@@ -86,7 +86,6 @@ export function costLines(i: HsmCostingInputs | null, q: CostingQuantities, shar
   }
   const recoiled = i ? i.recoilerMt * share : null;
   lines.push({ key: 'recoiler', label: 'Recoiler', group: 'other', source: 'typed', rate: i ? i.recoilerRate : null, qty: recoiled, rs: rs(i ? i.recoilerRate : null, recoiled), rsPerMt: null });
-  lines.push({ key: 'capex', label: 'Capex (recoiler units)', group: 'other', source: 'typed', rate: null, qty: null, rs: i ? i.capexRs * share : null, rsPerMt: null });
   return lines;
 }
 
@@ -99,7 +98,7 @@ export function finish(lines: HsmCostLine[], costed: boolean): { lines: HsmCostL
   const by = (k: string) => lines.find((l) => l.key === k)!;
   const material = lines.filter((l) => l.group === 'material');
   const power = lines.filter((l) => l.group === 'power');
-  const running = lines.filter((l) => l.group === 'other' && l.key !== 'capex');
+  const running = lines.filter((l) => l.group === 'other');
   const productionMt = by('production').qty;
   const millMt = by('mill').mt;
   const powerBase = millMt != null && millMt > 0 ? millMt : productionMt;
@@ -121,7 +120,6 @@ export function finish(lines: HsmCostLine[], costed: boolean): { lines: HsmCostL
   const prodRs = costed ? by('production').rs : null;
   const totalRs = prodRs == null || variableRs == null ? null : prodRs + variableRs;
   const prodPerMt = costed ? by('production').rate : null;
-  const capexRs = costed ? by('capex').rs : null;
   return {
     lines: out,
     totals: {
@@ -130,7 +128,6 @@ export function finish(lines: HsmCostLine[], costed: boolean): { lines: HsmCostL
       powerKwh, powerKwhPerMt: div(powerKwh, powerBase), powerRs, powerPerMt,
       variableRs, conversionPerMt,
       totalRs, totalPerMt: prodPerMt == null || conversionPerMt == null || totalRs == null ? null : prodPerMt + conversionPerMt,
-      capexRs, capexPerMt: div(capexRs, productionMt),
     },
   };
 }

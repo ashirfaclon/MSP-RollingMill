@@ -11,7 +11,7 @@ import { addLines, costLines, finish, type CostingQuantities } from '../../src/m
 const IN: HsmCostingInputs = {
   productionRate: 40000, burningLossRate: 39000, missRollRate: 5000, sideTrimmingRate: 5000, endCutRate: 5000, rejectRate: 5000,
   sideTrimmingMt: 20, powerRate: 6, sparesRs: 1_000_000, rollRs: 500_000, salaryRs: 1_500_000, contractRs: 2_000_000,
-  recoilerMt: 4000, recoilerRate: 100, capexRs: 50_000,
+  recoilerMt: 4000, recoilerRate: 100,
 };
 const Q: CostingQuantities = {
   productionMt: 5000, burningLossMt: 50, missRollMt: 25, endCutMt: 100, rejectMt: 25,
@@ -49,7 +49,7 @@ describe('one month, as the sheet', () => {
     expect(r.totals.powerPerMt).toBe(POWER);
   });
 
-  test('other costs, conversion cost, total expenses, capex', () => {
+  test('other costs, conversion cost, total expenses; no capex row (removed, the user 9 Dec 2026)', () => {
     expect(line(r, 'spares').rsPerMt).toBe(200);
     expect(line(r, 'contract').rsPerMt).toBe(400);
     // Fixed: ÷ production (80), not the rate per MT recoiled (100).
@@ -58,9 +58,7 @@ describe('one month, as the sheet', () => {
     expect(r.totals.variableRs).toBe(REST * 5000 + 3_540_000);
     expect(r.totals.totalRs).toBe(200_000_000 + REST * 5000 + 3_540_000);
     expect(r.totals.totalPerMt).toBeCloseTo(40000 + REST + POWER, 9);
-    // Capex shown, not in the totals.
-    expect(r.totals.capexRs).toBe(50_000);
-    expect(r.totals.capexPerMt).toBe(10);
+    expect(r.lines.some((l) => l.key === 'capex')).toBe(false);
   });
 });
 

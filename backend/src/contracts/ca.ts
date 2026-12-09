@@ -81,7 +81,7 @@ export interface CaReport {
 
 /**
  * HSM costing — the plant's own conversion cost sheet ("2026 Costing - SEP26.xlsx", the user, 7 Dec 2026), replacing
- * the CA inputs on HSM. The month's typed figures (rates, side trimming, lump sums, recoiler, capex); every quantity
+ * the CA inputs on HSM. The month's typed figures (rates, side trimming, lump sums, recoiler — capex removed, the user 9 Dec 2026); every quantity
  * else comes from the ERP log sheet and the Billet Heater Performance & Mill Power form.
  */
 export interface HsmCostingInputs {
@@ -104,8 +104,6 @@ export interface HsmCostingInputs {
   /** MT recoiled in the month, and ₹ per MT recoiled. */
   recoilerMt: number;
   recoilerRate: number;
-  /** ₹ for the month — shown, not in the totals (as the sheet). */
-  capexRs: number;
 }
 export type HsmCostingKey = keyof HsmCostingInputs;
 
@@ -147,8 +145,6 @@ export interface HsmCostingTotals {
   /** Production ₹ + variable ₹, and ÷ production. */
   totalRs: number | null;
   totalPerMt: number | null;
-  capexRs: number | null;
-  capexPerMt: number | null;
 }
 
 export interface HsmCostingMonth {

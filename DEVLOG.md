@@ -892,3 +892,35 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   −6,478) — the plant has since fixed it (26,652 now); (2) **17 Nov VCB-2**: previous 59,917,535, present 16,693
   (meter changed / reset?) → VCB-2 actual −59,900,842 kWh, so any RMS power or specific energy period with 17 Nov is
   hugely negative (e.g. Current Year). The plant needs to correct that entry (VCB-2 actual for the day). Not committed.
+- **9 Dec 2026** — **HSM Breakdown split by department** (the user: the card is the ERP's one DELAY_HRS total — no
+  department in it; a read-only ERP check confirms L6P has only DELAY_HRS, SMS_BREAKDOWN_HOURS (filled once),
+  NET_RUNNING_HRS). Plan agreed: a daily logbook checklist, three departments as the plant gave them — Electrical,
+  Mechanical, Operation (outside causes under Operation with a remark) — the card stays on the ERP; the drill-down shows
+  the split. Form spec for the user to build: `docs/plant-sheets/HSM Delay Hours Form Spec.xlsx` (Date, Electrical /
+  Mechanical / Operation Delay (hrs), Remarks, Filled By; one entry a day; hours as decimals; "test" in Remarks).
+  Built ahead of the form: backend `hsm/delays.service.ts` (`toDelayDay`, `delayDays` — one per date, the latest filed;
+  test entries out; fields by name as the hydraulics checklists, whose `bare` / `field` / `text` / `isTest` are now
+  exported), `GET /api/hsm/delays`, contract `HsmDelayDay` / `HsmDelaysReport`. Frontend `drill/HsmBreakdownSplit.tsx`
+  in the Breakdown drill-down under Online and Both (the checklist has no rolling; Offline keeps the plain ERP view):
+  stats, stacked columns per department + "Not split yet" (= ERP − the three; below 0 shown in amber in the table, not
+  drawn), table with Production, sources (ERP + Logbook) and formula. The user built the form
+  (HSM Checklists → HSM Delay Hours (Department wise), tag `hsm-checklists/hsm-delay-hours-department-wise`) and filed a
+  test entry (8 Dec: 1.5 / 0.75 / 2.33 h, "test" — read correctly, left out as a test). Field names exactly as the spec.
+  Tests: hsm-delays unit 4 / 4; hsm-breakdown-split e2e 2 / 2 (real ERP 5–7 Dec with a made-up checklist reply; and live
+  against the real form — answers, no warning, 0 days split); hsm-rolling e2e passes. Not committed.
+- **9 Dec 2026** — **RMD Finished stock: the plant's miss roll items added** (the plant's list: MISS ROLL TMT BAR 8 / 10 /
+  12 / 16 / 20 / 25 / 32 MM, F01140200007, …0001 – …0006, "please add in finished stock"; they were left out on the
+  plant's word of 16 Oct). `MISS_ROLL_CODES` in `rmd/stock.service.ts`: each its own row "Miss roll 8 mm" (key
+  `miss-8`, `missRoll: true`) after the bars, counted in `totalMt`, and `missRollMt` apart. Any other miss roll item
+  stays out — F01140300021 "MISS ROLL TMT BAR" (no size) holds 71.90 MT (8 Dec): ask the plant. Panel: miss roll rows
+  after the bars (each group largest first), violet bar, legend "TMT bar / Miss roll". Card: note "incl. 102.63 MT miss
+  roll"; its drill-down: "Of which miss roll" stat, Sizes "7 + miss roll", rows after the bars, formula line. 8 Dec:
+  bars 1,858.95 + miss roll 102.63 = 1,961.58 MT. Tests: rmd-stock unit 7 / 7 (a miss roll not on the list and the
+  unsized one stay out); rmd-stock-miss-roll e2e (1366 / 1920, real ERP) and rms-stock-grades e2e pass. Not committed.
+- **9 Dec 2026** — **HSM costing: Capex (recoiler units) removed** (the user). The row ("Typed · not in the totals")
+  is gone from the Conversion cost panel, its box from Edit costing, and `capexRs` from the inputs, the saved-form keys
+  and the totals (`capexRs` / `capexPerMt`). It was never in any total, so no figure changes; a month saved earlier
+  with a capex value just ignores it. Fixture and tests updated: hsm-costing unit 8 / 8; hsm-costing e2e 2 / 2 (now also
+  checks "Capex" appears nowhere on the sheet or in Edit costing). Note for the user: no HSM costing month is saved
+  yet (Sep–Dec 2026 all missing), so the three cost cards and the sheet's ₹ show NA on the real screen until a month is
+  filled in Edit costing. Not committed.
