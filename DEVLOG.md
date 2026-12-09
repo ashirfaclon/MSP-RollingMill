@@ -941,3 +941,11 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   checked: 1 h 352 readings, 6 h 2,123–2,124. Tests: rmd-motors unit 4 / 4; rmd-motor-readings e2e passes; wiring
   e2e "motor current and run hours" — motor-current part passes (opens Period), still fails on the old Run hours
   "87.8" text (KNOWN_FAILURES updated). Not committed.
+- **9 Dec 2026** — **HSM delay checklist: "Others" department; hydraulics confirmed read-only** (the user). The user
+  added "Other Delay (hrs)" to the form; read as `otherHrs` ("Others", fourth column and stack in the Breakdown
+  drill-down, in Not split yet's sum); an entry filed without the box reads blank, never 0. Form spec updated (7
+  fields; outside causes now under Others). First real entry: 8 Dec, Electrical 0.9 h = the ERP's DELAY_HRS 0.9 →
+  Not split yet 0. Hydraulics (Media System and Pump House checklists): the dashboard only reads them
+  (`fetchFormEntries`; nothing written) — the only entries so far are the 7 Dec test ones ("test" in Checked By, left
+  out), so the four cards have nothing to show until the plant files real entries. Tests: hsm-delays unit 5 / 5;
+  hsm-breakdown-split e2e 2 / 2 (the live one now checks the real 8 Dec entry). Not committed.

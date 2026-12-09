@@ -1,9 +1,9 @@
 /**
  * HSM delay hours by department (the user, 9 Dec 2026). The ERP log sheet gives one delay figure a day (DELAY_HRS — the
- * Breakdown card); the plant fills a daily checklist splitting it into the three departments they gave: Electrical,
- * Mechanical, Operation (anything from outside the mill goes under Operation, with a remark). Form spec:
+ * Breakdown card); the plant fills a daily checklist splitting it by department: Electrical, Mechanical, Operation,
+ * and Others (added to the form by the user, 9 Dec 2026 — anything from outside the mill). Form spec:
  * docs/plant-sheets/HSM Delay Hours Form Spec.xlsx — fields "Date", "Electrical Delay (hrs)", "Mechanical Delay (hrs)",
- * "Operation Delay (hrs)", "Remarks", "Filled By". The Breakdown drill-down shows the split beside the ERP total, and
+ * "Operation Delay (hrs)", "Other Delay (hrs)", "Remarks", "Filled By". The Breakdown drill-down shows the split beside the ERP total, and
  * what the checklist does not cover as "Not split yet". Fields are found by name (case, spaces, signs and units left
  * out), as the hydraulics checklists. One entry per date — a second one for the same date (a correction) replaces it.
  * An entry with "test" in Remarks or Filled By is left out. No alerts (the user). Read fresh from the logbook.
@@ -22,6 +22,7 @@ export const DEPARTMENTS = [
   { key: 'electricalHrs', name: 'Electrical', stem: 'electrical delay' },
   { key: 'mechanicalHrs', name: 'Mechanical', stem: 'mechanical delay' },
   { key: 'operationHrs', name: 'Operation', stem: 'operation delay' },
+  { key: 'otherHrs', name: 'Others', stem: 'other delay' },
 ] as const;
 
 export function toDelayDay(r: InsightEntry): HsmDelayDay | null {
@@ -36,6 +37,7 @@ export function toDelayDay(r: InsightEntry): HsmDelayDay | null {
     electricalHrs: num(field(res, 'electrical delay')),
     mechanicalHrs: num(field(res, 'mechanical delay')),
     operationHrs: num(field(res, 'operation delay')),
+    otherHrs: num(field(res, 'other delay')),
     remarks, filledBy,
   };
 }

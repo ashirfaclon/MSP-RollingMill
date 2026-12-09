@@ -12,8 +12,8 @@ const DELAYS = {
   from: '2026-12-05', to: '2026-12-07', form: 'hsm-checklists/hsm-delay-hours-department-wise',
   logbook: { connection: 'up', message: 'Logbook connected' },
   days: [
-    { date: '2026-12-05', electricalHrs: 0.1, mechanicalHrs: 0.05, operationHrs: 0, remarks: null, filledBy: 'A' },
-    { date: '2026-12-07', electricalHrs: 0.5, mechanicalHrs: 0.2, operationHrs: 0.3, remarks: null, filledBy: 'A' },
+    { date: '2026-12-05', electricalHrs: 0.1, mechanicalHrs: 0.05, operationHrs: 0, otherHrs: 0, remarks: null, filledBy: 'A' },
+    { date: '2026-12-07', electricalHrs: 0.5, mechanicalHrs: 0.2, operationHrs: 0.2, otherHrs: 0.1, remarks: null, filledBy: 'A' },
   ],
 };
 
@@ -41,20 +41,22 @@ test('Breakdown drill-down: ERP total, the three departments, not split yet — 
   for (const tab of ['Online', 'Both']) {
     await rolling(page, tab);
     await strip.getByRole('button', { name: 'Breakdown', exact: true }).click();
-    await expect(table.locator('thead th')).toHaveText(['Period', 'Breakdown (h)', 'Electrical (h)', 'Mechanical (h)', 'Operation (h)', 'Not split yet (h)', 'Production (MT)'], { timeout: 60_000 });
+    await expect(table.locator('thead th')).toHaveText(['Period', 'Breakdown (h)', 'Electrical (h)', 'Mechanical (h)', 'Operation (h)', 'Others (h)', 'Not split yet (h)', 'Production (MT)'], { timeout: 60_000 });
     const row = (label: RegExp) => table.locator('tbody tr', { has: page.locator('td:first-child', { hasText: label }) }).locator('td');
     await expect(row(/^5 Dec/).nth(1)).toHaveText('0.15');
-    await expect(row(/^5 Dec/).nth(5)).toHaveText('0');
+    await expect(row(/^5 Dec/).nth(6)).toHaveText('0');
     await expect(row(/^6 Dec/).nth(2)).toHaveText('—');
-    await expect(row(/^6 Dec/).nth(5)).toHaveText('0.27');
-    await expect(row(/^7 Dec/).nth(5)).toHaveText('-0.13');
-    await expect(row(/^7 Dec/).nth(5)).toHaveClass(/v-warn/);
+    await expect(row(/^6 Dec/).nth(6)).toHaveText('0.27');
+    await expect(row(/^7 Dec/).nth(5)).toHaveText('0.1');
+    await expect(row(/^7 Dec/).nth(6)).toHaveText('-0.13');
+    await expect(row(/^7 Dec/).nth(6)).toHaveClass(/v-warn/);
     const foot = table.locator('tfoot td');
     await expect(foot.nth(1)).toHaveText('1.29');
     await expect(foot.nth(2)).toHaveText('0.6');
     await expect(foot.nth(3)).toHaveText('0.25');
-    await expect(foot.nth(4)).toHaveText('0.3');
-    await expect(foot.nth(5)).toHaveText('0.14');
+    await expect(foot.nth(4)).toHaveText('0.2');
+    await expect(foot.nth(5)).toHaveText('0.1');
+    await expect(foot.nth(6)).toHaveText('0.14');
     await expect(d.locator('.pd-stats')).toContainText('2 of 3');
     await expect(d).toContainText('HSM Delay Hours (Department wise)');
     expect(await d.evaluate((el) => el.scrollWidth <= el.clientWidth + 1), `${tab}: nothing spills sideways`).toBe(true);
@@ -70,7 +72,7 @@ test('Breakdown drill-down: ERP total, the three departments, not split yet — 
   expect(errors).toEqual([]);
 });
 
-test('live: the real checklist form answers (its only entry so far is a test one, left out) — no warning, no errors', async ({ page }) => {
+test('live: the real checklist form — the plant\'s first real entry (8 Dec: Electrical 0.9 h, Others not filled) shows; the test entry is left out', async ({ page }) => {
   test.setTimeout(120_000);
   const errors: string[] = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
@@ -88,6 +90,9 @@ test('live: the real checklist form answers (its only entry so far is a test one
   await expect(d.getByRole('table', { name: 'Breakdown by period' }).locator('thead')).toContainText('Electrical (h)', { timeout: 60_000 });
   await expect.poll(() => replies, { timeout: 30_000 }).toContain(200);
   await expect(d.locator('.v-warn', { hasText: /checklist|Logbook/i })).toHaveCount(0);
-  await expect(d.locator('.pd-stats')).toContainText('0 of 3');
+  await expect(d.locator('.pd-stats')).toContainText('1 of 3');
+  const row8 = d.getByRole('table', { name: 'Breakdown by period' }).locator('tbody tr', { hasText: /^8 Dec/ }).locator('td');
+  await expect(row8.nth(2)).toHaveText('0.9');   // Electrical
+  await expect(row8.nth(5)).toHaveText('—');     // Others: the entry was filed without it — blank, not 0
   expect(errors).toEqual([]);
 });

@@ -3,7 +3,7 @@
 /**
  * HSM Breakdown drill-down with the department split (the user, 9 Dec 2026). The ERP log sheet gives one delay figure
  * a day (DELAY_HRS — the card); the plant's daily checklist "HSM Delay Hours (Department wise)" splits it into
- * Electrical, Mechanical and Operation. Per period: the ERP total, each department (Σ of its days in the checklist),
+ * Electrical, Mechanical, Operation and Others (added 9 Dec 2026). Per period: the ERP total, each department (Σ of its days in the checklist),
  * and "Not split yet" = ERP − the three — days the checklist missed or that don't add up. The checklist has no
  * Online / Offline: the split is shown under Online and Both (the ERP books HSM delays on Online entries).
  */
@@ -18,6 +18,7 @@ const DEPTS = [
   { key: 'electricalHrs', name: 'Electrical', token: '--s-pred' },
   { key: 'mechanicalHrs', name: 'Mechanical', token: '--violet' },
   { key: 'operationHrs', name: 'Operation', token: '--s-order' },
+  { key: 'otherHrs', name: 'Others', token: '--s-alt' },
 ] as const;
 type DeptKey = (typeof DEPTS)[number]['key'];
 
@@ -95,13 +96,13 @@ export default function HsmBreakdownSplit({ data, delays, delaysError }: { data:
           ] },
           { name: 'Logbook', rows: [
             ['Form', 'HSM Delay Hours (Department wise)'],
-            ['Field', 'Electrical / Mechanical / Operation Delay (hrs), by the form\'s Date'],
+            ['Field', 'Electrical / Mechanical / Operation / Other Delay (hrs), by the form\'s Date'],
           ] },
         ]}
         formula={[
           "Breakdown = Σ DELAY_HRS of the chosen rolling's entries (Both adds Online and Offline)",
-          'Electrical, Mechanical, Operation = Σ of the checklist\'s days in the period (one entry a day; a later one for the same date replaces it)',
-          'Not split yet = Breakdown − (Electrical + Mechanical + Operation); below 0 = the checklist has more hours than the ERP',
+          'Electrical, Mechanical, Operation, Others = Σ of the checklist\'s days in the period (one entry a day; a later one for the same date replaces it)',
+          'Not split yet = Breakdown − (Electrical + Mechanical + Operation + Others); below 0 = the checklist has more hours than the ERP',
         ]}
       />
       {data.erp.connection === 'down' && <p className="v-warn">{data.erp.message}</p>}

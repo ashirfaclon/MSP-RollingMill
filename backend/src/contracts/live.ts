@@ -265,6 +265,8 @@ export interface HsmDelayDay {
   electricalHrs: number | null;
   mechanicalHrs: number | null;
   operationHrs: number | null;
+  /** "Other Delay (hrs)" — added to the form 9 Dec 2026; null in entries filed before it. */
+  otherHrs: number | null;
   remarks: string | null;
   filledBy: string | null;
 }

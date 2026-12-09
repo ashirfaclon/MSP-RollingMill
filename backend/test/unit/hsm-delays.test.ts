@@ -7,16 +7,21 @@ import { describe, expect, test } from 'vitest';
 import { delayDays, toDelayDay } from '../../src/modules/hsm/delays.service';
 import type { InsightEntry } from '../../src/integrations/logbook/client';
 
-const entry = (date: string, hrs: [unknown, unknown, unknown], over: Record<string, unknown> = {}, createdAt = `${date}T10:00:00Z`) => ({
+const entry = (date: string, hrs: [unknown, unknown, unknown, unknown?], over: Record<string, unknown> = {}, createdAt = `${date}T10:00:00Z`) => ({
   createdAt,
-  result: { Date: date, 'Electrical Delay (hrs)': hrs[0], 'Mechanical Delay (hrs)': hrs[1], 'Operation Delay (hrs)': hrs[2], Remarks: '', 'Filled By': 'A. Kumar', ...over },
+  result: { Date: date, 'Electrical Delay (hrs)': hrs[0], 'Mechanical Delay (hrs)': hrs[1], 'Operation Delay (hrs)': hrs[2], 'Other Delay (hrs)': hrs[3], Remarks: '', 'Filled By': 'A. Kumar', ...over },
 }) as unknown as InsightEntry;
 
 describe('one entry', () => {
-  test('three departments in hours, remarks and who filled it', () => {
-    expect(toDelayDay(entry('2026-12-08', [0.5, 1.25, 0], { Remarks: 'Roll change' }))).toEqual({
-      date: '2026-12-08', electricalHrs: 0.5, mechanicalHrs: 1.25, operationHrs: 0, remarks: 'Roll change', filledBy: 'A. Kumar',
+  test('four departments in hours (Others added 9 Dec 2026), remarks and who filled it', () => {
+    expect(toDelayDay(entry('2026-12-08', [0.5, 1.25, 0, 0.4], { Remarks: 'Roll change' }))).toEqual({
+      date: '2026-12-08', electricalHrs: 0.5, mechanicalHrs: 1.25, operationHrs: 0, otherHrs: 0.4, remarks: 'Roll change', filledBy: 'A. Kumar',
     });
+  });
+
+  test('an entry filed without the Others box (as the form sent it on 9 Dec 2026): Others blank, never 0', () => {
+    const e = toDelayDay({ result: { Date: '2026-12-08', 'Electrical Delay (hrs)': 0.9, 'Mechanical Delay (hrs)': 0, 'Operation Delay (hrs)': 0, Remarks: '', 'Filled By': '' } } as unknown as InsightEntry)!;
+    expect(e).toMatchObject({ electricalHrs: 0.9, otherHrs: null });
   });
 
   test('a slugged field name or a different unit still reads; a blank stays blank, never 0', () => {
