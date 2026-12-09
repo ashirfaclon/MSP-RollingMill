@@ -95,6 +95,27 @@ export interface RmdCurrentTrend {
   series: { id: string; line: 1 | 2; label: string; meanA: number | null; points: [number, number | null][] }[];
 }
 
+export type RmdMotorMetric = 'current' | 'rpm';
+/**
+ * GET /api/rmd/motors — every stored reading (about every 10 s) of one drive group's motor current or RPM over the last
+ * `minutes` (15 / 60 for the group; 360 for one `drive`), not averaged (the plant, 9 Dec 2026).
+ */
+export interface RmdMotorTrend {
+  connection: 'up' | 'down';
+  message: string;
+  zone: RmdZoneId;
+  metric: RmdMotorMetric;
+  unit: 'A' | 'rpm';
+  minutes: number;
+  drive: string | null;
+  from: string;
+  to: string;
+  /** The usual spacing of the stored readings, seconds (the median gap); null when too few. */
+  everySeconds: number | null;
+  /** Per drive: [time ms, reading] as stored, a null point where the feed stopped over a minute; the latest, lowest, highest. */
+  series: { id: string; line: 1 | 2; label: string; points: [number, number | null][]; latest: [number, number] | null; min: number | null; max: number | null }[];
+}
+
 /** One period of the LSM / RMS running rate (FormRunningRateReport): production ÷ running hours. */
 export interface RmdRatePeriod {
   key: string;

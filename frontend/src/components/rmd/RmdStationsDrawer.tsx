@@ -25,7 +25,7 @@ export default function RmdStationsDrawer(props: { open: boolean; onClose: () =>
   const [hours, setHours] = useState<'2' | '6' | '24' | '72'>('6');
   const url = props.open ? `/api/rmd/stations?zone=${props.zone}&hours=${hours}` : null;
   const trend = useApi<RmdStationTrend>(url, 60_000);
-  const live = useApi<RmdLive>(props.open ? '/api/rmd/live' : null, 30_000);
+  const live = useApi<RmdLive>(props.open ? '/api/rmd/live' : null, 10_000);
 
   return (
     <DrillDrawer

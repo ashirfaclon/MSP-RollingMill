@@ -1116,11 +1116,13 @@ test('RMD asset health: motor current and run hours open their drill-downs with 
   // Motor current (route group): pick a line, then a drive — one chart at a time.
   await cards.getByRole('button', { name: 'Motor current', exact: true }).click();
   const dc = page.getByRole('dialog', { name: 'Route · motor current' });
+  // The per-minute health view is the Period window (the 10-s windows open first since 9 Dec 2026).
+  await dc.getByRole('group', { name: 'Window' }).getByRole('button', { name: 'Period' }).click();
   await expect(dc.getByRole('group', { name: 'Line', exact: true }).getByRole('button')).toHaveText(['Line 1', 'Line 2'], { timeout: 90_000 });
   const pick = (l: number) => dc.getByRole('group', { name: `Line ${l} drives` });
   await expect(pick(1).locator('.ah-cur-chip-name')).toHaveText(['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8']);
   // 16 Oct (09:00 → 09:00): L1 S2 ran at ~147 A on average; L1 S5 did not run (its ~35 A at status 0 is not counted).
-  await expect(pick(1).getByRole('button', { name: /^S2/ }).locator('.ah-cur-chip-v')).toHaveText('147 A');
+  await expect(pick(1).getByRole('button', { name: /^S2/ }).locator('.ah-cur-chip-v')).toHaveText('146.75 A');
   await expect(pick(1).getByRole('button', { name: /^S5/ }).locator('.ah-cur-chip-v')).toHaveText('—');
   // The first drive that ran is shown; another opens on click.
   await expect(dc.getByRole('img', { name: /^Line 1 S1: motor current while running/ })).toBeVisible();

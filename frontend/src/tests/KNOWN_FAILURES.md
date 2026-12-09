@@ -42,7 +42,7 @@ Note: some numbers in hsm-rolling, production, rolling-mill and wiring specs wer
 | wiring.e2e.spec.ts:1062 | HSM: Order allocation — the two totals only, no MTO / MTS and no Stock with order / Free stock | Order allocation panel removed (31 Oct) |  |  |
 | wiring.e2e.spec.ts:1062 | LSM: Order allocation — the two totals only, no MTO / MTS and no Stock with order / Free stock | Order allocation panel removed (31 Oct) |  |  |
 | wiring.e2e.spec.ts:1062 | RMS: Order allocation — the two totals only, no MTO / MTS and no Stock with order / Free stock | Order allocation panel removed (31 Oct) |  |  |
-| wiring.e2e.spec.ts:1073 | RMD asset health: motor current and run hours open their drill-downs with a trend | Old 1-decimal text (2-decimal rule, 24 Nov) | "147 A" | "146.75 A" |
+| wiring.e2e.spec.ts:1107 | RMD asset health: motor current and run hours open their drill-downs with a trend | Old 1-decimal text (2-decimal rule, 24 Nov) — motor current part fixed 9 Dec; Run hours total left | "87.8" | "87.758" |
 | wiring.e2e.spec.ts:725 | HSM asset health: as the HSM sheet — mill load log sheet per stand, run hours from the ERP | Header / drive-group control moved | /^64\.5\s*h$/ |  |
 | wiring.e2e.spec.ts:1119 | RMD asset health: gearbox oil in litres — level × the tank's inside length × width | Number differs — likely 2-decimal rule or newer data | "16.0" | "Intermill165131,2752026-09-14" |
 | wiring.e2e.spec.ts:443 | RMD mill flow: route / diverter and finishing open their points, live, with source and formula | Unknown — check before trusting |  |  |

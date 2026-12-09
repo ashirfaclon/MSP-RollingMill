@@ -22,6 +22,8 @@ import { rmdAssetForms } from './asset.service';
 import { isDate } from '../hsm/production.service';
 import { HttpError } from '../../shared/http-error';
 import { sharedFresh } from '../../shared/shared-fresh';
+import { GROUP_MAX_MINUTES, MOTOR_MINUTES, rmdMotorTrend } from './motors.service';
+import { RMD_STATIONS } from '../../integrations/historian/tags';
 
 /** The historian writes about every 10 s; a 5 s share never hides a new reading for long. */
 const LIVE_FRESH_MS = 5_000;
@@ -64,6 +66,24 @@ export async function rmdRoutes(app: FastifyInstance) {
     if (!ZONES.includes(zone)) throw new HttpError(400, 'bad_zone', 'zone must be route or finishing');
     const { from, to } = parseRange(q);
     return rmdCurrentTrend(loadEnv(), zone, from, to);
+  });
+
+  /**
+   * One zone's motor current or RPM, every stored reading (about every 10 s) over a rolling window (the plant, 9 Dec
+   * 2026): 15 or 60 min for the group, 360 min for one drive. Shared for 5 s; read through the tail cache.
+   */
+  app.get('/motors', { config: { errorCode: 'rmd_motors_failed' } }, async (req) => {
+    const q = searchParams(req);
+    const zone = q.get('zone') as (typeof ZONES)[number];
+    if (!ZONES.includes(zone)) throw new HttpError(400, 'bad_zone', 'zone must be route or finishing');
+    const metric = q.get('metric') ?? 'current';
+    if (metric !== 'current' && metric !== 'rpm') throw new HttpError(400, 'bad_metric', 'metric must be current or rpm');
+    const minutes = Number(q.get('minutes') ?? 60);
+    if (!(MOTOR_MINUTES as readonly number[]).includes(minutes)) throw new HttpError(400, 'bad_minutes', `minutes must be one of ${MOTOR_MINUTES.join(', ')}`);
+    const drive = q.get('drive');
+    if (drive && !RMD_STATIONS.some((s) => s.id === drive && s.zone === zone)) throw new HttpError(400, 'bad_drive', 'drive is not in that zone');
+    if (minutes > GROUP_MAX_MINUTES && !drive) throw new HttpError(400, 'drive_needed', `over ${GROUP_MAX_MINUTES} min, one drive at a time`);
+    return sharedFresh(`rmd-motors|${zone}|${metric}|${minutes}|${drive ?? ''}`, LIVE_FRESH_MS, () => rmdMotorTrend(loadEnv(), zone, metric, minutes, drive || null));
   });
 
   /** Condition Analytics mimic: each drive group's current and speed while running, over the period. */

@@ -55,19 +55,24 @@ export async function rmdLive(env: Env, nowMs = Date.now()): Promise<RmdLive> {
   };
   if (!historianConfigured(env)) return empty('down', MSG.HISTORIAN_NOT_CONFIGURED);
 
-  try {
-    const [rows, m1, m2] = await Promise.all([
-      collect<{ Unit: string; Group: string; _field: string; _value: unknown; _time: string }>(q(env), `
+  // Each point's latest reading. Only the last 15 min are searched (FRESH_MS — anything older is "no live data"
+  // anyway): far lighter on Influx than the 6 h it used to search every 5 s (the user, 9 Dec 2026). Only when the feed
+  // has nothing in 15 min is the 6 h searched, to say when it last wrote.
+  const latest = (range: string) => collect<{ Unit: string; Group: string; _field: string; _value: unknown; _time: string }>(q(env), `
 from(bucket: "${esc(env.influxBucket!)}")
-  |> range(start: -6h)
+  |> range(start: ${range})
   |> filter(fn: (r) => r._measurement == "TMT-RMD")
   |> filter(fn: (r) => ${pointFilter(RMD_STATIONS)} or ${pointFilter(RMD_STATIONS.map((s) => ({ ...s, field: s.currentField })))}
       or ${pointFilter(RMD_STATIONS.map((s) => ({ ...s, field: s.speedField })))})
   |> last()
-  |> keep(columns: ["Unit", "Group", "_field", "_value", "_time"])`),
+  |> keep(columns: ["Unit", "Group", "_field", "_value", "_time"])`);
+  try {
+    const [recent, m1, m2] = await Promise.all([
+      latest('-15m'),
       readCounter(env, RMD_BILLET_COUNT.M1, dayStart, nowMs),
       readCounter(env, RMD_BILLET_COUNT.M2, dayStart, nowMs),
     ]);
+    const rows = recent.length ? recent : await latest('-6h');
     const at = new Map(rows.map((r) => [`${r.Unit}|${r.Group}|${r._field}`, { v: Number(r._value), t: Date.parse(r._time) }]));
     let last: number | null = null;
     const stations: RmdStationNow[] = RMD_STATIONS.map((s) => {

@@ -136,7 +136,7 @@ export default function RmdAssetHealth() {
   const pm = usePm('rmd');
   const [pmOpen, setPmOpen] = useState(false);
 
-  const live = useApi<RmdLive>('/api/rmd/live', 30_000).data;
+  const live = useApi<RmdLive>('/api/rmd/live', 10_000).data;
   const formsUrl = rangeUrl('/api/rmd/asset-forms', dates);
   const f = useApi<RmdAssetForms>(formsUrl);
   const forms = f.data && f.dataUrl === formsUrl ? f.data : null;

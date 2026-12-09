@@ -924,3 +924,20 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   checks "Capex" appears nowhere on the sheet or in Edit costing). Note for the user: no HSM costing month is saved
   yet (Sep–Dec 2026 all missing), so the three cost cards and the sheet's ₹ show NA on the real screen until a month is
   filled in Edit costing. Not committed.
+- **9 Dec 2026** — **RMD motor current and RPM: every stored reading (~10 s), lighter on Influx** (the plant: "data is
+  minute-wise — show it every second"). Checked: Influx stores these tags about every 10 s (L1 S1 current and speed,
+  10–11 s apart), so per-second readings don't exist; per-second would be a data-logger change (IT; 10× data in the
+  shared Influx). Looked at the Pellet app (deployed branch V3, read only): it also never goes below 1 min (500-point
+  cap, `fn: last`), refreshes live every 60 s, and reads only the new tail of growing windows (its historian hit 95 %
+  CPU on 28 Nov). Built: `GET /api/rmd/motors` (`rmd/motors.service.ts`) — every stored reading of a drive group's
+  current or RPM over the last 15 / 60 min, or 360 min for one drive (≈2,160 readings), not averaged; gaps over a
+  minute drawn as gaps; usual spacing reported; shared 5 s per URL; read through a new tail cache
+  (`shared/tail-cache.ts`: first call reads the window, later calls only the last 10 min, whole window again every
+  30 min; unit-tested to equal a full read). Live query (`rmdLive`, polled every 5 s server-side) now searches the last
+  15 min instead of 6 h (the 6 h only when nothing came in 15 min, to say when the feed last wrote). UI: Asset Health →
+  Motor current drill-down opens on "1 h" — Window 15 min / 1 h / 6 h / Period, Reading Current / RPM (Period = the
+  old per-minute while-running health view, current only); stats latest (with seconds), highest, lowest, "every 10 s
+  as stored"; refreshes every 10 s (as do the mill-flow drawer and the Asset Health live values, were 30 s); chart tooltips show seconds for second-stamped points (DrillChart). Real data
+  checked: 1 h 352 readings, 6 h 2,123–2,124. Tests: rmd-motors unit 4 / 4; rmd-motor-readings e2e passes; wiring
+  e2e "motor current and run hours" — motor-current part passes (opens Period), still fails on the old Run hours
+  "87.8" text (KNOWN_FAILURES updated). Not committed.

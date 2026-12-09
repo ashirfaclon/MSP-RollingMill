@@ -48,6 +48,9 @@ export interface DrillAxis {
 }
 
 const TIME = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' });
+/** A reading stamped to the second (RMD motors every ~10 s, 9 Dec 2026) says its seconds; a minute-aligned one doesn't. */
+const TIME_S = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' });
+const timeText = (ms: number) => (ms % 60_000 ? TIME_S : TIME).format(new Date(ms));
 
 function options(p: {
   series: DrillSeries[];
@@ -76,7 +79,7 @@ function options(p: {
     xAxis: {
       type: time ? 'datetime' : 'category',
       categories: p.categories, lineColor: grid, tickColor: grid,
-      dateTimeLabelFormats: { minute: '%H:%M', hour: '%H:%M', day: '%e %b' },
+      dateTimeLabelFormats: { second: '%H:%M:%S', minute: '%H:%M', hour: '%H:%M', day: '%e %b' },
       // Tick times are IST (the chart is in plant time); said once, under the axis.
       title: time ? { text: 'IST', style: { color: muted, fontSize: '10px' } } : undefined,
       labels: { style: { color: muted, fontSize: '10.5px' } },
@@ -109,7 +112,7 @@ function options(p: {
         const pts = this.points ?? [];
         // Shared tooltips only carry the visible series' points — those are the ones to describe.
         if (p.tooltip && !time) return p.tooltip(pts[0]?.index ?? 0, new Set(pts.map((pt) => String(pt.series.options.id))));
-        const head = time ? `${TIME.format(new Date(Number(this.x)))} IST` : String(p.categories?.[pts[0]?.index ?? 0] ?? '');
+        const head = time ? `${timeText(Number(this.x))} IST` : String(p.categories?.[pts[0]?.index ?? 0] ?? '');
         return `<b>${head}</b><br/>` + pts.map((pt) => {
           const s = p.series.find((x) => x.id === pt.series.options.id);
           const unit = p.axes[s?.axis ?? 0]?.unit ?? '';
