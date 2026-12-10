@@ -51,14 +51,15 @@ describe('route', () => {
     expect(m.route.nodes.RM_02.load).toBeCloseTo(1);           // the section's highest current
     expect(m.route.nodes.RM_02.refKind).toBe('section-max');
   });
-  test('the 01:38 case: line 2 stands and line 1 finishing each move their own runs; FS has nothing running into it', () => {
+  test('the 01:38 case: line 2 stands and line 1 finishing each move their own runs; PR1 (first of PR1, PR2, FS, TB1, TB2) has nothing running into it', () => {
     const f = RMD_FIXTURES.liveCrossover;
     const m = rmdTwinModel(f.live, f.mps, 2000, NOW);
     expect(m.active.has(runKey('infeed', 'L2_S1'))).toBe(true);
-    expect(m.active.has(runKey('L2_S6', 'L2_CS_On_Off'))).toBe(true);
-    expect(m.active.has(runKey('L1_S8', 'L1_FS'))).toBe(false);
-    expect(m.active.has(runKey('L1_FS', 'L1_PRI'))).toBe(true);
-    expect(m.orphans).toEqual(['L1_FS']);
+    expect(m.active.has(runKey('L2_S6', 'L2_Pinch_Roll_Pre_On_Off'))).toBe(true);
+    expect(m.active.has(runKey('L1_S8', 'L1_PRI'))).toBe(false);
+    expect(m.active.has(runKey('L1_PRI', 'L1_PR2'))).toBe(true);
+    expect(m.active.has(runKey('L1_PR2', 'L1_FS'))).toBe(true);
+    expect(m.orphans).toEqual(['L1_PRI']);
     expect(orphanRunning(m.route, activeEdges(m.route))).toEqual(m.orphans);
     // FS at −4 A: suspect, a warning, never a plain good reading.
     expect(m.route.nodes.L1_FS).toMatchObject({ state: 'warning', tone: 'warn' });
@@ -84,7 +85,8 @@ describe('route', () => {
     const lit = litSet(m.route, 'L1_PRI')!;
     expect(lit.has('infeed')).toBe(true);
     expect(lit.has('L1_S1')).toBe(true);
-    expect(lit.has(runKey('L1_FS', 'L1_PRI'))).toBe(true);
+    expect(lit.has(runKey('L1_PRI', 'L1_PR2'))).toBe(true);
+    expect(lit.has(runKey('L1_PR2', 'L1_FS'))).toBe(true);
     expect(lit.has('L1_TB2')).toBe(true);
     expect(lit.has('exit')).toBe(true);
     expect(lit.has('L2_S1')).toBe(false);

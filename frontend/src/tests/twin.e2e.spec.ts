@@ -112,8 +112,8 @@ test('RMD mill mimic is the process twin: one infeed, two rows in the dashboard\
   await expect(twin).toBeVisible({ timeout: 60_000 });
   await expect(twin.locator('.mx-name')).toHaveText([
     'Billet infeed',
-    'S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'PR1', 'FS', 'PR2', 'TB1', 'TB2',
-    'S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'PR1', 'CS', 'PR2', 'TB1', 'TB2',
+    'S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'PR1', 'PR2', 'FS', 'TB1', 'TB2',
+    'S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'PR1', 'PR2', 'CS', 'TB1', 'TB2',
     'Finished exit',
   ]);
   await expect(twin.locator('.mx-pipe')).toHaveCount(14 + 12);
@@ -146,7 +146,7 @@ test('RMD the 01:38 case (fixture): line 2 stands carry the steel, line 1 finish
   await expect(fs.locator('.mx-bar')).toHaveCount(0);
   await expect(twin.locator('.mx-sub', { hasText: /^LINE 2 SPEED/ })).toHaveText('LINE 2 SPEED 18.4 MPS');
   await expect(panel.locator('.chip')).toHaveText(/^Live · \d\d:\d\d IST$/);
-  // Selecting line 1's PR1 lights its whole path: infeed … PR1, FS, PR2, TB1, TB2 … exit — not line 2.
+  // Selecting line 1's PR1 lights its whole path: infeed … PR1, PR2, FS, TB1, TB2 … exit — not line 2.
   await twin.locator('.mx-node', { hasText: 'PR1' }).first().click();
   await expect(twin.locator('.mx-select')).toHaveCount(1);
   await expect(twin.locator('.mx-node.is-on')).toHaveCount(2 + 13);

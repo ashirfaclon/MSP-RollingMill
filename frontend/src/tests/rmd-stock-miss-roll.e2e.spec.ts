@@ -1,7 +1,7 @@
 /**
  * RMD Finished stock with the plant's miss roll items (9 Dec 2026, "please add in finished stock"; then "no separate
- * rows — miss roll under 8 mm … 32 mm"): each size one row, its miss roll the violet end of the same bar, counted in
- * the total; the card says how much of it is miss roll. Real ERP, stock at the end of 8 Dec 2026: bars 1,858.94 +
+ * rows — miss roll under 8 mm … 32 mm"); then (the user, 10 Dec 2026) shown as TMT bar only — one yellow bar per size, no
+ * legend, no miss roll note on the card. Real ERP, stock at the end of 8 Dec 2026: bars 1,858.94 +
  * miss roll 102.63 = 1,961.57 MT (rounded per size).
  */
 import { test, expect, type Page } from '@playwright/test';
@@ -28,32 +28,30 @@ test('RMD stock: miss roll within each size row, in the total, on the card and i
     await expect(panel.locator('.rm-sizes-total b')).toHaveText('1,961.57 MT', { timeout: 60_000 });
     // Seven sizes, no separate miss roll rows; largest first.
     await expect(panel.locator('.rm-size-name')).toHaveText(['10 mm', '8 mm', '16 mm', '12 mm', '32 mm', '25 mm', '20 mm']);
-    // 10 mm: 504.39 bars + 24.94 miss roll = 529.33 MT, the miss roll the violet end of the bar.
+    // 10 mm: 504.39 bars + 24.94 miss roll = 529.33 MT — one yellow bar, nothing calling the miss roll out.
     const ten = panel.locator('.rm-size', { hasText: '10 mm' });
     await expect(ten.locator('.rm-size-total')).toHaveText('529.33 MT');
-    await expect(ten.locator('.rm-tone--subprime')).toHaveCount(1);
-    await expect(ten).toHaveAttribute('title', 'TMT bar 504.39 MT · Miss roll 24.94 MT');
-    await expect(panel.locator('.rm-sizes-legend')).toContainText('Miss roll');
+    await expect(panel.locator('.rm-tone--subprime')).toHaveCount(0);
+    await expect(panel.locator('.rm-sizes-legend')).toHaveCount(0);
+    await expect(panel).not.toContainText(/miss roll/i);
     await expect(card.locator('.rm-card-value')).toContainText('1,961.57');
-    await expect(card.locator('.rm-card-note')).toHaveText('incl. 102.63 MT miss roll');
+    await expect(card).not.toContainText(/miss roll/i);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await panel.screenshot({ path: `${SHOTS}/rmd-stock-miss-roll-${w}.png` });
   }
-  // A size opens its SKUs, the miss roll item among them.
+  // A size opens its SKUs: the miss roll item is listed as one of them (its ERP name), nothing else calls it out.
   await panel.locator('.rm-size', { hasText: '8 mm' }).first().click();
   const sku = page.getByRole('dialog', { name: /^8 mm/ });
   await expect(sku.locator('tbody')).toContainText('F01140200007');
-  await expect(sku.locator('.pd-stats')).toContainText('Of which miss roll');
+  await expect(sku.locator('.pd-stats')).not.toContainText(/miss roll/i);
   await page.keyboard.press('Escape');
-  // The card's drill-down: seven sizes, each with its miss roll.
+  // The card's drill-down: seven sizes, no miss roll column.
   await card.click();
   const d = page.getByRole('dialog', { name: 'Finished stock' });
   const table = d.getByRole('table', { name: 'Finished stock by size' });
-  await expect(d.locator('.pd-stats')).toContainText('Of which miss roll');
   await expect(table.locator('tbody tr')).toHaveCount(7);
-  await expect(table.locator('thead')).toContainText('Of which miss roll (MT)');
+  await expect(d).not.toContainText(/miss roll/i);
   await expect(table.locator('tfoot')).toContainText('1,961.57');
-  await expect(table.locator('tfoot')).toContainText('102.63');
   await page.waitForTimeout(600);
   await d.screenshot({ path: `${SHOTS}/rmd-stock-miss-roll-drawer.png` });
   expect(errors).toEqual([]);

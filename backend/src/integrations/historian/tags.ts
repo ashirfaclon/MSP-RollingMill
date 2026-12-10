@@ -169,18 +169,18 @@ const routeStation = (line: 1 | 2, n: number): RmdStationDef => ({
 export const RMD_STATIONS: RmdStationDef[] = [
   ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => routeStation(1, n)),
   ...[1, 2, 3, 4, 5, 6].map((n) => routeStation(2, n)),
-  // Finishing in mill order (the plant, 11 Nov 2026): the first pinch roll before the shear on both lines.
+  // Finishing in the order the plant gave (10 Dec 2026): PR1, PR2, then the shear (FS on line 1, CS on line 2), TB1, TB2.
   // Line 1's first pinch roll is tagged PRI (RUNNING_STATUS_PRI); it is shown as PR1.
   ...([
-    ['PRI', 'PR1', 'CUR_FB_PR1', 'SPD_FB_PR1'], ['FS', 'FS', 'CUR_FB_FS', 'SPD_FB_FS'], ['PR2', 'PR2', 'CUR_FB_PR2', 'SPD_FB_PR2'],
+    ['PRI', 'PR1', 'CUR_FB_PR1', 'SPD_FB_PR1'], ['PR2', 'PR2', 'CUR_FB_PR2', 'SPD_FB_PR2'], ['FS', 'FS', 'CUR_FB_FS', 'SPD_FB_FS'],
     ['TB1', 'TB1', 'CUR_FB_TB1', 'SPD_FB_TB1'], ['TB2', 'TB2', 'CUR_FB_TB2', 'SPD_FB_TB2'],
   ] as const).map(([c, label, cur, spd]): RmdStationDef => ({
     id: `L1_${c}`, zone: 'finishing', line: 1, label, unitTag: 'Line-1', group: 'M1', field: `RUNNING_STATUS_${c}`, currentField: cur, speedField: spd,
   })),
-  // Line 2 named as line 1 (the plant: "PR1 should come before CS"): Pinch_Roll_Pre / _Post are PR1 / PR2.
+  // Line 2 named as line 1: Pinch_Roll_Pre / _Post are PR1 / PR2; order PR1, PR2, CS, TB1, TB2 (the plant, 10 Dec 2026).
   ...([
-    ['PR1', 'Pinch_Roll_Pre_On_Off', 'Pinch_Roll_Pre_Current', 'Pinch_Roll_Pre_RPM'], ['CS', 'CS_On_Off', 'CS_Current', 'CS_RPM'],
-    ['PR2', 'Pinch_Roll_Post_On_Off', 'Pinch_Roll_Post_Current', 'Pinch_Roll_Post_RPM'],
+    ['PR1', 'Pinch_Roll_Pre_On_Off', 'Pinch_Roll_Pre_Current', 'Pinch_Roll_Pre_RPM'],
+    ['PR2', 'Pinch_Roll_Post_On_Off', 'Pinch_Roll_Post_Current', 'Pinch_Roll_Post_RPM'], ['CS', 'CS_On_Off', 'CS_Current', 'CS_RPM'],
     ['TB1', 'Tail_Breaker_01_On_Off', 'Tail_Break_01_Current', 'Tail_Break_01_RPM'],
     ['TB2', 'Tail_Breaker_02_On_Off', 'Tail_Break_02_Current', 'Tail_Break_02_RPM'],
   ] as const).map(([label, field, cur, spd]): RmdStationDef => ({

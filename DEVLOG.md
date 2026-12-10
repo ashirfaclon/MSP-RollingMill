@@ -981,3 +981,11 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   costing (`salesCommissionOnlinePerMt`, `salesCommissionOfflinePerMt`), each × its rolling's production; Both = ₹
   added ÷ all production. A month saved with the single rate fills both from it (legacy key). Tests: rmd-costing unit
   9 / 9, e2e 2 / 2 (fixture regenerated). Not committed.
+- **10 Dec 2026** — **RMD stock: miss roll shown as TMT bar; RMD finishing order** (the user). Finished stock by
+  size: one yellow bar per size, no legend, no miss roll tooltip or "of which miss roll" in either drill-down, and the
+  card's "incl. … MT miss roll" note gone — the seven listed miss roll items still count in their size and the total
+  (backend unchanged, `missRollMt` still reported but not shown). Mill mimic / every RMD station list: finishing
+  order now PR1, PR2, FS, TB1, TB2 on line 1 and PR1, PR2, CS, TB1, TB2 on line 2 (`RMD_STATIONS` in
+  historian/tags.ts; twinFixtures to match) — runs now chain S8 → PR1 → PR2 → FS …, so in the crossover fixture PR1
+  (not FS) is the finishing machine with nothing running into it. Tests: twin unit 12 / 12 (two updated to the new
+  chain), backend unit 317 / 317, twin e2e 20 / 20, rmd-stock-miss-roll e2e passes.

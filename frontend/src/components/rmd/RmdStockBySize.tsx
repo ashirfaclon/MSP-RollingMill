@@ -4,7 +4,8 @@
  * RMD finished stock by size, by the plant's stock query (ERP ITEMTRAN_BODY, godown FGYRDP) counted to the end of
  * the Duration period. Overview: one row per bar size, every SKU of that size summed. Items with
  * no bar size are left out (the plant, 16 Oct 2026). Miss roll (the plant, 9 Dec 2026): their seven sized miss roll
- * items within their size's row — one bar, the miss roll part in violet after the bars — counted in the total. All of it is free stock,
+ * items within their size's row, counted and shown as TMT bar like the rest (the user, 10 Dec 2026: no separate colour, no
+ * legend). All of it is free stock,
  * so there is no with-order / free split. Clicking a row opens its breakdown by SKU; a SKU or row
  * at 0 isn't shown.
  *
@@ -31,8 +32,6 @@ type Report = RmdStockReport | LsmStockReport;
 type Size = Report['sizes'][number];
 type Tab = 'all' | 'prime' | 'defective';
 
-/** Of an RMD size's stock, its miss roll (the plant, 9 Dec 2026); 0 for the other mills. */
-export const missOf = (s: Size) => ('missRollMt' in s ? Number(s.missRollMt) || 0 : 0);
 /** A defective SKU: the ERP names it so ("MS CHANNEL 300 MM  DEFECTIVE"). */
 const isDefective = (name: string) => /defective/i.test(name);
 /** A section split into its grades; a grade below zero is not stock. */
@@ -76,7 +75,7 @@ export default function RmdStockBySize({ mill = 'rmd' }: { mill?: StockMill }) {
   const rows = useMemo(() => {
     const all = (s.data?.sizes ?? []).map((x) => ({ size: x, ...gradesOf(x) }));
     const shown = (r: (typeof all)[number]) => (!graded || tab === 'all' ? r.size.stockMt : tab === 'prime' ? r.primeMt : r.defectiveMt);
-    return all.map((r) => ({ ...r, shownMt: shown(r), missMt: missOf(r.size) })).filter((r) => r.shownMt > 0.005).sort((a, b) => b.shownMt - a.shownMt);
+    return all.map((r) => ({ ...r, shownMt: shown(r) })).filter((r) => r.shownMt > 0.005).sort((a, b) => b.shownMt - a.shownMt);
   }, [s.data, graded, tab]);
   const data = s.data;
   const max = Math.max(...rows.map((r) => r.shownMt), 0.01);
@@ -84,7 +83,6 @@ export default function RmdStockBySize({ mill = 'rmd' }: { mill?: StockMill }) {
   const totalMt = !graded || tab === 'all' ? data?.totalMt ?? 0 : rows.reduce((a, r) => a + r.shownMt, 0);
   const grades = useMemo(() => (s.data?.sizes ?? []).reduce((a, x) => { const g = gradesOf(x); return { prime: a.prime + g.primeMt, defective: a.defective + g.defectiveMt }; }, { prime: 0, defective: 0 }), [s.data]);
   const word = tab === 'defective' ? 'defective ' : tab === 'prime' ? 'prime ' : '';
-  const anyMiss = rows.some((r) => r.missMt > 0);
 
   return (
     <Panel
@@ -122,9 +120,6 @@ export default function RmdStockBySize({ mill = 'rmd' }: { mill?: StockMill }) {
           {graded && tab === 'all' && (
             <div className="rm-sizes-legend" aria-hidden><i className="rm-tone--free" />Prime<i className="rm-tone--subprime" />Defective</div>
           )}
-          {anyMiss && (
-            <div className="rm-sizes-legend" aria-hidden><i className="rm-tone--free" />TMT bar<i className="rm-tone--subprime" />Miss roll</div>
-          )}
           <div className="rm-sizes-scroll">
             <ul className="rm-sizes" aria-label={`${word}stock in ${rows.length} groups`}>
               {rows.map((r) => (
@@ -133,19 +128,15 @@ export default function RmdStockBySize({ mill = 'rmd' }: { mill?: StockMill }) {
                     type="button"
                     className={`rm-size rm-size--stock rmd-size-btn${graded && tab === 'defective' ? ' rm-size--subprime' : ''}`}
                     aria-haspopup="dialog"
-                    aria-label={`${r.size.label}: ${fixed(r.shownMt, 1)} MT${graded && tab === 'all' && r.defectiveMt > 0 ? ` (prime ${fixed(r.primeMt, 1)}, defective ${fixed(r.defectiveMt, 1)})` : ''}${r.missMt > 0 ? ` (TMT bar ${fixed(r.shownMt - r.missMt, 1)}, miss roll ${fixed(r.missMt, 1)})` : ''}, by SKU`}
-                    title={graded && tab === 'all' && r.defectiveMt > 0 ? `Prime ${fixed(r.primeMt, 1)} MT · Defective ${fixed(r.defectiveMt, 1)} MT`
-                      : r.missMt > 0 ? `TMT bar ${fixed(r.shownMt - r.missMt, 2)} MT · Miss roll ${fixed(r.missMt, 2)} MT` : undefined}
+                    aria-label={`${r.size.label}: ${fixed(r.shownMt, 1)} MT${graded && tab === 'all' && r.defectiveMt > 0 ? ` (prime ${fixed(r.primeMt, 1)}, defective ${fixed(r.defectiveMt, 1)})` : ''}, by SKU`}
+                    title={graded && tab === 'all' && r.defectiveMt > 0 ? `Prime ${fixed(r.primeMt, 1)} MT · Defective ${fixed(r.defectiveMt, 1)} MT` : undefined}
                     onClick={() => setOpen(r.size)}
                   >
                     <span className="rm-size-name">{r.size.label}</span>
                     {/* Prime amber, then the defective part violet on the same bar — as HSM's prime / subprime. */}
-                    <span className={`rm-size-stack${graded || r.missMt > 0 ? ' rm-size-stack--flush' : ''}`} aria-hidden>
+                    <span className={`rm-size-stack${graded ? ' rm-size-stack--flush' : ''}`} aria-hidden>
                       {!graded
-                        ? <>
-                          <i className="rm-tone--free" style={{ width: `${((r.shownMt - r.missMt) / max) * 100}%` }} />
-                          {r.missMt > 0 && <i className="rm-tone--subprime" style={{ width: `${(r.missMt / max) * 100}%` }} />}
-                        </>
+                        ? <i className="rm-tone--free" style={{ width: `${(r.shownMt / max) * 100}%` }} />
                         : <>
                           {tab !== 'defective' && r.primeMt > 0 && <i className="rm-tone--free" style={{ width: `${(r.primeMt / max) * 100}%` }} />}
                           {tab !== 'prime' && r.defectiveMt > 0 && <i className="rm-tone--subprime" style={{ width: `${(r.defectiveMt / max) * 100}%` }} />}
@@ -184,7 +175,6 @@ function SizeBreakdown({ size, asOf, mill, graded }: { size: Size; asOf: string;
           { label: 'Prime', value: fmtNum(g.primeMt, 2), unit: 'MT' },
           { label: 'Defective', value: fmtNum(g.defectiveMt, 2), unit: 'MT' },
         ] : []),
-        ...(missOf(size) > 0 ? [{ label: 'Of which miss roll', value: fmtNum(missOf(size), 2), unit: 'MT' }] : []),
         { label: 'SKUs', value: String(size.items.length), unit: '' },
       ]} />
       <div className="pd-table-wrap">
