@@ -1017,3 +1017,35 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   length (MT)", FINISH_PRODUCT_PRIME_MT dropped from the source. Backend unchanged (`primeEfficiencyPct` still sent,
   not shown). Mass yield keeps its two values (not asked). Tests: rmd-performance e2e (the two plant-efficiency tests,
   every rolling, a day and a month) pass. Not committed.
+- **12 Dec 2026** — **Report Builder, steps 1–2: backend built** (the user: "start building the report builder";
+  shifts "the same as on our dashboard"). `backend/src/modules/reports/`, ported from the Pellet builder (V3, 6270fe5):
+  `mills.ts` (day start and Day / Night shifts as plantDay.ts — HSM 08:00, RMD / LSM 09:00, RMS 09:30; form prefixes per
+  mill; "quality-reports/" taken as LSM's), `catalogue.ts` (Influx series of the week via one last() read, kept a day;
+  forms found by 3-day logbook scans — one 30-day read stops at 10,000 entries — remembered in
+  `data/reports/form-tags.json`; numeric AND text fields; ERP log-sheet fields per rolling; dashboard KPI figures),
+  `sources.ts` (ERP per plant day: quantity summed, % averaged; KPIs = the dashboard's own report totals —
+  rmdProduction with the saved plan, power reports, logSheetReport, hsmRolling, lsm / rms production), `engine.ts`
+  (Pellet's hourly-statistics rules through our Influx guard; a form entry placed by its Date's plant day, then its time /
+  shift; test entries dropped; ERP and KPI whole days only), `store.ts` (templates as files in
+  `data/reports/<mill>/templates`, versions, private / shared), `reports.routes.ts` at `/api/reports/<mill>/…`
+  (config, catalogue, values, templates, runs; 8 MB / 20 MB body limits on values / templates); `millOfPath` covers
+  `reports`, so per-mill access applies. Real data (8 Dec): ERP input 280.11 MT and mass yield 96.36 % equal the
+  dashboard's; RMD catalogue 842 sources (178 Influx, 484 form fields in 31 forms, 84 ERP, 96 KPI); first build ~18 s
+  (form scan), then cached. The QC lab form has no entry dated 8 Dec (the plant filed 6, 7 and 9 Dec). Tests: reports
+  unit 18 / 18. Screen (copied builder + our bridge + Reports page) next. Not committed.
+- **12 Dec 2026** — **Report Builder, steps 3–4: the screen** (the user: "continue building the screen").
+  `frontend/public/report-builder/index.html` = Pellet's builder screen (V3, 6270fe5) with 23 edits marked
+  "MSP edit", applied by `docs/report-builder-patch.py` (each asserts its text once; re-run it on a newer Pellet
+  screen): shifts from the template (Day / Night from the mill's config) wherever Pellet wrote A / B / C, a text value
+  kept in a linked cell (Pellet's rounding blanked it), Pellet's sample DPR button removed. `dark.css` copied.
+  `bridge.js` is ours: /api/reports/<mill>, the mill's day start and shifts, ERP and Dashboard KPI groups in the source
+  list, CSV cells starting = + - @ written as text (numbers left alone), library / save / Generate → Excel / the
+  Excel-style cell editor / blank overrides / decimals kept from Pellet's bridge; Pellet's hand-mapped plant formats
+  left out. Engine: a text column asked for an average gives its last entry. Page: `components/reports/ReportsScreen`
+  (frame + `window.__reportsBridge` carrying the session), screen `reports` for every mill, hidden from the sidebar
+  (HIDDEN_SCREENS) until step 6 — open at /<mill>/reports; no Duration / Rolling pickers on it. Test format
+  `src/tests/fixtures/report-format-test.xlsx` (made up). Tests: reports unit 18 / 18, sso-session 5 / 5,
+  reports e2e passes (both widths; exact-layout import; ERP, KPI, VCB form and QC grade cells for 7 Dec = the API's;
+  the sheet's own formula; Excel download carries C4; save; HSM library doesn't show it; CSV rule). Still to build:
+  "one row per entry" tables and size / shift filters (plan §5, for the tensile and quality formats), then the RMD
+  formats. Not committed.

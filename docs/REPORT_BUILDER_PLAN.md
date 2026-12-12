@@ -1,6 +1,6 @@
 # Report Builder — plan (for approval)
 
-Status: **draft, 10 Dec 2026, waiting for approval. Nothing is built yet.**
+Status: **approved 12 Dec 2026 ("start building"). Steps 1–4 built (data list, values, screen + saving, downloads). Next: "one row per entry" tables and filters (§5), then the RMD formats (step 5).**
 
 ## 1. What we are making
 
@@ -31,7 +31,10 @@ Copied from the **MSP Pellet dashboard's Report Builder**: same company GitHub, 
 | Pellet's 8 ready-made formats and their hand-written mappings | **Not copied** (Pellet-only); we make our own for RMD |
 | Pellet's external report-server hook (`/api/reports/external/*`) | **Not copied** (never finished in Pellet, not needed) |
 
-**Rule:** the copied screen file is never edited. Every change of ours goes in our own `bridge.js`. When Pellet later
+**Rule:** every change of ours goes in our own `bridge.js`. The one exception: Pellet's screen has three shifts
+(A, B, C) written into a few places, and our mills have two (Day, Night, as the dashboard). Those few lines are edited
+in the copied file, each marked `MSP edit`, and listed at the top of the file, so a newer Pellet screen can be copied over
+and the marked edits made again. When Pellet later
 fixes a bug in their screen, we copy the new file over and nothing of ours is lost. The snapshot's source and commit
 are written at the top of each copied file and in `DEVLOG.md`.
 
