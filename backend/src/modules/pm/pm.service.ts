@@ -3,7 +3,10 @@
  * (28 Oct 2026), whole mill: the ERP marks no section or stand on its equipment. Definitions as the
  * plant's HSM KPI sheet:
  *   PM on time     100 × PM tasks closed by their due date ÷ PM tasks due in the period (up to
- *                  yesterday — PM due today can still be done today);
+ *                  yesterday — PM due today can still be done today). RMD (the user, 12 Dec 2026):
+ *                  closed within 7 days of the due date is on time, as the ERP entry is made days
+ *                  after the work; a PM inside its 7 days counts once done and is pending until
+ *                  then; not done after them is late;
  *   Next PM        the first date from today with PM not yet done;
  *   MTTR           breakdown hours ÷ breakdowns in the period (MTBF = running hours ÷ the same
  *                  breakdowns, on the screen, with its own running hours);
@@ -22,25 +25,41 @@ const istToday = () => new Date(Date.now() + IST_MS).toISOString().slice(0, 10);
 const isTest = (b: ErpPmBreakdown) => (b.remark ?? '').trim().toLowerCase() === 'test';
 const addDays = (d: string, n: number) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
 
+/** Days after its due date a PM may be closed in the ERP and still count on time: RMD only (the user, 12 Dec 2026). */
+export const PM_GRACE_DAYS: Record<PmMill, number> = { hsm: 0, rmd: 7, lsm: 0, rms: 0 };
+
 export function pmReport(env: Env, mill: PmMill, from: string, to: string, today = istToday()): PmReport {
   const cache = readErpPm(env, mill);
-  // PM due today can still be done today: counted from tomorrow.
-  const asOf = to < today ? to : addDays(today, -1);
+  const grace = PM_GRACE_DAYS[mill];
+  // No window: PM due today can still be done today, so it counts from tomorrow. A window: up to today, a PM
+  // inside its window counting once done.
+  const asOf = to < today ? to : grace ? today : addDays(today, -1);
+  // Due on or before this date: the time to close it is over.
+  const judgedTo = addDays(today, -(grace + 1));
   const days = cache?.days ?? [];
   const inPeriod = days.filter((d) => d.date >= from && d.date <= asOf);
-  const sum = (k: 'due' | 'done' | 'doneOnTime') => inPeriod.reduce((a, d) => a + d[k], 0);
-  const due = sum('due');
-  const doneOnTime = sum('doneOnTime');
 
   const months = new Map<string, PmMonth>();
   for (const d of inPeriod) {
-    const m = months.get(d.date.slice(0, 7)) ?? { month: d.date.slice(0, 7), due: 0, doneOnTime: 0, doneLate: 0, open: 0 };
-    m.due += d.due;
-    m.doneOnTime += d.doneOnTime;
-    m.doneLate += d.done - d.doneOnTime;
-    m.open += d.due - d.done;
+    const m = months.get(d.date.slice(0, 7)) ?? { month: d.date.slice(0, 7), due: 0, doneOnTime: 0, doneLate: 0, open: 0, pending: 0 };
+    if (d.date <= judgedTo) {
+      // A file synced before the 7-day count existed: the strict count until the next sync.
+      const onTime = grace ? d.doneWithin7Days ?? d.doneOnTime : d.doneOnTime;
+      m.due += d.due;
+      m.doneOnTime += onTime;
+      m.doneLate += d.done - onTime;
+      m.open += d.due - d.done;
+    } else {
+      // Inside its window: done counts on time, not done is pending.
+      m.due += d.done;
+      m.doneOnTime += d.done;
+      m.pending += d.due - d.done;
+    }
     months.set(m.month, m);
   }
+  const sum = (k: 'due' | 'doneOnTime' | 'doneLate' | 'pending') => [...months.values()].reduce((a, m) => a + m[k], 0);
+  const due = sum('due');
+  const doneOnTime = sum('doneOnTime');
   const next = days.find((d) => d.date >= today && d.due > d.done);
 
   const all = (cache?.breakdowns ?? []).filter((b) => !isTest(b));
@@ -53,7 +72,10 @@ export function pmReport(env: Env, mill: PmMill, from: string, to: string, today
     mill, from, to,
     erp: { connection: cache ? 'up' : 'down', message: cache ? MSG.ERP_UP : MSG.ERP_NOT_SYNCED, syncedAt: cache?.syncedAt ?? null },
     equipment: cache?.equipment ?? 0,
-    pm: { asOf, due, done: sum('done'), doneOnTime, onTimePct: due ? round2((100 * doneOnTime) / due) : null },
+    pm: {
+      asOf, graceDays: grace, due, done: doneOnTime + sum('doneLate'), doneOnTime, pending: sum('pending'),
+      onTimePct: due ? round2((100 * doneOnTime) / due) : null,
+    },
     months: [...months.values()],
     nextPm: next ? { date: next.date, count: next.due - next.done } : null,
     breakdowns,

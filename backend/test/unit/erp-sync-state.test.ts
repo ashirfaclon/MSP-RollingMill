@@ -50,7 +50,8 @@ describe('ERP PM, one file per mill', () => {
 
   test('the PM report shows only its mill', () => {
     put('erp-pm-rmd.json', { mill: 'rmd', syncedAt: 'x', source: 'x', equipment: 7, days: LEGACY.days.slice(0, 1).map(({ mill: _, ...d }) => d), breakdowns: [], workOrders: [] });
-    const r = pmReport(env(), 'rmd', '2026-11-01', '2026-11-24', '2026-11-25');
+    // Judged after RMD's 7-day window (due 20 Nov → closes 27 Nov); the file predates the 7-day count: the strict one.
+    const r = pmReport(env(), 'rmd', '2026-11-01', '2026-11-24', '2026-12-01');
     expect(r.equipment).toBe(7);
     expect(r.pm).toMatchObject({ due: 4, done: 3, doneOnTime: 2 });
     expect(pmReport(env(), 'lsm', '2026-11-01', '2026-11-24', '2026-11-25').erp.connection).toBe('down');

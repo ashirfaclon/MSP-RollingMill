@@ -57,8 +57,11 @@ export const cachePaths = (env: Env) => {
 export const PM_DIVISIONS = { hsm: 'S1', rmd: 'RM', lsm: 'LS', rms: 'RS' } as const;
 export type PmMill = keyof typeof PM_DIVISIONS;
 const PM_MILLS = Object.keys(PM_DIVISIONS) as PmMill[];
-/** PM reminders falling due on one date: how many, done, and done by the due date. */
-export interface ErpPmDay { date: string; due: number; done: number; doneOnTime: number }
+/**
+ * PM reminders falling due on one date: how many, done, done by the due date, and done within 7 days of it (the
+ * RMD rule, 12 Dec 2026; absent in a file synced before then).
+ */
+export interface ErpPmDay { date: string; due: number; done: number; doneOnTime: number; doneWithin7Days?: number }
 /** One breakdown (EQPT_PM_LOG, TNATURE = 'BKDN'): plant-local times, hours down. */
 export interface ErpPmBreakdown {
   vrno: string; equipment: string; from: string; to: string; hours: number | null;

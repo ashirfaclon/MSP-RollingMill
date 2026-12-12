@@ -393,7 +393,7 @@ async function pullRmsLog(env: Env, p: Paths, log: (line: string) => void) {
  *   PM schedule EQPT_PM_TRAN, TNATURE = 'PMREM': one reminder per scheduled occurrence, due on
  *               FROM_DATE, done when ACTION_VRNO links it to its done action, on ACTION_VRDATE.
  *               A reminder closed by a test action (remarked "test") is not done. Per mill and
- *               due date: due, done, done by the due date;
+ *               due date: due, done, done by the due date, done within 7 days of it (RMD's rule);
  *   breakdowns  EQPT_PM_LOG, TNATURE = 'BKDN': FROM_DATE → TO_DATE, REMARKS, CLOSED_STATUS;
  *   work orders EQPT_PM_TRAN, TNATURE = 'WOPM', one per voucher: closed (PLAN_CLOSED_STATUS) or
  *               cancelled (CANCELLEDDATE).
@@ -415,10 +415,11 @@ async function pullPm(env: Env, p: Paths, log: (line: string) => void) {
           SELECT 1 FROM MSPV7ERP1.EQPT_PM_TRAN a
            WHERE a.ENTITY_CODE = t.ENTITY_CODE AND a.TNATURE = 'WDON' AND a.VRNO = t.ACTION_VRNO
              AND (LOWER(TRIM(a.REMARK)) = 'test' OR LOWER(TRIM(a.PLAN_CLOSE_REMARK)) = 'test'))`;
-    const days = await q<{ DIV: string; D: string; N: number; DONE: number; ON_TIME: number }>(`
+    const days = await q<{ DIV: string; D: string; N: number; DONE: number; ON_TIME: number; IN_7: number }>(`
       SELECT m.DIV_CODE AS "DIV", TO_CHAR(t.FROM_DATE, 'YYYY-MM-DD') AS "D", COUNT(*) AS "N",
              SUM(CASE WHEN ${done} THEN 1 ELSE 0 END) AS "DONE",
-             SUM(CASE WHEN TRUNC(t.ACTION_VRDATE) <= TRUNC(t.FROM_DATE) AND ${done} THEN 1 ELSE 0 END) AS "ON_TIME"
+             SUM(CASE WHEN TRUNC(t.ACTION_VRDATE) <= TRUNC(t.FROM_DATE) AND ${done} THEN 1 ELSE 0 END) AS "ON_TIME",
+             SUM(CASE WHEN TRUNC(t.ACTION_VRDATE) <= TRUNC(t.FROM_DATE) + 7 AND ${done} THEN 1 ELSE 0 END) AS "IN_7"
         FROM MSPV7ERP1.EQPT_PM_TRAN t
         JOIN MSPV7ERP1.EQPT_ID_MAST m ON m.ENTITY_CODE = t.ENTITY_CODE AND m.EQPT_ID = t.EQPT_ID
        WHERE t.ENTITY_CODE = 'MP' AND t.TNATURE = 'PMREM' AND t.CANCELLEDDATE IS NULL AND m.DIV_CODE IN (${divs})
@@ -448,7 +449,7 @@ async function pullPm(env: Env, p: Paths, log: (line: string) => void) {
       mill: m, syncedAt, source,
       equipment: Number(equipment.find((r) => r.DIV === d)?.N ?? 0),
       days: days.filter((r) => r.DIV === d)
-        .map((r) => ({ date: String(r.D), due: Number(r.N), done: Number(r.DONE), doneOnTime: Number(r.ON_TIME) })),
+        .map((r) => ({ date: String(r.D), due: Number(r.N), done: Number(r.DONE), doneOnTime: Number(r.ON_TIME), doneWithin7Days: Number(r.IN_7) })),
       breakdowns: breakdowns.filter((r) => r.DIV === d).map((r) => ({
         vrno: String(r.VRNO), equipment: String(r.NAME ?? '').trim(), from: String(r.F), to: String(r.T),
         hours: num(r.H), remark: r.R === null ? null : String(r.R).trim(), closed: r.CS !== null,

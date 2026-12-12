@@ -45,9 +45,10 @@ export function pmFacts(pm: PmView): { nextPm: string | null; openWorkOrders: st
 
 export function PmOnTimeCard({ pm, onOpen }: { pm: PmView; onOpen: () => void }) {
   const pct = pm.inErp ? pm.report!.pm.onTimePct : null;
+  const pending = pm.inErp ? pm.report!.pm.pending : 0;
   return (
     <KpiCard label="PM on time" value={pct === null ? 'NA' : fixed(pct, 1)} unit="%" note="" series="order" loading={pm.loading}
-      noEntries={pm.inErp && pct === null ? 'No PM due in this period' : false}
+      noEntries={pm.inErp && pct === null ? (pending ? `${pending} PM pending, still within 7 days` : 'No PM due in this period') : false}
       {...(pm.inErp ? { onOpen, openLabel: 'PM due, done on time and breakdowns, from the ERP' } : {})} />
   );
 }
@@ -81,6 +82,8 @@ export function ErpPmRows({ pm, runH, onOpen }: { pm: PmView; runH: number | nul
 export function ErpPmDrawer({ open, onClose, pm, runH, title }: { open: boolean; onClose: () => void; pm: PmView; runH: number | null; title: string }) {
   const r = pm.report;
   const n = r?.breakdowns.length ?? 0;
+  // RMD: a PM closed in the ERP within 7 days of its due date is on time (the entry is made days after the work).
+  const grace = r?.pm.graceDays ?? 0;
   return (
     <DrillDrawer open={open} onClose={onClose} title={`${title} · ERP PM`} sub={r ? `${dm(r.from)} – ${dm(r.pm.asOf)}` : ''}
       loading={pm.loading} error={pm.error} hasData={pm.inErp}>
@@ -90,19 +93,21 @@ export function ErpPmDrawer({ open, onClose, pm, runH, title }: { open: boolean;
             { label: 'PM due', value: fixed(r.pm.due, 0) },
             { label: 'Done on time', value: String(r.pm.doneOnTime), unit: r.pm.done > r.pm.doneOnTime ? `+ ${r.pm.done - r.pm.doneOnTime} late` : '' },
             { label: 'PM on time', value: r.pm.onTimePct === null ? 'NA' : fixed(r.pm.onTimePct, 1), unit: '%' },
+            ...(grace ? [{ label: 'Pending', value: String(r.pm.pending), unit: `within ${grace} days` }] : []),
             { label: 'Breakdowns', value: String(n), unit: r.breakdownHours === null ? '' : `${fixed(r.breakdownHours, 2)} h down` },
             { label: 'MTBF', value: runH === null ? 'NA' : n ? fixed(runH / n, 1) : 'No failure', unit: runH !== null && n ? 'h' : '' },
           ]} />
           <div className="pd-table-wrap">
             <table className="grid pd-table" aria-label="PM due per month">
-              <thead><tr><th>Month</th><th className="r">Due</th><th className="r">Done on time</th><th className="r">Done late</th><th className="r">Not done</th></tr></thead>
+              <thead><tr><th>Month</th><th className="r">Due</th><th className="r">Done on time</th><th className="r">Done late</th><th className="r">Not done</th>{grace > 0 && <th className="r">Pending</th>}</tr></thead>
               <tbody>
                 {r.months.length === 0
-                  ? <tr><td colSpan={5} className="v-na">No PM due in the period</td></tr>
+                  ? <tr><td colSpan={grace ? 6 : 5} className="v-na">No PM due in the period</td></tr>
                   : r.months.map((m) => (
                     <tr key={m.month}>
                       <td>{dm(`${m.month}-01`).split(' ')[1]} {m.month.slice(0, 4)}</td>
                       <td className="num r">{m.due}</td><td className="num r">{m.doneOnTime}</td><td className="num r">{m.doneLate}</td><td className="num r">{m.open}</td>
+                      {grace > 0 && <td className="num r">{m.pending}</td>}
                     </tr>
                   ))}
               </tbody>
@@ -131,7 +136,9 @@ export function ErpPmDrawer({ open, onClose, pm, runH, title }: { open: boolean;
               ['Work orders', 'EQPT_PM_TRAN · TNATURE = WOPM'],
             ] }]}
             formula={[
-              'PM on time = 100 × PM done by its due date ÷ PM due in the period (up to yesterday — PM due today can still be done today)',
+              grace
+                ? `PM on time = 100 × PM done within ${grace} days of its due date ÷ PM due in the period — the ERP entry is made a few days after the work. A PM still within its ${grace} days: counted on time once done, pending (not counted) until then; not done after ${grace} days = late (Not done)`
+                : 'PM on time = 100 × PM done by its due date ÷ PM due in the period (up to yesterday — PM due today can still be done today)',
               'A PM closed by a test action does not count as done; breakdowns remarked "test" are left out',
               'MTBF = running hours (the Run hours card) ÷ breakdowns; MTTR = breakdown hours ÷ breakdowns',
               'Next PM = the first date from today with PM not done · Open work orders = not closed or cancelled · Open action = breakdowns not closed',
