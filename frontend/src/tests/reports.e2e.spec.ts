@@ -43,8 +43,8 @@ test('Reports: import a format, link cells, generate a day — values as the bac
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.screenshot({ path: `${SHOTS}/reports-library-${w}.png` });
   }
-  // The sidebar does not list Reports yet (plan §8: the menu item comes at the end).
-  await expect(page.getByRole('link', { name: /Reports/ })).toHaveCount(0);
+  // Reports is on the sidebar, after Alerts (the user, 12 Dec 2026).
+  await expect(page.getByRole('link', { name: /Reports/ })).toHaveCount(1);
 
   const f = page.frameLocator('iframe.rep-frame');
   await f.locator('#fileIn').setInputFiles('src/tests/fixtures/report-format-test.xlsx');

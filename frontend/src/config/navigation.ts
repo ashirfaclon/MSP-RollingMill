@@ -53,11 +53,8 @@ export const SCREENS = [
 
 export type ScreenId = (typeof SCREENS)[number]['id'];
 
-/**
- * Screens left out of the sidebar but reachable by their address: Reports, until the Report Builder is finished
- * (docs/REPORT_BUILDER_PLAN.md §8 — the menu item appears at step 6).
- */
-export const HIDDEN_SCREENS: readonly ScreenId[] = ['reports'];
+/** Screens left out of the sidebar but reachable by their address (none since Reports joined the sidebar, 12 Dec 2026). */
+export const HIDDEN_SCREENS: readonly ScreenId[] = [];
 
 /** The screens the sidebar lists. */
 export const NAV_SCREENS = SCREENS.filter((s) => !HIDDEN_SCREENS.includes(s.id));

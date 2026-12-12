@@ -1049,3 +1049,26 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   the sheet's own formula; Excel download carries C4; save; HSM library doesn't show it; CSV rule). Still to build:
   "one row per entry" tables and size / shift filters (plan §5, for the tensile and quality formats), then the RMD
   formats. Not committed.
+- **12 Dec 2026** — **Report Builder: the five RMD formats with no blocker** (the user: "build the formats which have no
+  blockers"). Ready-made in RMD's library: Power Consumption VCB-1, 2, 3 (the month, a row per day: first previous /
+  last present kWh and kVAh per VCB form, actual and power factor by the sheet's formulas, the day's date in each DATE
+  column, "FOR THE MONTH OF <MONTH-YYYY>"), Daily Tensile Report and Quality Report RMD (a row per QC sample, both stand
+  sides; Generate asks Shift (Day / Night / both) and Size; header Date / Size / Shift filled), Critical Equipment
+  Inspection (the day's last status of each item from the 11 TMT Electrical forms, the shift it was filed in; no form
+  field for drives' / ACBs' REMOTE L/A, transformers' SEC AMPS, tail breaker's REMOTE L/R, nor TIME — those stay
+  blank), Conversion Cost Sheet (month to date, every cell the dashboard's costing table: Mt / % / Cost/Mt per
+  Online, Offline, both; % shown with a % sign, not as a fraction; the coal row named with its kg/MT).
+  `docs/report-builder-rmd-formats.py` makes them from the plant's zip (local, gitignored): blank copies in
+  `frontend/public/report-builder/defaults/rmd/` (every figure, date, name and the plant's yellow notes removed —
+  asserted; author fields reset) + a JSON per format of which cell reads what; `defaults/index.json` lists each
+  mill's. The QC lab's shifts run 08:00–20:00 (seen in its entries: 08:00 slots marked Day, 20:00 Night), so a sample
+  list is by the plant's own date + shift marking, the clock only ordering it; an entry marked Day timed before 09:00
+  is that morning. Backend: `POST /api/reports/<mill>/rows` (entries of forms for a date / shift / size, 500 at most),
+  date / time / shift listed as text fields, RMD costing as a dashboard source
+  (`kpi.RMD.costing.all.<col>_<row>_<mt|pct|rsPerMt>`). Bridge: ready-made formats loaded per mill (a saved copy
+  replaces one; deleting it restores it), header texts ({date} {month} {MONTH} {size} {shift} {v:id}), day dates,
+  sample lists, Excel's IFERROR / AVERAGE, the preview drawn down to a list's last row. Tests: reports unit 18 / 18,
+  reports-formats unit 6 / 6, reports e2e and reports-formats e2e pass (each format for a real day against the API;
+  tensile Excel carries the samples). Not committed.
+- **12 Dec 2026** — **Reports on the sidebar** (the user: "add reports to the sidebar"): `HIDDEN_SCREENS` empty, so
+  every mill's sidebar lists Reports after Alerts. reports e2e updated (the link is there) and passes.

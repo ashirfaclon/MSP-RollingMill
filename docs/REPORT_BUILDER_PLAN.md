@@ -1,6 +1,6 @@
 # Report Builder — plan (for approval)
 
-Status: **approved 12 Dec 2026 ("start building"). Steps 1–4 built (data list, values, screen + saving, downloads). Next: "one row per entry" tables and filters (§5), then the RMD formats (step 5).**
+Status: **approved 12 Dec 2026. Steps 1–5 built for RMD: data list, values, screen + saving, downloads, the five RMD formats with no blocker (§6). Left: Delta-1, Water Filter (missing form fields), Motor Temperature & Current, Bearing Temperature (no form / no Excel copy), Step 6 done: Reports is on the sidebar of every mill (12 Dec 2026).**
 
 ## 1. What we are making
 
