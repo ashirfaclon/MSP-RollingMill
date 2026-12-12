@@ -42,12 +42,22 @@ export const SCREENS = [
     icon: 'shield-alert',
     mills: ['hsm', 'rmd', 'lsm', 'rms'],
   },
+  {
+    id: 'reports',
+    label: 'Reports',
+    sub: 'Plant formats · Excel',
+    icon: 'clipboard',
+    mills: ['hsm', 'rmd', 'lsm', 'rms'],
+  },
 ] as const satisfies readonly { id: string; label: string; sub: string; icon: IconId; mills?: readonly MillId[] }[];
 
 export type ScreenId = (typeof SCREENS)[number]['id'];
 
-/** Screens left out of the sidebar (none since the sample-only Data Model screen was removed, 31 Oct 2026). */
-export const HIDDEN_SCREENS: readonly ScreenId[] = [];
+/**
+ * Screens left out of the sidebar but reachable by their address: Reports, until the Report Builder is finished
+ * (docs/REPORT_BUILDER_PLAN.md §8 — the menu item appears at step 6).
+ */
+export const HIDDEN_SCREENS: readonly ScreenId[] = ['reports'];
 
 /** The screens the sidebar lists. */
 export const NAV_SCREENS = SCREENS.filter((s) => !HIDDEN_SCREENS.includes(s.id));

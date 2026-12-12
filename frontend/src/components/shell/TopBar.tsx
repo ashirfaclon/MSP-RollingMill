@@ -23,8 +23,8 @@ export default function TopBar({ mill, screen }: { mill: MillId; screen: ScreenI
   const s = screenOf(screen);
   // The Settings screen: from the button, a drill-down's "Edit limits" (at that limit), or the Alerts page (at that alert).
   const [settings, setSettings] = useState<OpenSettings | null>(null);
-  // The Alerts page is about now: no period, no rolling.
-  const dated = screen !== 'alerts';
+  // No period, no rolling: the Alerts page is about now; Reports picks its own report date in the builder.
+  const dated = screen !== 'alerts' && screen !== 'reports';
   useEffect(() => {
     const open = (e: Event) => setSettings((e as CustomEvent<OpenSettings>).detail);
     window.addEventListener(OPEN_SETTINGS_EVENT, open);

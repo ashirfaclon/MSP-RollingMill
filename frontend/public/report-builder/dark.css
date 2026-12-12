@@ -1,0 +1,63 @@
+/* Dark theme for the Report Builder, following the app's own switch (bridge.js sets
+   data-theme on <html>). The builder's chrome goes dark with the app's panel colours.
+   An Excel-layout sheet (table.xs) stays white paper: an imported workbook brings its own
+   fills and font colours, and they only read correctly on the white they were made for. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a1e35; --chrome: #0d2742; --chrome2: #123253; --line: #1b3f63; --line2: #24557f;
+  --ink: #eaf3fd; --mut: #a8c2dc; --dim: #7f9cba;
+  --acc: #4c9bff; --accbg: #12335c; --ok: #3ecf8e; --okbg: #0f3a2c; --bad: #ff7b7b; --badbg: #44181c;
+  --warn: #f5b547; --warnbg: #3d2f0e; --vio: #b78bfa; --viobg: #2a2050;
+}
+:root[data-theme="dark"] body { background: var(--bg); color: var(--ink); }
+:root[data-theme="dark"] input, :root[data-theme="dark"] select, :root[data-theme="dark"] textarea { background: var(--chrome); color: var(--ink); border-color: var(--line2); }
+:root[data-theme="dark"] .btn.pri, :root[data-theme="dark"] .seg button.on, :root[data-theme="dark"] .srctabs button.on, :root[data-theme="dark"] .ptabs button.on { color: #04101f; }
+:root[data-theme="dark"] .btn.pri:hover { background: #77b4ff; }
+:root[data-theme="dark"] .chips button.on { color: #04101f; }
+:root[data-theme="dark"] nav button.on { background: var(--chrome2); color: var(--ink); }
+
+/* text that was a fixed grey */
+:root[data-theme="dark"] .ribbon > button, :root[data-theme="dark"] .addr, :root[data-theme="dark"] td.v.txt, :root[data-theme="dark"] .chip,
+:root[data-theme="dark"] .pt td.txt, :root[data-theme="dark"] .colsprev span, :root[data-theme="dark"] .t2 { color: var(--mut); }
+:root[data-theme="dark"] td.v.nil, :root[data-theme="dark"] .tl .grip { color: var(--dim); }
+
+/* hover / selected tints */
+:root[data-theme="dark"] .ribbon > button:hover, :root[data-theme="dark"] .sheet tr.hdr th.ph:hover, :root[data-theme="dark"] tbody .rn[data-row]:hover,
+:root[data-theme="dark"] td.v:hover, :root[data-theme="dark"] .chip:hover { background: var(--chrome2) !important; }
+:root[data-theme="dark"] .ribbon > button.on, :root[data-theme="dark"] .sheet th.hsel, :root[data-theme="dark"] tbody .rn.rsel,
+:root[data-theme="dark"] td.v.sel, :root[data-theme="dark"] td.v.pt, :root[data-theme="dark"] .pi.on { background: var(--accbg) !important; border-color: var(--line2); }
+:root[data-theme="dark"] tr.rowsel td.v, :root[data-theme="dark"] .sheet tr.hdr th.ph.ser, :root[data-theme="dark"] .pt tr.sumr td { background: var(--chrome); }
+:root[data-theme="dark"] tr.sec td, :root[data-theme="dark"] .pt tr.sec td { background: #10305a !important; }
+:root[data-theme="dark"] tr.sec .nm, :root[data-theme="dark"] .pt tr.sec td, :root[data-theme="dark"] .pt th.grp { color: #8cc0ff; }
+:root[data-theme="dark"] .pt th { background: var(--chrome2); }
+:root[data-theme="dark"] td.v.lg-unm { background: var(--warnbg); }
+:root[data-theme="dark"] td.v.lg-bind, :root[data-theme="dark"] .fxins button, :root[data-theme="dark"] details.help td:first-child { color: #6cc5f5; }
+:root[data-theme="dark"] td.v.lg-mf { color: #3ecf8e; }
+:root[data-theme="dark"] td.v.lg-pf { color: #b78bfa; }
+:root[data-theme="dark"] td.v.lg-sum, :root[data-theme="dark"] .fxins button.pk { color: #f5b547; }
+:root[data-theme="dark"] td.v.lg-ov { color: #f0a3f7; }
+:root[data-theme="dark"] .fmsg.inf, :root[data-theme="dark"] .imgrid tr.hdr td { color: #a9cdff; }
+
+/* source badges and tinted borders */
+:root[data-theme="dark"] .b-influx { color: #6cc5f5; background: #0c3350; border-color: #1c5a85; }
+:root[data-theme="dark"] .b-logbook { color: #f5c26b; background: #3d2f0e; border-color: #6b5320; }
+:root[data-theme="dark"] .b-erp { color: #c3a6fb; background: #2a2050; border-color: #46388a; }
+:root[data-theme="dark"] .b-kpi { color: #5fdcaa; background: #0f3a2c; border-color: #1f6b50; }
+:root[data-theme="dark"] .pill.warn, :root[data-theme="dark"] .hint.map, :root[data-theme="dark"] .ribbon .am, :root[data-theme="dark"] .chip.need, :root[data-theme="dark"] .warnlink { border-color: #6b5320; }
+:root[data-theme="dark"] .pill.ok { border-color: #1f6b50; }
+:root[data-theme="dark"] .pill.acc, :root[data-theme="dark"] .hint.ins, :root[data-theme="dark"] .hint.inf { border-color: #24557f; }
+:root[data-theme="dark"] .hint.cell, :root[data-theme="dark"] details.lfm .pts span { border-color: #46388a; }
+:root[data-theme="dark"] .startc:first-child .si { background: #0f3a2c; color: #3ecf8e; }
+:root[data-theme="dark"] .sw { background: var(--line2); }
+:root[data-theme="dark"] .ftabs button.on { background: var(--chrome2); }
+:root[data-theme="dark"] .dsh.on { color: #3ecf8e; }
+:root[data-theme="dark"] #toast div, :root[data-theme="dark"] #brBusy { background: #eaf3fd; color: #04101f; }
+:root[data-theme="dark"] .modal { background: rgba(2, 8, 18, 0.66); }
+
+/* the Excel-layout sheet stays paper */
+:root[data-theme="dark"] table.xs {
+  --bg: #fff; --chrome: #f6f7f9; --chrome2: #eef1f5; --line: #e4e7eb; --line2: #d3d8df; --ink: #1f2937; --mut: #6b7280; --dim: #9aa3af;
+  --acc: #1d6fe0; --accbg: #eef4fe;
+  background: #fff; color: #111827;
+}
+:root[data-theme="dark"] .fmtrep, :root[data-theme="dark"] .xwrap { background: var(--chrome); }
