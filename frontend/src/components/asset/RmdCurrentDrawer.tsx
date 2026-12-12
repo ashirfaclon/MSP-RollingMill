@@ -124,7 +124,7 @@ function LiveContent({ data, stations, zone, metric, win, line, setLine, drive, 
         <section className="ah-cur-one" aria-label={`${nameOf(zone, drive.label)} motor ${metric === 'rpm' ? 'RPM' : 'current'}, every reading`}>
           <div className="ah-cur-head">
             <b>Line {drive.line} · {nameOf(zone, drive.label)}</b>
-            <span className="num v-val">{series ? `${series.points.filter((p) => p[1] !== null).length} readings · last ${label}` : 'Loading…'}</span>
+            <span className="num v-val">{series ? `${series.points.filter((p) => p[1] !== null).length} readings · last ${label}` : <span className="skel skel--text" role="status" aria-label="Loading" />}</span>
           </div>
           {series && series.points.length > 0
             ? <DrillChart

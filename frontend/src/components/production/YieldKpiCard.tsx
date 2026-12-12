@@ -38,7 +38,7 @@ export default function YieldKpiCard() {
   const last = useLastEntry<YieldComparison>('/api/hsm/yield', !!t && !t.erpDays, current?.erp.lastDate, dates?.from, 'grain=day');
   const lastErp = last.data?.totals.erpDays ? last.data.totals.erpYieldPct : null;
 
-  let note: ReactNode = error ? 'Data unavailable' : 'Loading…';
+  let note: ReactNode = error ? 'Data unavailable' : <span className="skel skel--text" role="status" aria-label="Loading" />;
   if (t && current) {
     // No coverage notes ("entered to …"); the delta only when both cover the whole period.
     if (!t.influxDays) note = 'No counter data';

@@ -32,7 +32,7 @@ export default function ProductionKpiCard() {
 
   let erp: number | null = null;
   let influx: number | null = null;
-  let note: ReactNode = error ? 'Production data unavailable' : 'Loading…';
+  let note: ReactNode = error ? 'Production data unavailable' : <span className="skel skel--text" role="status" aria-label="Loading" />;
   if (current) {
     const t = current.totals;
     erp = t.erpDays ? t.erpMt : null;

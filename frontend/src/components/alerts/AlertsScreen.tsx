@@ -14,6 +14,7 @@
  * identical to a real one (§10.3). The banner says whether the alert sender (its own deployment) is running.
  */
 import KpiCard from '@/components/visualization/KpiCard';
+import SkeletonTable from '@/components/visualization/SkeletonTable';
 import Panel from '@/components/Panel';
 import { dm } from '@/lib/plantDay';
 import type { Alarm, AlertSeverity, AlertsReport } from '@/services/hsmApi';
@@ -85,6 +86,7 @@ export default function AlertsScreen({ mill }: { mill: SettingsMill }) {
       <div className="rm-row ah-row--one">
         <Panel title="Limits crossed" sub={data ? `Readings of the last ${data.windowDays} days against the limits in Settings · checked ${checkedAt(data.checkedAt)}` : undefined}
           className="rm-panel" bodyClass="rm-body">
+          {loading && <SkeletonTable rows={5} cols={7} label="Loading the alerts" />}
           {data && !limitRows.length && <p className="al-empty">Nothing past its limit. Every reading of the last {data.windowDays} days is inside the limits in Settings.</p>}
           {limitRows.length > 0 && (
             <div className="pd-table-wrap">
@@ -122,6 +124,7 @@ export default function AlertsScreen({ mill }: { mill: SettingsMill }) {
 
       <div className="rm-row ah-row--one">
         <Panel title="Data checks" sub="Readings that can't be trusted — shown here; not sent as messages unless set in Settings" className="rm-panel" bodyClass="rm-body">
+          {loading && <SkeletonTable rows={4} cols={5} label="Loading the data checks" />}
           {data && !dataRows.length && <p className="al-empty">Every form is filled and readable, and no reading looks like a typing slip.</p>}
           {dataRows.length > 0 && (
             <div className="pd-table-wrap">

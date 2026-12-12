@@ -1126,3 +1126,14 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   (`lists[].join` minutes, cols may name their `form`). Generator: Mechanical forms' fields keyed by full tag (Old / New
   Continuous Stand exist under both departments); RMD_FORM_FIELDS = each form's newest entry's fields. Tests: reports,
   reports-formats, reports-bearing, reports-rmd-remaining e2e all pass against 12 Dec data. Not committed.
+- **12 Dec 2026** — **Better loaders everywhere** (the user: the Reports loader "is very ugly"; "do this for all loaders …
+  take reference from pellet"). From MSP Pellet (V3, read-only): skeleton rows shaped like the table + a 2 px running
+  bar along the top. Now: **Reports** opens on the library's shape in grey (top bar, 8 cards) with a running bar and
+  the 4 steps it is on, each ticking off (Mill settings → Data sources → Ready-made → Saved); "can take up to half a
+  minute" only after 6 s; an error keeps the shape and says nothing is lost, with Try again; the busy pill restyled
+  (spinner, theme colours) and a running bar on top while plant data is read. **App opening**: MSP logo tile, name,
+  running bar, "Signing you in with IOsense" (was a ring + "Loading…"). **Alerts** tables and **HSM / RMD conversion
+  cost**: `SkeletonTable` (new, visualization/) rows until the first answer (were blank / "Loading…"). KPI notes
+  (Production, Yield) and the motor current drawer: a text bar instead of "Loading…". Shared CSS in theme.css
+  (`.skel-table`, `.load-bar`). Test: loaders e2e (server slowed on purpose; screenshots) passes; reports, alerts, auth
+  e2e pass except 2 already in KNOWN_FAILURES. Not committed.

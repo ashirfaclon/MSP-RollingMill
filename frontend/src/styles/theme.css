@@ -540,3 +540,26 @@ table.grid td.v-gold { color: var(--gold); }
 @media (prefers-reduced-motion: reduce) {
   .skel { animation: none; opacity: 0.7; }
 }
+
+/* A table still loading (as MSP Pellet's alert tables): rows of bars shaped like its columns — the first column a
+   name, the rest figures — so the panel keeps its size and nothing jumps when the rows arrive. */
+.skel-table { display: flex; flex-direction: column; gap: 0; width: 100%; }
+.skel-table-row {
+  display: grid; grid-template-columns: var(--skel-cols); gap: 14px; align-items: center;
+  padding: 9px 10px; border-bottom: 1px solid var(--border);
+}
+.skel-table-row--head { padding-top: 4px; }
+.skel-table-row--head .skel { height: 0.7em; opacity: 0.6; }
+.skel-table-row .skel { height: 0.85em; }
+.skel-table-row .skel.r { justify-self: end; }
+
+/* Fresh figures on their way while the old ones stay on screen: a thin bar runs along the top edge (as Pellet). */
+.load-bar { position: relative; }
+.load-bar::before {
+  content: ''; position: absolute; top: 0; left: 0; z-index: 5; height: 2px; width: 30%;
+  background: var(--accent); border-radius: 2px; animation: load-bar-run 1.1s ease-in-out infinite;
+}
+@keyframes load-bar-run { from { left: -30%; } to { left: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .load-bar::before { animation: none; width: 100%; opacity: 0.5; }
+}

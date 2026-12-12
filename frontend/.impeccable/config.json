@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/auth/AuthGate.tsx"
+        ],
+        "createdAt": "2026-12-12T17:03:06.235Z",
+        "reason": "Claude: the img src is /msp-logo-wordmark.png, a real file in public/ (same logo the sidebar shows); the multi-line JSX tag confused the detector"
+      }
+    ]
+  }
+}

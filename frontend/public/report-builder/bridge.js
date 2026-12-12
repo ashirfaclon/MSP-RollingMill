@@ -101,7 +101,11 @@ function brNeed(key, req) {
   if (!BR_PEND.has(key)) { BR_PEND.set(key, { k: key, ...req }); clearTimeout(brFlushT); brFlushT = setTimeout(brFlush, 40); brBusy() }
   return null;
 }
-function brBusy() { const el = $('#brBusy'); if (el) el.classList.toggle('hidden', !(brInflight || BR_PEND.size)) }
+function brBusy() {
+  const on = !!(brInflight || BR_PEND.size), el = $('#brBusy');
+  if (el) el.classList.toggle('hidden', !on);
+  document.body.classList.toggle('br-busy', on);
+}
 async function brFlush() {
   const batch = [...BR_PEND.values()]; BR_PEND.clear(); if (!batch.length) return;
   brInflight++; brBusy();
@@ -370,16 +374,39 @@ async function brLoadLibrary() {
   S.runs = (j.runs || []).map(r => ({ ...r, by: r.by || '—', _sent: 1 }));
 }
 
-/* ---------- boot ---------- */
+/* ---------- boot ----------
+   While it opens: the library's shape in grey (top bar, cards) with a thin running bar, and the steps it is on — each
+   ticks off as it finishes, so a slow first open after an update shows where it is rather than a line of text. */
+const BR_STEPS = [['cfg', 'Mill settings and shifts'], ['cat', 'Data sources — Influx, forms, ERP, dashboard KPIs'], ['fmt', 'Ready-made reports'], ['lib', 'Saved reports']];
+function brBootView() {
+  const s = (w, h) => `<i class="bk-s" style="width:${w};height:${h}px"></i>`;
+  const card = i => `<div class="bk-card">${s(['62%', '48%', '70%', '55%'][i % 4], 13)}${s('92%', 9)}${s(['74%', '60%', '82%'][i % 3], 9)}<div class="ft">${s('84px', 26)}${s('64px', 26)}</div></div>`;
+  return `<div class="bk"><div class="bk-run"></div>
+    <div class="bk-top">${s('150px', 30)}<span class="sp"></span>${s('150px', 32)}${s('120px', 32)}</div>
+    <div class="bk-body">
+      <div class="bk-status" role="status"><div class="bk-title">Loading reports</div>
+        <ol class="bk-steps">${BR_STEPS.map(([k, l], i) => `<li data-s="${k}" class="${i ? '' : 'on'}">${l}</li>`).join('')}</ol>
+        <small class="bk-slow">The first open after an update can take up to half a minute.</small></div>
+      ${s('190px', 18)}<div class="bk-grid">${Array.from({ length: 8 }, (_, i) => card(i)).join('')}</div>
+    </div></div>`;
+}
+function brStep(k) {
+  const i = BR_STEPS.findIndex(x => x[0] === k);
+  document.querySelectorAll('#brBoot .bk-steps li').forEach((li, j) => { li.className = j < i ? 'ok' : j === i ? 'on' : '' });
+}
 async function brBoot() {
   const box = $('#brBoot');
   box.classList.remove('hidden');
-  box.innerHTML = '<div><b>Loading reports…</b>Reading this mill’s sources (Influx, forms, ERP, dashboard KPIs) and the saved templates. The first time after a restart this takes about half a minute.</div>';
+  box.innerHTML = brBootView();
   try {
+    brStep('cfg');
     const cfg = await brApi('/config');
     brApplyConfig(cfg);
+    brStep('cat');
     brApplyCatalogue(await brApi('/catalogue'));
+    brStep('fmt');
     BR_DEFAULTS = await brMillDefaults();
+    brStep('lib');
     await brLoadLibrary();
     S.cat.asset = S.pick.asset = brLine();
     setView('library');
@@ -389,7 +416,10 @@ async function brBoot() {
     const missing = Object.entries(BR_ERRORS);
     if (missing.length) toast('⚠ Some sources are not listed: ' + missing.map(([k, v]) => k + ' — ' + v).join('; ').slice(0, 200));
   } catch (e) {
-    box.innerHTML = `<div><b>Reports could not be loaded</b>${esc(e.message)}<br><br><button class="btn pri" onclick="brBoot()">Try again</button></div>`;
+    const k = box.querySelector('.bk'), st = box.querySelector('.bk-status');
+    if (k) k.classList.add('bk--err');
+    if (st) st.innerHTML = `<div class="bk-title">Reports could not be loaded</div><div class="bk-err"><b>${esc(e.message)}</b><br>Nothing is lost — the saved reports are on the server. Try again in a moment.</div><div><button class="btn pri" onclick="brBoot()">Try again</button></div>`;
+    else box.innerHTML = `<div class="bk-err"><b>Reports could not be loaded</b> ${esc(e.message)} <button class="btn pri" onclick="brBoot()">Try again</button></div>`;
   }
 }
 // Opening a template points the source lists at this mill, and drops empty values typed over linked cells.

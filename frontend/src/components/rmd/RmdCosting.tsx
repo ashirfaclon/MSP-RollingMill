@@ -9,6 +9,7 @@
  * one figure for both rollings.
  */
 import { useState } from 'react';
+import SkeletonTable from '@/components/visualization/SkeletonTable';
 import DrillDrawer, { Stats } from '@/components/drill/DrillDrawer';
 import SourceBox from '@/components/drill/SourceBox';
 import KpiCard from '@/components/visualization/KpiCard';
@@ -74,7 +75,7 @@ export function RmdCostingPanel({ c }: { c: RmdCostingView }) {
   return (
     <Panel title="Conversion cost" sub={months ? `${TAB[c.mode]} · ${months} · ₹ per MT of finish production` : undefined} className="rm-panel" bodyClass="rm-body"
       right={<button type="button" className="rm-plan-edit" aria-haspopup="dialog" onClick={() => setEdit(true)} title="The month's rates and costs">Edit costing</button>}>
-      {!r || !col ? <p className="v-na">{c.error ?? 'Loading…'}</p> : (
+      {!r || !col ? (c.error ? <p className="v-na">{c.error}</p> : <SkeletonTable rows={14} cols={4} label="Loading the conversion cost" />) : (
         <>
           {r.missing.length > 0 && <p className="v-warn hc-note">Costing not filled for {list(r.missing)} — Edit costing.</p>}
           {/* As the plant's sheet, and nothing it doesn't have (the user, 9 Dec 2026): Particular · Mt · % · Cost/Mt. As the

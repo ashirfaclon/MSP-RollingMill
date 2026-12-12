@@ -9,6 +9,7 @@
  * The whole mill on every tab.
  */
 import { useState } from 'react';
+import SkeletonTable from '@/components/visualization/SkeletonTable';
 import DrillDrawer, { Stats } from '@/components/drill/DrillDrawer';
 import SourceBox from '@/components/drill/SourceBox';
 import KpiCard from '@/components/visualization/KpiCard';
@@ -70,7 +71,7 @@ export function HsmCostingPanel({ c }: { c: HsmCostingView }) {
   return (
     <Panel title="Conversion cost" sub={months ? `${months} · ₹ per MT of production` : undefined} className="rm-panel" bodyClass="rm-body"
       right={<button type="button" className="rm-plan-edit" aria-haspopup="dialog" onClick={() => setEdit(true)} title="The month's rates and costs">Edit costing</button>}>
-      {!r ? <p className="v-na">{c.error ?? 'Loading…'}</p> : (
+      {!r ? (c.error ? <p className="v-na">{c.error}</p> : <SkeletonTable rows={14} cols={4} label="Loading the conversion cost" />) : (
         <>
           {(r.missing.length > 0 || r.noPower.length > 0) && (
             <p className="v-warn hc-note">

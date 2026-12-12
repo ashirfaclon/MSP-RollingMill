@@ -22,9 +22,15 @@ export default function AuthGate({ children }: { children: ReactNode }) {
   if (state.status === 'checking') {
     return (
       <main className="auth-screen" aria-busy="true">
-        <div className="app-loader" role="status">
-          <span className="app-loader-ring" aria-hidden />
-          <span className="app-loader-text">Loading…</span>
+        <div className="app-loader" role="status" aria-label="Opening the dashboard">
+          <span className="app-loader-logo">
+            {/* A plain <img>, as the sidebar's: the site is a static export, so next/image's optimiser is not there. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/msp-logo-wordmark.png" alt="MSP Steel" width={445} height={132} />
+          </span>
+          <span className="app-loader-title">Rolling Mill dashboard</span>
+          <span className="app-loader-bar load-bar" aria-hidden />
+          <span className="app-loader-text">Signing you in with IOsense</span>
         </div>
       </main>
     );
