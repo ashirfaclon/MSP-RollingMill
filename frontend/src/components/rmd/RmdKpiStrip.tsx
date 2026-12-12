@@ -142,21 +142,14 @@ export default function RmdKpiStrip() {
         />
       ))}
       <RmdProductionDrawer view="performance" open={perfOpen} onClose={() => setPerfOpen(false)} />
-      {/* Plant efficiency, the plant's formula (the user, 26 Nov 2026): Prime + SL and Prime, as Mass yield's two. */}
+      {/* Plant efficiency, the plant's formula (the user, 26 Nov 2026): one value, Prime + SL — the Prime value and the
+          "Prime + SL" name removed (the plant, 12 Dec 2026). */}
       <KpiCard
         label="Plant efficiency"
         term={term}
         value={t?.plantEfficiencyPct == null ? 'NA' : fixed(t.plantEfficiencyPct)}
-        pair={t ? [
-          { source: 'Prime + SL', value: t.plantEfficiencyPct == null ? 'NA' : fixed(t.plantEfficiencyPct) },
-          { source: 'Prime', value: t.primeEfficiencyPct == null ? 'NA' : fixed(t.primeEfficiencyPct) },
-        ] : undefined}
         noEntries={up && t?.plantEfficiencyPct == null ? (t && t.entryDays > 0 && !t.effDays ? 'No production plan for these days' : true) : false}
-        lastEntry={(() => {
-          const l = lastOf(t?.plantEfficiencyPct, (lt) => lt.plantEfficiencyPct, 2);
-          const lp = last.data?.totals.primeEfficiencyPct;
-          return l ? { ...l, pair: [{ source: 'Prime + SL', value: l.value }, { source: 'Prime', value: lp == null ? 'NA' : fixed(lp) }] } : null;
-        })()}
+        lastEntry={lastOf(t?.plantEfficiencyPct, (lt) => lt.plantEfficiencyPct, 2)}
         unit="%"
         note={note}
         series="ok"

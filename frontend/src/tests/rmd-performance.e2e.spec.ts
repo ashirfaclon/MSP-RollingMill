@@ -104,13 +104,19 @@ test('RMD plant efficiency: availability = actual hours ÷ available hours, the 
       }
       await page.getByRole('button', { name: /^Rolling:/ }).click();
       await page.getByRole('listbox', { name: 'Rolling' }).getByRole('option', { name: rolling }).click();
-      await expect(card.locator('.rm-card-pair')).toHaveText(new RegExp(`Prime \\+ SL\\s*${num(t.plantEfficiencyPct).replace('.', '\\.')}\\s*Prime\\s*${num(t.primeEfficiencyPct).replace('.', '\\.')}`), { timeout: 60_000 });
+      // One value, Prime + SL, with no name on it — the Prime value removed (the plant, 12 Dec 2026).
+      await expect(card.locator('.rm-card-value')).toContainText(num(t.plantEfficiencyPct), { timeout: 60_000 });
+      await expect(card.locator('.rm-card-pair')).toHaveCount(0);
+      await expect(card).not.toContainText('Prime');
       await card.click();
       const d = page.getByRole('dialog', { name: /Plant efficiency/ });
       const table = d.getByRole('table', { name: 'Plant efficiency by period' });
       await expect(table.locator('thead')).toContainText('Actual hours (h)');
       await expect(table.locator('thead')).toContainText('Available hours (h)');
       await expect(table.locator('thead')).not.toContainText('Breakdown');
+      await expect(table.locator('thead')).not.toContainText('Prime');
+      await expect(d.locator('.pd-stats')).not.toContainText('Prime');
+      await expect(d.getByRole('region', { name: 'Formula' })).toContainText('Actual production = Prime + Short length (MT)');
       await expect(table.locator('tfoot')).toContainText(num(t.availabilityPct));
       await expect(d.getByRole('region', { name: 'Formula' })).toContainText('Availability = Actual hours ÷ Available hours × 100');
       await expect(d.getByRole('region', { name: 'Data source' })).toContainText('AVAILABLE_HOURS');
