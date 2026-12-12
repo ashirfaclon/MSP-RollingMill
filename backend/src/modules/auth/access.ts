@@ -62,7 +62,7 @@ export async function resolveAccess(userBearer: string, organisation: string, fu
  *   /api/<mill>/…                                   hsm, rmd, lsm, rms routes
  *   /api/{mid,pm,ca,settings,alerts,reports}/<mill>[/…]  a mill in the path
  *   /api/forms/{plan,ca}/<mill>                     the plan and costing forms
- *   /api/forms/{hsm,rmd,lsm}/…, /api/forms/equipment/hsm-…    HSM checklists, the mills' costing, HSM motor ratings
+ *   /api/forms/{hsm,rmd,lsm,rms}/…, /api/forms/equipment/hsm-…    HSM checklists, the mills' costing, HSM motor ratings
  *   /api/forms/equipment/rmd-…                      RMD oil tanks
  */
 export function millOfPath(url: string): MillId | null {
@@ -74,7 +74,7 @@ export function millOfPath(url: string): MillId | null {
   if (['mid', 'pm', 'ca', 'settings', 'alerts', 'reports'].includes(seg[1] ?? '') && isMill(seg[2])) return seg[2];
   if (seg[1] === 'forms') {
     if ((seg[2] === 'plan' || seg[2] === 'ca') && isMill(seg[3])) return seg[3];
-    if (seg[2] === 'hsm' || seg[2] === 'rmd' || seg[2] === 'lsm') return seg[2];   // HSM checklists; HSM / RMD / LSM costing
+    if (seg[2] === 'hsm' || seg[2] === 'rmd' || seg[2] === 'lsm' || seg[2] === 'rms') return seg[2];   // HSM checklists; the mills' costing
     if (seg[2] === 'equipment') return (seg[3] ?? '').startsWith('rmd') ? 'rmd' : (seg[3] ?? '').startsWith('hsm') ? 'hsm' : null;
   }
   return null;

@@ -1171,3 +1171,24 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   Today / Current Year; November against the API, Edit costing save caught); wiring: the old CA cases moved LSM → RMS;
   the sidebar test now expects Reports (from this morning). Unrelated, not fixed: wiring "LSM management KPIs" (newer
   ERP data, 96.52 vs 96.63). Not committed.
+- **12 Dec 2026** — **RMS conversion cost panel, as HSM, RMD and LSM** (the user: "build rms conversion cost panel like rmd
+  hsm and lsm"; agreed: 1 replace RMS's CA costing, 2 admin / admin electrical / H.O. / logistic / automobile / spares are
+  ₹ per MT, salary / contract / roll ₹ for the month, 3 power = the dashboard's RMS power, 4 ERP losses as entered,
+  5 fill November from the sheet with its slips fixed, 6 the bad power entry used as is). Sheet `Cost Sheet RMS
+  Main.xlsx` (repo root, gitignored): titled Oct'26 but its production and billet consumed are ERP's November exactly.
+  Its slips (not carried): spares typed in the rate column and never multiplied; the per-MT costs typed in the ₹ column;
+  sales commission left out of the ₹ total. Its losses spread the whole billet − production gap (the ERP's own loss
+  fields are used). Rows: billet, burning loss, end cut, F. end cut (REJECT_MT), miss roll — no short length; power;
+  spares, salary, contract, roll, admin, admin / corporate electrical, H.O., logistic, automobile, sales commission.
+  **Shared now**: `modules/ca/sheet-costing.ts` (rows, totals, month adding, the period report) for LSM and RMS; contracts
+  `SheetCosting*`; frontend `SheetCosting.tsx` + per-mill `LsmCosting.tsx` / `RmsCosting.tsx` configs and one screen
+  `SheetMillConditionAnalytics` (LSM and RMS). The CA inputs costing is gone from every mill: `FormMillConditionAnalytics`,
+  `CaCosting`, `CaInputs`, `caConfig` removed (git history keeps them; the backend CA service stays — the daily-figure
+  alerts use it); `useLastRateDate` moved to its own file. RMS store `ca-inputs/rms-costing` (`GET/POST
+  /api/forms/rms/costing`, RMS-only), report `GET /api/rms/costing`. Checked locally (not in git): the sheet's rates and
+  quantities through the code give each per-MT row the sheet meant (slips fixed). November saved; **RMS power has a
+  bad entry on 17 Nov (VCB-2 about −59.9 million kWh)** — used as is (the user), so November's power, conversion and RMS
+  Specific energy read negative until the plant corrects it. Our RMS power (VCB-1 + VCB-2 − shares) is also well below
+  the sheet's kWh — the plant to say what their figure includes. Tests: unit rms-costing (5, made-up), lsm-costing still
+  6 / 6; e2e sheet-costing (LSM + RMS, 4 pass); wiring: RMS condition analytics card list updated (now passes — off
+  KNOWN_FAILURES with the old LSM row), the CA inputs tests removed. Not committed.

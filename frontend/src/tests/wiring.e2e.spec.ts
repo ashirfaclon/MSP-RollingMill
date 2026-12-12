@@ -1303,10 +1303,10 @@ test('LSM asset health: as the LSM sheet — Drive Temp form for bearings and ge
   await expect(m.getByRole('region', { name: 'Data source' })).toContainText('Light Structure Mill → Electrical Logbook → Mill Load Log Sheet');
 });
 
-// LSM: the plant's costing sheet replaced the CA inputs (the user, 12 Dec 2026) — lsm-costing.e2e.spec.ts.
+// LSM and RMS: their costing sheets replaced the CA inputs (the user, 12 Dec 2026) — sheet-costing.e2e.spec.ts has the costing.
 for (const c of [
   { mill: 'rms', rate: '38.47' },   // 1–8 Oct: 4,114.29 MT ÷ 92.17 h
-] as const) test(`${c.mill.toUpperCase()} condition analytics: actual rate = the Visualization running rate, specific energy from the power form; no mimic; the rest NA`, async ({ page }) => {
+] as const) test(`${c.mill.toUpperCase()} condition analytics: actual rate = the Visualization running rate, specific energy from the power form; no mimic`, async ({ page }) => {
   await page.goto(`/${c.mill}/condition-analytics`);
   await page.getByRole('button', { name: /Duration/ }).click();
   const dialog = page.getByRole('dialog', { name: 'Select period' });
@@ -1315,12 +1315,9 @@ for (const c of [
   await dialog.getByRole('button', { name: 'Apply' }).click();
   const main = page.getByRole('main');
   const cards = main.getByRole('region', { name: 'Condition KPIs' });
-  await expect(cards.locator('.rm-card-label:not([aria-hidden="true"] *)')).toHaveText(['Actual rate', 'Output opportunity', 'Specific energy', 'Conversion cost', 'Cost variance', 'Yield material loss', 'Output margin']);
+  await expect(cards.locator('.rm-card-label:not([aria-hidden="true"] *)')).toHaveText(['Actual rate', 'Specific energy', 'Conversion cost', 'Power cost', 'Losses cost']);
   await expect(cards.locator('.rm-card-value:not([aria-hidden="true"] *)').nth(0)).toHaveText(new RegExp(`^${c.rate.replace('.', '\\.')}\\s*TPH$`), { timeout: 90_000 });
-  for (const i of [1, 3, 4, 5, 6]) await expect(cards.locator('.rm-card-value:not([aria-hidden="true"] *)').nth(i)).toHaveText(/^NA/);
   await expect(main.getByText(/mimic/i)).toHaveCount(0);
-  await expect(main.locator('section.panel', { hasText: 'Costing & impact' }).locator('.num')).toHaveText(Array(5).fill('NA'));
-  await expect(main.locator('section.panel', { hasText: 'Matched-run performance' }).locator('.num')).toHaveText(['NA', 'NA']);
   await page.screenshot({ path: `${SHOTS}/${c.mill}-condition-analytics.png`, fullPage: true });
   await cards.getByRole('button', { name: 'Actual rate', exact: true }).click();
   await expect(page.getByRole('dialog').first()).toBeVisible();
@@ -1514,74 +1511,4 @@ for (const c of [
   ]);
 });
 
-for (const c of [
-  // RMD and LSM: the plant's costing sheet replaced the CA inputs (the user, 7 / 12 Dec 2026) — rmd- / lsm-costing.e2e.spec.ts.
-  { mill: 'rms', n: 9 },
-  // HSM: the plant's costing sheet replaced the CA inputs (the user, 7 Dec 2026) — hsm-costing.e2e.spec.ts.
-] as const) test(`${c.mill.toUpperCase()} condition analytics: CA inputs — the month's targets and costs, ${c.n} fields; Save needs every field`, async ({ page }) => {
-  // The save is caught here: a test run writes nothing to the logbook.
-  let posted: { month: string; values: Record<string, number> } | null = null;
-  await page.route(`**/api/forms/ca/${c.mill}`, (route) => {
-    if (route.request().method() !== 'POST') return route.fallback();
-    posted = route.request().postDataJSON();
-    return route.fulfill({ json: { ok: true, form: 'f', entries: 1 } });
-  });
-  await page.goto(`/${c.mill}/condition-analytics`);
-  const costing = page.getByRole('main').locator('section.panel', { hasText: 'Costing & impact' });
-  await costing.getByRole('button', { name: 'Edit inputs' }).click();
-  const d = page.getByRole('dialog', { name: `${c.mill.toUpperCase()} · CA inputs` });
-  await expect(d.getByLabel('Month', { exact: true })).toBeVisible();
-  await expect(d.locator('.ck-group .ck-f')).toHaveCount(c.n);
-  await expect(d.getByRole('region', { name: 'Targets' }).locator('.ck-f > span')).toHaveText(['Benchmark running rate (MT/h)', 'Benchmark specific energy (kWh/MT)', 'Standard mass yield (%)']);
-  await d.getByLabel('Incremental contribution (₹/MT)').fill('1200');
-  await expect(d.getByLabel('Incremental contribution (₹/MT)')).toHaveValue('1200');
-  await page.waitForTimeout(600);
-  await d.screenshot({ path: `${SHOTS}/${c.mill}-ca-inputs.png` });
-  const inputs = d.locator('.ck-group input');
-  await inputs.first().fill('');
-  await d.getByRole('button', { name: 'Save inputs' }).click();
-  await expect(d.getByRole('status')).toHaveText(/^Fill every field/);
-  expect(posted).toBeNull();
-  for (let i = 0; i < c.n; i += 1) await inputs.nth(i).fill(String(10 + i));
-  await d.getByRole('button', { name: 'Save inputs' }).click();
-  await expect(d.getByRole('status')).toHaveText('Saved to the logbook (CA Inputs).');
-  expect(Object.values(posted!.values).sort((a, b) => a - b)).toEqual(Array.from({ length: c.n }, (_, i) => 10 + i));
-});
-
-test('RMS condition analytics: with the month\'s CA inputs saved, the costing cards and rows show the figures (the CA report caught here; RMD and LSM moved to their costing sheets, 7 / 12 Dec 2026)', async ({ page }) => {
-  const inputs = {
-    benchmarkRateTph: 30, benchmarkKwhPerMt: 100, standardYieldPct: 96, tariffActual: 6, tariffStandard: 5,
-    otherConversionActualRs: 310000, otherConversionStandard: 500, netMaterialPerMt: 40000, contributionPerMt: 1200,
-  };
-  const actual = { mt: 2500, runH: 100, rateTph: 25, kwh: 275000, kwhPerMt: 110, billetInputMt: 2600, yieldPct: 95 };
-  const kpis = {
-    opportunityMt: 500, conversionRs: 1750000, conversionPerMt: 700, standardPerMt: 1000, variancePerMt: -300,
-    variance: { tariffRs: 275000, energyRs: 125000, otherRs: -1150000, totalRs: -750000 },
-    yieldLossRs: 1040000, marginRs: 600000, otherActualPerMt: 40,
-  };
-  await page.route('**/api/ca/rms?*', (route) => route.fulfill({ json: {
-    mill: 'rms', from: '2026-10-01', to: '2026-10-10', missing: [], inputs, actual, kpis,
-    months: [{ month: '2026-10', from: '2026-10-01', to: '2026-10-10', share: 10 / 31, inputs, actual, kpis }],
-  } }));
-  await page.goto('/rms/condition-analytics');
-  const main = page.getByRole('main');
-  const cards = main.getByRole('region', { name: 'Condition KPIs' });
-  const value = (name: string) => cards.getByRole('button', { name, exact: true }).locator('.rm-card-value');
-  await expect(value('Output opportunity')).toHaveText(/^500\.0\s*MT$/, { timeout: 60_000 });
-  await expect(value('Conversion cost')).toHaveText(/^700\s*₹\/MT$/);
-  await expect(value('Cost variance')).toHaveText(/^−300\s*₹\/MT$/);
-  await expect(value('Yield material loss')).toHaveText(/^10,40,000\s*₹$/);
-  await expect(value('Output margin')).toHaveText(/^6,00,000\s*₹$/);
-  const matched = main.locator('section.panel', { hasText: 'Matched-run performance' });
-  await expect(matched).toContainText('25.00 vs 30.00 TPH');
-  await expect(matched).toContainText('110.0 vs 100.0 kWh/MT');
-  const costing = main.locator('section.panel', { hasText: 'Costing & impact' });
-  await expect(costing).toContainText('₹6.00/kWh · standard ₹5.00');
-  await expect(costing).toContainText('95.00 % vs 96.00 % standard');
-  await cards.getByRole('button', { name: 'Cost variance', exact: true }).click();
-  const d = page.getByRole('dialog', { name: 'CA costing' });
-  await expect(d.getByRole('table', { name: 'Cost variance, three ways' }).locator('tbody tr')).toHaveCount(4);
-  await expect(d.getByRole('table', { name: 'CA costing per month' }).locator('tbody tr')).toHaveCount(1);
-  await page.waitForTimeout(600);
-  await d.screenshot({ path: `${SHOTS}/rmd-ca-costing.png` });
-});
+// CA inputs: gone from every mill — each has its own costing sheet (RMS last, 12 Dec 2026): hsm-, rmd- and sheet-costing.e2e.spec.ts.

@@ -48,7 +48,6 @@ Note: some numbers in hsm-rolling, production, rolling-mill and wiring specs wer
 | wiring.e2e.spec.ts:443 | RMD mill flow: route / diverter and finishing open their points, live, with source and formula | Unknown — check before trusting |  |  |
 | wiring.e2e.spec.ts:890 | RMD asset health: roughing group — the 20" and 16" R stands' gearbox oil and bearings from the forms | Header / drive-group control moved |  |  |
 | wiring.e2e.spec.ts:1164 | RMD Mill MPS and chemical composition: MILL1_MPS / MILL2_MPS from Influx, the SMS lollipop form for RMD | Old 1-decimal text (2-decimal rule, 24 Nov) | /^\d+\.\d{2}\s*m\/s$/ | "17.5m/s" |
-| wiring.e2e.spec.ts:1272 | RMS condition analytics: actual rate = the Visualization running rate, specific energy from the power form; no | Expects NA where the figure is now wired | /^NA/ | "13,98,957.92₹" |
 | wiring.e2e.spec.ts:1191 | HSM condition analytics: as the HSM sheet — actual rate = ERP production ÷ historian running hours; the rest N | Number differs — likely 2-decimal rule or newer data | /^23\.00\s*TPH$/ | "23TPH" |
 | wiring.e2e.spec.ts:1292 | RMS asset health: as the RMS sheet — run hours from the ERP (NET_RUNNING_HRS); offline-sheet and MID items NA; | Header / drive-group control moved |  |  |
 | wiring.e2e.spec.ts:1312 | HSM checklists: production variance — per day, the production figures filled by the dashboard, the reasons typ | Old 1-decimal text (2-decimal rule, 24 Nov) | "15.60" | "15.6" |
@@ -56,13 +55,11 @@ Note: some numbers in hsm-rolling, production, rolling-mill and wiring specs wer
 | wiring.e2e.spec.ts:1377 | RMD asset health: MID vibration, last inspection and remarks from MID's report (form shapes) | Header / drive-group control moved | "23 Jan 2026" |  |
 | wiring.e2e.spec.ts:1377 | RMS asset health: MID vibration, last inspection and remarks from MID's report (form shapes) | Header / drive-group control moved | "10 Jan 2026" |  |
 | wiring.e2e.spec.ts:1221 | LSM asset health: as the LSM sheet — Drive Temp form for bearings and gearbox oil (inches), run hours from the | Number differs — likely 2-decimal rule or newer data | /^99\.3\s*h$/ | "99.34h" |
-| wiring.e2e.spec.ts:1272 | LSM condition analytics: actual rate = the Visualization running rate, specific energy from the power form; no | Number differs — likely 2-decimal rule or newer data | /^25\.00\s*TPH$/ | "25TPH" |
 | wiring.e2e.spec.ts:1377 | LSM asset health: MID vibration, last inspection and remarks from MID's report (form shapes) | Number differs — likely 2-decimal rule or newer data | /^24\.0\s*mm\/s$/ | "24mm/s" |
 | wiring.e2e.spec.ts:1436 | RMD: production plan config — opens on the current plan, month total, shutdowns, Day / Night per day; Save pos | Old 1-decimal text (2-decimal rule, 24 Nov) | /^8220\.\d+$/ | "6990" |
 | wiring.e2e.spec.ts:1404 | RMD asset health: ERP PM — PM on time, next PM, open work orders, MTBF / MTTR, open action | Number differs — likely 2-decimal rule or newer data | /^0\.1\s*%$/ | "0.06%" |
 | wiring.e2e.spec.ts:1404 | LSM asset health: ERP PM — PM on time, next PM, open work orders, MTBF / MTTR, open action | Number differs — likely 2-decimal rule or newer data | /^0\.0\s*%$/ | "0%" |
 | wiring.e2e.spec.ts:1404 | RMS asset health: ERP PM — PM on time, next PM, open work orders, MTBF / MTTR, open action | Number differs — likely 2-decimal rule or newer data | /^28\.6\s*%$/ | "2.04%" |
-| wiring.e2e.spec.ts:1551 | RMS (was LSM until 12 Dec 2026, RMD until 7 Dec — both moved to their costing sheets) condition analytics: with the month's CA inputs saved, the costing cards and rows show the figures (the CA | Number differs — likely 2-decimal rule or newer data | /^500\.0\s*MT$/ | "500MT" |
 | wiring.e2e.spec.ts:1436 | HSM: production plan config — opens on the current plan, month total, shutdowns, Day / Night per day; Save pos | Unknown — check before trusting |  |  |
 | wiring.e2e.spec.ts:854 | RMD asset health: all drive groups by default; route: … | Expects a drive-group button row on the page (now the header picker) — default, run hours and limits checks fixed 25 Nov | ['Roughing', 'Route / diverter', 'Finishing', 'Auxiliary'] | 1 button |
 | settings.e2e.spec.ts:52 | RMD: the plant's own limits, chemistry and the tank sizes in one place | Live settings: RMD bearing minimum was cleared (default 45) — data, not code (25 Nov) | "45" | "" |

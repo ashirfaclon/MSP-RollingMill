@@ -221,10 +221,15 @@ export interface LsmCostingInputs {
 export type LsmCostingKey = keyof LsmCostingInputs;
 export type SavedLsmCosting = SavedCosting<LsmCostingKey>;
 export type LsmCostingSaveBody = CostingSaveBody<LsmCostingKey>;
-/** A row of the LSM sheet: the same shape as HSM's (material = the billet and its losses). */
-export type LsmCostLine = HsmCostLine;
+/**
+ * LSM and RMS costing sheets share one shape (the billet and its losses from the ERP, power from the mill's power form,
+ * the month's typed costs, sales commission per MT): a row is HSM's (material = the billet and its losses).
+ */
+export type SheetCostLine = HsmCostLine;
+export type LsmCostLine = SheetCostLine;
+export type RmsCostLine = SheetCostLine;
 
-export interface LsmCostingTotals {
+export interface SheetCostingTotals {
   productionMt: number | null;
   /** Production + every loss: the sheet's Total Billet Consume. */
   billetConsumedMt: number | null;
@@ -244,32 +249,70 @@ export interface LsmCostingTotals {
   totalRs: number | null;
   totalPerMt: number | null;
 }
+export type LsmCostingTotals = SheetCostingTotals;
+export type RmsCostingTotals = SheetCostingTotals;
 
-export interface LsmCostingMonth {
+export interface SheetCostingMonth<I> {
   month: string;
   from: string;
   to: string;
   /** Days of the month in the period ÷ days of the month: the share of its lump sums that counts. */
   share: number;
-  inputs: LsmCostingInputs | null;
+  inputs: I | null;
   /** Days of the period a power entry is due (up to yesterday), and those with one. */
   days: number;
   powerDays: number;
-  lines: LsmCostLine[];
-  totals: LsmCostingTotals;
+  lines: SheetCostLine[];
+  totals: SheetCostingTotals;
 }
 
-export interface LsmCostingReport {
+export interface SheetCostingReport<I> {
   from: string;
   to: string;
-  months: LsmCostingMonth[];
+  months: SheetCostingMonth<I>[];
   /** Months with no costing saved: the period's ₹ are then NA. */
   missing: string[];
   /** Months whose power form misses days (some or all): power counts the days filled. */
   powerGaps: { month: string; days: number; powerDays: number }[];
-  lines: LsmCostLine[];
-  totals: LsmCostingTotals;
+  lines: SheetCostLine[];
+  totals: SheetCostingTotals;
 }
+export type LsmCostingMonth = SheetCostingMonth<LsmCostingInputs>;
+export type LsmCostingReport = SheetCostingReport<LsmCostingInputs>;
+
+/**
+ * RMS costing — the plant's own operating profit sheet ("Cost Sheet RMS Main.xlsx", kept out of git; the user,
+ * 12 Dec 2026), replacing the CA inputs on RMS. Admin, admin electrical, H.O., logistic, automobile, spares & stores and
+ * sales commission are ₹ per MT of production (as the sheet's figures are); salary, contract workers and roll ₹ for the
+ * month (the user, 12 Dec 2026).
+ */
+export interface RmsCostingInputs {
+  /** ₹ per MT: the billet (production), and each loss. */
+  productionRate: number;
+  burningLossRate: number;
+  endCutRate: number;
+  frontEndCutRate: number;
+  missRollRate: number;
+  /** ₹ per kWh. */
+  powerRate: number;
+  /** ₹ per MT of production. */
+  sparesPerMt: number;
+  adminPerMt: number;
+  adminElectricalPerMt: number;
+  headOfficePerMt: number;
+  logisticsPerMt: number;
+  automobilePerMt: number;
+  salesCommissionPerMt: number;
+  /** ₹ for the month. */
+  salaryRs: number;
+  contractRs: number;
+  rollRs: number;
+}
+export type RmsCostingKey = keyof RmsCostingInputs;
+export type SavedRmsCosting = SavedCosting<RmsCostingKey>;
+export type RmsCostingSaveBody = CostingSaveBody<RmsCostingKey>;
+export type RmsCostingMonth = SheetCostingMonth<RmsCostingInputs>;
+export type RmsCostingReport = SheetCostingReport<RmsCostingInputs>;
 
 /**
  * RMD costing — the plant's own conversion cost sheet (the user, 7 Dec 2026; as the plant annotated it, 9 Dec 2026),

@@ -15,7 +15,7 @@ const inputs: LsmCostingInputs = {
 const q: LsmCostQuantities = {
   productionMt: 1000, burningLossMt: 10, shortLengthMt: 5, endCutMt: 20, missRollMt: 4, frontEndCutMt: 1, powerKwh: 50000, powerDates: [],
 };
-const line = (lines: { key: string }[], k: string) => lines.find((l) => l.key === k) as Record<string, number | null>;
+const line = (lines: { key: string }[], k: string) => lines.find((l) => l.key === k) as unknown as Record<string, number | null>;
 
 describe('LSM costing — as the sheet', () => {
   test('each row = quantity × rate; ₹/MT ÷ production; the totals', () => {

@@ -12,6 +12,7 @@ import { parseGrain, parseRange } from '../hsm/params';
 import { rmsProduction, rmsProductionByDay } from './production.service';
 import { formRunningRate } from '../lsm/running-rate.service';
 import { rmsPowerReport } from '../power/power.service';
+import { rmsCosting } from './costing.service';
 import { rmsPlan, RMS_SHEET_FORM } from './plan.service';
 import { rmsDriveTemp } from './drive-temp.service';
 
@@ -43,6 +44,12 @@ export async function rmsRoutes(app: FastifyInstance) {
   });
 
   /** Power consumption: Σ actual kWh of the RMS Daily Power Consumption Record (VCB-1), by the form's date. */
+  /** Conversion cost — the plant's own operating profit sheet: ERP quantities × the month's typed rates (12 Dec 2026). */
+  app.get('/costing', { config: { errorCode: 'rms_costing_failed' } }, async (req) => {
+    const { from, to } = parseRange(searchParams(req));
+    return rmsCosting(loadEnv(), from, to);
+  });
+
   app.get('/power', { config: { errorCode: 'rms_power_failed' } }, async (req) => {
     const { from, to } = parseRange(searchParams(req));
     return rmsPowerReport(loadEnv(), from, to);

@@ -1,13 +1,13 @@
 /**
- * HSM, RMD and LSM costing in the logbook (the user, 7 / 12 Dec 2026): the month's typed figures of each mill's own conversion
- * cost sheet ("rate is self filled"), one entry per month under tag `ca-inputs/{hsm,rmd,lsm}-costing`, written only by the
+ * HSM, RMD, LSM and RMS costing in the logbook (the user, 7 / 12 Dec 2026): the month's typed figures of each mill's own conversion
+ * cost sheet ("rate is self filled"), one entry per month under tag `ca-inputs/{hsm,rmd,lsm,rms}-costing`, written only by the
  * dashboard; a month saved again is updated in place, its edits stamped in the entry.
  */
 import type { Env } from '../../config/env';
-import type { CostingSaveBody, HsmCostingKey, LsmCostingKey, RmdCostingKey, SavedCosting } from '../../contracts';
+import type { CostingSaveBody, HsmCostingKey, LsmCostingKey, RmdCostingKey, RmsCostingKey, SavedCosting } from '../../contracts';
 import { fetchFormEntries, num, saveFormEntries, type FormWrite } from '../../integrations/logbook/client';
 import { HttpError } from '../../shared/http-error';
-import { HSM_COSTING_FORM, LSM_COSTING_FORM, RMD_COSTING_FORM, tagOf } from './forms';
+import { HSM_COSTING_FORM, LSM_COSTING_FORM, RMD_COSTING_FORM, RMS_COSTING_FORM, tagOf } from './forms';
 
 const LOOK_BACK_MS = 400 * 86_400_000;
 const mmYyyy = (month: string) => `${month.slice(5, 7)}-${month.slice(0, 4)}`;
@@ -144,3 +144,28 @@ export const LSM_COSTING_FIELDS = lsm.fields;
 export const lsmCostingEntry = lsm.entry;
 export const saveLsmCosting = lsm.save;
 export const savedLsmCosting = lsm.saved;
+
+/** RMS — "Cost Sheet RMS Main.xlsx" (12 Dec 2026). */
+export const RMS_COSTING_KEYS: Record<RmsCostingKey, string> = {
+  productionRate: 'billet-rate-rs-mt',
+  burningLossRate: 'burning-loss-rate-rs-mt',
+  endCutRate: 'end-cut-rate-rs-mt',
+  frontEndCutRate: 'front-end-cut-rate-rs-mt',
+  missRollRate: 'miss-roll-rate-rs-mt',
+  powerRate: 'power-rate-rs-kwh',
+  sparesPerMt: 'spares-and-stores-rs-mt',
+  adminPerMt: 'admin-rs-mt',
+  adminElectricalPerMt: 'admin-corporate-electrical-rs-mt',
+  headOfficePerMt: 'head-office-rs-mt',
+  logisticsPerMt: 'logistic-and-freight-rs-mt',
+  automobilePerMt: 'automobile-rs-mt',
+  salesCommissionPerMt: 'sales-commission-rs-mt',
+  salaryRs: 'salary-to-employees-rs',
+  contractRs: 'contract-worker-rs',
+  rollRs: 'roll-rs',
+};
+const rms = costingStore(RMS_COSTING_FORM, RMS_COSTING_KEYS);
+export const RMS_COSTING_FIELDS = rms.fields;
+export const rmsCostingEntry = rms.entry;
+export const saveRmsCosting = rms.save;
+export const savedRmsCosting = rms.saved;
