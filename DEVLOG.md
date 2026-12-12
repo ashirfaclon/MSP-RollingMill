@@ -1072,3 +1072,57 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   tensile Excel carries the samples). Not committed.
 - **12 Dec 2026** — **Reports on the sidebar** (the user: "add reports to the sidebar"): `HIDDEN_SCREENS` empty, so
   every mill's sidebar lists Reports after Alerts. reports e2e updated (the link is there) and passes.
+- **12 Dec 2026** — **Report Builder: what the plant still owes (checked against the real forms).** Delta-1: only
+  "Atmosphere Temperature" is missing — add it to TMT Mechanical → Delta-1 (one outdoor reading for all 3 towers);
+  power-pack body temp / pressure come from the existing `tmt-mechanical/power-pack` form (the plant's "Twin Channel
+  Power Pack"), ours to link. Water Filter: "Back-wash Water Pump Pressure" and "Blower Pressure" missing — add to
+  Water Filter Tank-1 (listed once under both tanks). Motor Temperature & Current (Electrical): the plant made
+  `tmt-electrical-department/ytable` (15 machines × body / bearing DE / NDE / current; matches the Excel's YTABLE
+  sheet; test entry seen); the Excel reads 7 more sheets with no form yet — Old Continuous Stand, New Continuous
+  Stand, Pump House, Shriji System, Vega System, 20 R/Stand, 16 R/Stand (the TMT Mechanical forms of those names
+  hold gearbox temps, not motor readings). Bearing Temperature: Excel copy still needed. HSM / LSM / RMS formats not
+  received. Note: form temperature fields without "-c" in the name get no °C unit in the catalogue — fix when
+  building the Motor report.
+- **12 Dec 2026** — **Bearing Temperature Excel received** (`Bearing_Temperature_Sheet.xlsx`, repo root, gitignored).
+  Every cell has a form: 20" / 16" R-stand (3 bearings), Intermill 12" (5), Old C/Stand 1–6 and New C/Stand 1–8
+  (2 each) from the TMT Mechanical stand forms; the oil temperature list from `tmt-mechanical/oil-tank-temperature`.
+  No blocker. **Built** (the user: "build the bearing temperature report"): ready-made `rmd_bearing` in RMD's
+  library, 176 linked cells — each bearing's D / ND side (Intermill bearings 1–3 also their second pinion gear, the
+  sheet's H / J columns), each oil tank, header date / shift / time (clock only) / size. Each cell = the day's last
+  reading; Generate asks Shift and a picked shift reads that shift's last reading instead (bridge: a format with the
+  Shift choice turns its whole-day cells to the shift). Real data 12 Dec fills; the Oil Tank Temperature form has no
+  entry since 20 Nov, so that column is blank until the plant fills it. Test: reports-bearing e2e passes. Not committed.
+- **12 Dec 2026** — **Motor Temperature & Current: all 8 forms there** (the plant: the 7 forms already existed, test
+  entries made): `tmt-electrical-department/` old-continuous-stand, new-continuous-stand, pump-house, shriji-system,
+  vega-system, 20-r-stand, 16-r-stand (+ ytable) — every machine of the Excel has body / DE / NDE / current. Open: the
+  Excel's one "Motor Oil" box per roughing stand vs the forms' three (oil pump DE / NDE / body) — asked the plant.
+  Shriji form's first machine is named "pre-pinch-vega" (copied from Vega); map it as Pre Pinch Shriji. On hold (the
+  user: "hold this"); not built.
+- **12 Dec 2026** — **RMD forms re-checked after the plant's changes** (newest entry of each form, test entries
+  included): Delta-1 now has `atmosphere-temperature-c` ✅; Water Filter Tank-1 has `back-wash-water-pump-pressure-kg-cm`
+  and `blower-pressure-kg-cm` ✅ but its `flow-reading-no-01-m-hr` was removed (Tank-2 still has its own) — asked the
+  plant. Motor forms: current removed from ytable, old / new continuous stand, pump house, shriji, vega (the user: no
+  current shown there); 20 / 16 R-stand keep current, lost oil-pump-de (left: oil-pump-nde, oil-pump-body — "Motor Oil"
+  still to be told); ytable lost unit-2. Critical Equipment: ACB / drive / tail breaker forms now have remote-l-a /
+  remote-l-r (to link); transformers still no SEC AMPS. VCB forms: only old `*-kawh-*` fields gone, the report's
+  kwh / kvah fields are there. Plant test entries carry remarks "test", so reports skip them (as designed).
+- **12 Dec 2026** — Water Filter: the user — Tank-1 "flow reading will not be there" (that row stays blank).
+- **12 Dec 2026** — **Motor Temperature Excel updated by the plant** (`Motor_Temperature_Current.xlsx`, repo root,
+  gitignored). A column inserted after E (right block now I-M); "Remove This field" written in every CURRENT box except
+  Roughing Stand 1 / 2 (matches the forms). Roughing rows: "Motor Oil" replaced by OIL PUMP NDE (F), OIL PUMP BODY (G),
+  OIL PUMP DE (H, marked remove) — so both remaining oil readings show. No RMD blocker left except the transformers'
+  SEC AMPS (no form box; stays blank). Not built yet.
+- **12 Dec 2026** — **All RMD reports built** (the user: SEC AMPS "not needed in the report"; "start building remaining
+  reports and finish"). New ready-made formats in RMD's library: **Delta-1** (`rmd_delta`: a row per round — entries
+  of Delta-1/2/3 and Power Pack under 60 min apart share a row, a form already in the row starts the next; date, time,
+  sizes, atm temp, each tower's hot water / CT / Delta-T, power pack body temp / pressure, checked by, remarks),
+  **Water Filter Daily Report** (`rmd_water_filter`: the month, a column per day — days 1–15 top, 16–31 below; each
+  day's last reading of both tanks, pump and blower from Tank-1's form; Tank-1 flow reading gone, as decided),
+  **Motor Temperature & Current** (`rmd_motor`, from the plant's updated sheet: 80 machines' body / DE / NDE in the
+  order of each form's fields; roughing stands also current and oil pump NDE / body; the CURRENT headings and
+  "Remove This field" notes over the current-less machines removed; Generate asks Shift, like Bearing; Unit 1 / 2 = the
+  forms' unit texts, unit 2 from 20 R/Stand). **Critical Equipment**: Remote L/A / L/R linked (8 cells; blank until the
+  plant fills them), SEC AMPS rows removed. Bridge: day dates along a row (`dayDates` with c1 / d1 / d2); a joined list
+  (`lists[].join` minutes, cols may name their `form`). Generator: Mechanical forms' fields keyed by full tag (Old / New
+  Continuous Stand exist under both departments); RMD_FORM_FIELDS = each form's newest entry's fields. Tests: reports,
+  reports-formats, reports-bearing, reports-rmd-remaining e2e all pass against 12 Dec data. Not committed.

@@ -1,6 +1,6 @@
 # Report Builder — plan (for approval)
 
-Status: **approved 12 Dec 2026. Steps 1–5 built for RMD: data list, values, screen + saving, downloads, the five RMD formats with no blocker (§6). Left: Delta-1, Water Filter (missing form fields), Motor Temperature & Current, Bearing Temperature (no form / no Excel copy), Step 6 done: Reports is on the sidebar of every mill (12 Dec 2026).**
+Status: **approved 12 Dec 2026. Steps 1–6 done for RMD: data list, values, screen + saving, downloads, all nine RMD formats (Power VCB, Tensile, Quality, Critical Equipment, Conversion Cost, Bearing Temperature, Delta-1, Water Filter, Motor Temperature & Current), Reports on the sidebar of every mill. Left: HSM / LSM / RMS formats when the plant sends them.**
 
 ## 1. What we are making
 

@@ -1,0 +1,2068 @@
+{
+ "id": "rmd_motor",
+ "file": "rmd_motor.xlsx",
+ "name": "Motor Temperature & Current",
+ "category": "Electrical",
+ "description": "Every motor, pump and blower's body and bearing DE / NDE temperature (current and oil pump readings for the roughing stands): the day's last reading, or the picked shift's (TMT Electrical forms).",
+ "cellBinds": {
+  "0|5,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "t-wall-1-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|5,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "t-wall-1-body-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|5,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "t-wall-1-body-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|6,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "t-wall-2-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|6,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "t-wall-2-body-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|6,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "t-wall-2-body-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|7,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "t-wall-3-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|7,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "t-wall-3-body-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|7,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "t-wall-3-body-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|8,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "y-table-1-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|8,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "y-table-1-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|8,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "y-table-1-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|9,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "y-table-2-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|9,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "y-table-2-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|9,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "y-table-2-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|10,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "y-table-3-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|10,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "y-table-3-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|10,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "y-table-3-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|11,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "y-table-up-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|11,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "y-table-up-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|11,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "y-table-up-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|12,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "y-table-down-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|12,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "y-table-down-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|12,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "y-table-down-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|13,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "rotary-shear-new-1-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|13,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "rotary-shear-new-1-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|13,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "rotary-shear-new-1-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|14,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "pinch-roll-new-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|14,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "pinch-roll-new-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|14,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "pinch-roll-new-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|15,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "rotary-shear-new-2-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|15,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "rotary-shear-new-2-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|15,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "rotary-shear-new-2-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|16,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "rotary-shear-old-1-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|16,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "rotary-shear-old-1-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|16,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "rotary-shear-old-1-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|17,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "pinch-roll-old-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|17,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "pinch-roll-old-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|17,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "pinch-roll-old-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|18,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "rotary-shear-old-2-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|18,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "rotary-shear-old-2-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|18,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "rotary-shear-old-2-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|21,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "mill-water-pump-1-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|21,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "mill-water-pump-1-body-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|21,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "mill-water-pump-1-body-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|22,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "mill-water-pump-2-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|22,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "mill-water-pump-2-body-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|22,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "mill-water-pump-2-body-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|23,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "mill-water-pump-3-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|23,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "mill-water-pump-3-body-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|23,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "mill-water-pump-3-body-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|24,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "mill-water-pump-4-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|24,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "mill-water-pump-4-body-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|24,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "mill-water-pump-4-body-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|25,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "mill-water-pump-5-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|25,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "mill-water-pump-5-body-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|25,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "mill-water-pump-5-body-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|26,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "cold-water-new-1-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|26,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "cold-water-new-1-body-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|26,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "cold-water-new-1-body-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|27,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "cold-water-new-2-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|27,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "cold-water-new-2-body-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|27,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "cold-water-new-2-body-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|28,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "cold-water-new-3-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|28,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "cold-water-new-3-body-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|28,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "cold-water-new-3-body-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|29,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "cold-water-new-4-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|29,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "cold-water-new-4-body-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|29,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "cold-water-new-4-body-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|30,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "cold-water-old-1-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|30,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "cold-water-old-1-body-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|30,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "cold-water-old-1-body-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|31,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "cold-water-old-2-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|31,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "cold-water-old-2-body-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|31,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "cold-water-old-2-body-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|32,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "cold-water-old-3-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|32,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "cold-water-old-3-body-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|32,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "cold-water-old-3-body-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|33,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "cold-water-old-4-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|33,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "cold-water-old-4-body-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|33,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "cold-water-old-4-body-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|34,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "hot-water-pump-1-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|34,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "hot-water-pump-1-body-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|34,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "hot-water-pump-1-body-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|35,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "hot-water-pump-2-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|35,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "hot-water-pump-2-body-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|35,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "hot-water-pump-2-body-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|36,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "hot-water-pump-3-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|36,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "hot-water-pump-3-body-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|36,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "hot-water-pump-3-body-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|37,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "hot-water-pump-4-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|37,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "hot-water-pump-4-body-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|37,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "hot-water-pump-4-body-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|38,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "hot-water-pump-5-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|38,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "hot-water-pump-5-body-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|38,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_pump-house",
+   "field": "hot-water-pump-5-body-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|5,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "dc-motor-old-1-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|5,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "dc-motor-old-1-body-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|5,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "dc-motor-old-1-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|6,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "blower-1-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|6,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "blower-1-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|6,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "blower-1-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|7,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "dc-motor-old-2-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|7,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "dc-motor-old-2-body-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|7,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "dc-motor-old-2-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|8,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "blower-2-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|8,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "blower-2-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|8,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "blower-2-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|9,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "dc-motor-old-3-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|9,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "dc-motor-old-3-body-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|9,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "dc-motor-old-3-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|10,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "blower-3-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|10,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "blower-3-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|10,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "blower-3-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|11,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "dc-motor-old-4-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|11,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "dc-motor-old-4-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|11,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "dc-motor-old-4-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|12,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "blower-4-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|12,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "blower-4-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|12,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "blower-4-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|13,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "dc-motor-old-5-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|13,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "dc-motor-old-5-body-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|13,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "dc-motor-old-5-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|14,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "blower-5-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|14,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "blower-5-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|14,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "blower-5-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|15,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "dc-motor-old-6-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|15,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "dc-motor-old-6-body-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|15,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "dc-motor-old-6-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|16,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "blower-6-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|16,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "blower-6-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|16,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_old-continuous-stand",
+   "field": "blower-6-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|19,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "dc-motor-new-1-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|19,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "dc-motor-new-1-body-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|19,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "dc-motor-new-1-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|20,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "blower-1-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|20,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "blower-1-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|20,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "blower-1-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|21,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "dc-motor-new-2-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|21,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "dc-motor-new-2-body-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|21,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "dc-motor-new-2-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|22,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "blower-2-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|22,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "blower-2-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|22,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "blower-2-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|23,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "dc-motor-new-3-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|23,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "dc-motor-new-3-body-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|23,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "dc-motor-new-3-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|24,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "blower-3-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|24,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "blower-3-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|24,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "blower-3-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|25,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "dc-motor-new-4-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|25,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "dc-motor-new-4-body-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|25,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "dc-motor-new-4-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|26,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "blower-4-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|26,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "blower-4-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|26,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "blower-4-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|27,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "dc-motor-new-5-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|27,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "dc-motor-new-5-body-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|27,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "dc-motor-new-5-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|28,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "blower-5-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|28,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "blower-5-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|28,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "blower-5-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|29,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "dc-motor-new-6-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|29,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "dc-motor-new-6-body-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|29,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "dc-motor-new-6-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|30,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "blower-6-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|30,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "blower-6-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|30,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "blower-6-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|31,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "dc-motor-new-7-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|31,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "dc-motor-new-7-body-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|31,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "dc-motor-new-7-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|32,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "blower-7-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|32,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "blower-7-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|32,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "blower-7-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|33,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "dc-motor-new-8-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|33,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "dc-motor-new-8-body-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|33,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "dc-motor-new-8-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|34,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "blower-8-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|34,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "blower-8-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|34,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_new-continuous-stand",
+   "field": "blower-8-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|37,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "pre-pinch-vega-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|37,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "pre-pinch-vega-bearning-tem-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|37,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "pre-pinch-vega-bearning-tem-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|38,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "blower-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|38,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "blower-bearning-tem-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|38,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "blower-bearning-tem-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|39,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "post-pinch-shriji-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|39,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "post-pinch-shriji-bearning-tem-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|39,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "post-pinch-shriji-bearning-tem-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|40,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "blower-body-temp-19",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|40,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "blower-bearning-tem-de-20",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|40,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "blower-bearning-tem-nde-21",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|41,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "cc-shear-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|41,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "cc-shear-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|41,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "cc-shear-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|42,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "blower-body-temp-27",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|42,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "blower-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|42,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "blower-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|43,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "tail-breaker-1-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|43,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "tail-breaker-1-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|43,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "tail-breaker-1-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|44,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "blower-body-temp-35",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|44,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "blower-bearning-temp-de-36",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|44,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "blower-bearning-temp-nde-37",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|45,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "tail-breaker-2-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|45,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "tail-breaker-2-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|45,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "tail-breaker-2-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|46,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "blower-body-temp-43",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|46,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "blower-bearning-tem-de-44",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|46,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_shriji-system",
+   "field": "blower-bearning-tem-nde-45",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|49,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "pre-pinch-vega-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|49,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "pre-pinch-vega-bearning-tem-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|49,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "pre-pinch-vega-bearning-tem-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|50,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "blower-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|50,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "blower-bearning-tem-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|50,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "blower-bearning-tem-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|51,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "post-pinch-vega-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|51,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "post-pinch-vega-bearning-tem-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|51,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "post-pinch-vega-bearning-tem-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|52,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "blower-body-temp-19",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|52,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "blower-bearning-tem-de-20",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|52,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "blower-bearning-tem-nde-21",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|53,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "flying-shear-vega-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|53,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "flying-shear-vega-bearning-tem-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|53,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "flying-shear-vega-bearning-tem-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|54,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "blower-body-temp-27",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|54,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "blower-bearning-tem-de-28",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|54,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "blower-bearning-tem-nde-29",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|55,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "tail-breaker-1-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|55,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "tail-breaker-1-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|55,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "tail-breaker-1-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|56,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "blower-body-temp-35",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|56,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "blower-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|56,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "blower-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|57,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "tail-breaker-2-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|57,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "tail-breaker-2-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|57,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "tail-breaker-2-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|58,9": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "blower-body-temp-43",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|58,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "blower-bearning-tem-de-44",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|58,11": {
+   "type": "lab",
+   "form": "tmt-electrical-department_vega-system",
+   "field": "blower-bearning-tem-nde-45",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|46,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_20-r-stand",
+   "field": "roughing-1-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|46,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_20-r-stand",
+   "field": "roughing-1-body-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|46,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_20-r-stand",
+   "field": "roughing-1-body-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|46,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_20-r-stand",
+   "field": "roughing-1-current",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|46,5": {
+   "type": "lab",
+   "form": "tmt-electrical-department_20-r-stand",
+   "field": "roughing-1-oil-pump-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|46,6": {
+   "type": "lab",
+   "form": "tmt-electrical-department_20-r-stand",
+   "field": "roughing-1-oil-pump-body",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|49,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_16-r-stand",
+   "field": "roughing-2-body-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|49,2": {
+   "type": "lab",
+   "form": "tmt-electrical-department_16-r-stand",
+   "field": "roughing-2-body-bearning-temp-de",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|49,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_16-r-stand",
+   "field": "roughing-2-body-bearning-temp-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|49,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_16-r-stand",
+   "field": "roughing-2-current",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|49,5": {
+   "type": "lab",
+   "form": "tmt-electrical-department_16-r-stand",
+   "field": "roughing-2-oil-pump-nde",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|49,6": {
+   "type": "lab",
+   "form": "tmt-electrical-department_16-r-stand",
+   "field": "roughing-2-oil-pump-body",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|3,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "time",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|1,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_ytable",
+   "field": "unit-1",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|2,3": {
+   "type": "lab",
+   "form": "tmt-electrical-department_20-r-stand",
+   "field": "unit-2",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  }
+ },
+ "msp": {
+  "filters": [
+   "shift"
+  ],
+  "texts": [
+   {
+    "s": 0,
+    "r": 1,
+    "c": 1,
+    "text": "{date}"
+   },
+   {
+    "s": 0,
+    "r": 2,
+    "c": 1,
+    "text": "{shift}"
+   }
+  ]
+ }
+}

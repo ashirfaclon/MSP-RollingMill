@@ -1,0 +1,5621 @@
+{
+ "id": "rmd_water_filter",
+ "file": "rmd_water_filter.xlsx",
+ "name": "Water Filter Daily Report",
+ "category": "Mechanical",
+ "description": "The month, a column per day: each day's last reading of both water filter tanks, the back-wash water pump and the blower (Water Filter Tank-1 / Tank-2 forms).",
+ "cellBinds": {
+  "0|4,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 1
+  },
+  "0|4,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 2
+  },
+  "0|4,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 3
+  },
+  "0|4,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 4
+  },
+  "0|4,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 5
+  },
+  "0|4,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 6
+  },
+  "0|4,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 7
+  },
+  "0|4,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 8
+  },
+  "0|4,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 9
+  },
+  "0|4,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 10
+  },
+  "0|4,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 11
+  },
+  "0|4,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 12
+  },
+  "0|4,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 13
+  },
+  "0|4,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 14
+  },
+  "0|4,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 15
+  },
+  "0|5,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 1
+  },
+  "0|5,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 2
+  },
+  "0|5,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 3
+  },
+  "0|5,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 4
+  },
+  "0|5,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 5
+  },
+  "0|5,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 6
+  },
+  "0|5,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 7
+  },
+  "0|5,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 8
+  },
+  "0|5,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 9
+  },
+  "0|5,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 10
+  },
+  "0|5,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 11
+  },
+  "0|5,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 12
+  },
+  "0|5,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 13
+  },
+  "0|5,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 14
+  },
+  "0|5,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 15
+  },
+  "0|6,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 1
+  },
+  "0|6,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 2
+  },
+  "0|6,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 3
+  },
+  "0|6,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 4
+  },
+  "0|6,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 5
+  },
+  "0|6,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 6
+  },
+  "0|6,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 7
+  },
+  "0|6,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 8
+  },
+  "0|6,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 9
+  },
+  "0|6,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 10
+  },
+  "0|6,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 11
+  },
+  "0|6,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 12
+  },
+  "0|6,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 13
+  },
+  "0|6,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 14
+  },
+  "0|6,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 15
+  },
+  "0|7,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 1
+  },
+  "0|7,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 2
+  },
+  "0|7,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 3
+  },
+  "0|7,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 4
+  },
+  "0|7,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 5
+  },
+  "0|7,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 6
+  },
+  "0|7,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 7
+  },
+  "0|7,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 8
+  },
+  "0|7,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 9
+  },
+  "0|7,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 10
+  },
+  "0|7,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 11
+  },
+  "0|7,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 12
+  },
+  "0|7,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 13
+  },
+  "0|7,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 14
+  },
+  "0|7,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 15
+  },
+  "0|8,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 1
+  },
+  "0|8,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 2
+  },
+  "0|8,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 3
+  },
+  "0|8,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 4
+  },
+  "0|8,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 5
+  },
+  "0|8,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 6
+  },
+  "0|8,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 7
+  },
+  "0|8,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 8
+  },
+  "0|8,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 9
+  },
+  "0|8,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 10
+  },
+  "0|8,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 11
+  },
+  "0|8,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 12
+  },
+  "0|8,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 13
+  },
+  "0|8,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 14
+  },
+  "0|8,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 15
+  },
+  "0|9,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 1
+  },
+  "0|9,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 2
+  },
+  "0|9,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 3
+  },
+  "0|9,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 4
+  },
+  "0|9,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 5
+  },
+  "0|9,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 6
+  },
+  "0|9,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 7
+  },
+  "0|9,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 8
+  },
+  "0|9,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 9
+  },
+  "0|9,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 10
+  },
+  "0|9,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 11
+  },
+  "0|9,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 12
+  },
+  "0|9,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 13
+  },
+  "0|9,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 14
+  },
+  "0|9,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 15
+  },
+  "0|10,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 1
+  },
+  "0|10,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 2
+  },
+  "0|10,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 3
+  },
+  "0|10,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 4
+  },
+  "0|10,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 5
+  },
+  "0|10,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 6
+  },
+  "0|10,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 7
+  },
+  "0|10,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 8
+  },
+  "0|10,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 9
+  },
+  "0|10,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 10
+  },
+  "0|10,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 11
+  },
+  "0|10,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 12
+  },
+  "0|10,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 13
+  },
+  "0|10,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 14
+  },
+  "0|10,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 15
+  },
+  "0|11,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 1
+  },
+  "0|11,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 2
+  },
+  "0|11,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 3
+  },
+  "0|11,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 4
+  },
+  "0|11,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 5
+  },
+  "0|11,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 6
+  },
+  "0|11,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 7
+  },
+  "0|11,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 8
+  },
+  "0|11,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 9
+  },
+  "0|11,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 10
+  },
+  "0|11,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 11
+  },
+  "0|11,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 12
+  },
+  "0|11,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 13
+  },
+  "0|11,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 14
+  },
+  "0|11,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 15
+  },
+  "0|12,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 1
+  },
+  "0|12,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 2
+  },
+  "0|12,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 3
+  },
+  "0|12,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 4
+  },
+  "0|12,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 5
+  },
+  "0|12,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 6
+  },
+  "0|12,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 7
+  },
+  "0|12,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 8
+  },
+  "0|12,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 9
+  },
+  "0|12,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 10
+  },
+  "0|12,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 11
+  },
+  "0|12,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 12
+  },
+  "0|12,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 13
+  },
+  "0|12,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 14
+  },
+  "0|12,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 15
+  },
+  "0|14,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 1
+  },
+  "0|14,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 2
+  },
+  "0|14,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 3
+  },
+  "0|14,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 4
+  },
+  "0|14,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 5
+  },
+  "0|14,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 6
+  },
+  "0|14,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 7
+  },
+  "0|14,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 8
+  },
+  "0|14,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 9
+  },
+  "0|14,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 10
+  },
+  "0|14,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 11
+  },
+  "0|14,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 12
+  },
+  "0|14,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 13
+  },
+  "0|14,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 14
+  },
+  "0|14,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 15
+  },
+  "0|15,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 1
+  },
+  "0|15,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 2
+  },
+  "0|15,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 3
+  },
+  "0|15,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 4
+  },
+  "0|15,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 5
+  },
+  "0|15,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 6
+  },
+  "0|15,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 7
+  },
+  "0|15,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 8
+  },
+  "0|15,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 9
+  },
+  "0|15,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 10
+  },
+  "0|15,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 11
+  },
+  "0|15,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 12
+  },
+  "0|15,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 13
+  },
+  "0|15,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 14
+  },
+  "0|15,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 15
+  },
+  "0|16,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 1
+  },
+  "0|16,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 2
+  },
+  "0|16,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 3
+  },
+  "0|16,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 4
+  },
+  "0|16,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 5
+  },
+  "0|16,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 6
+  },
+  "0|16,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 7
+  },
+  "0|16,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 8
+  },
+  "0|16,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 9
+  },
+  "0|16,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 10
+  },
+  "0|16,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 11
+  },
+  "0|16,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 12
+  },
+  "0|16,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 13
+  },
+  "0|16,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 14
+  },
+  "0|16,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 15
+  },
+  "0|17,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 1
+  },
+  "0|17,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 2
+  },
+  "0|17,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 3
+  },
+  "0|17,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 4
+  },
+  "0|17,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 5
+  },
+  "0|17,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 6
+  },
+  "0|17,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 7
+  },
+  "0|17,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 8
+  },
+  "0|17,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 9
+  },
+  "0|17,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 10
+  },
+  "0|17,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 11
+  },
+  "0|17,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 12
+  },
+  "0|17,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 13
+  },
+  "0|17,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 14
+  },
+  "0|17,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 15
+  },
+  "0|18,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 1
+  },
+  "0|18,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 2
+  },
+  "0|18,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 3
+  },
+  "0|18,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 4
+  },
+  "0|18,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 5
+  },
+  "0|18,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 6
+  },
+  "0|18,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 7
+  },
+  "0|18,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 8
+  },
+  "0|18,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 9
+  },
+  "0|18,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 10
+  },
+  "0|18,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 11
+  },
+  "0|18,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 12
+  },
+  "0|18,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 13
+  },
+  "0|18,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 14
+  },
+  "0|18,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 15
+  },
+  "0|19,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 1
+  },
+  "0|19,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 2
+  },
+  "0|19,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 3
+  },
+  "0|19,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 4
+  },
+  "0|19,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 5
+  },
+  "0|19,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 6
+  },
+  "0|19,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 7
+  },
+  "0|19,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 8
+  },
+  "0|19,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 9
+  },
+  "0|19,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 10
+  },
+  "0|19,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 11
+  },
+  "0|19,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 12
+  },
+  "0|19,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 13
+  },
+  "0|19,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 14
+  },
+  "0|19,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 15
+  },
+  "0|20,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 1
+  },
+  "0|20,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 2
+  },
+  "0|20,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 3
+  },
+  "0|20,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 4
+  },
+  "0|20,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 5
+  },
+  "0|20,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 6
+  },
+  "0|20,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 7
+  },
+  "0|20,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 8
+  },
+  "0|20,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 9
+  },
+  "0|20,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 10
+  },
+  "0|20,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 11
+  },
+  "0|20,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 12
+  },
+  "0|20,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 13
+  },
+  "0|20,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 14
+  },
+  "0|20,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 15
+  },
+  "0|21,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 1
+  },
+  "0|21,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 2
+  },
+  "0|21,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 3
+  },
+  "0|21,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 4
+  },
+  "0|21,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 5
+  },
+  "0|21,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 6
+  },
+  "0|21,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 7
+  },
+  "0|21,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 8
+  },
+  "0|21,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 9
+  },
+  "0|21,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 10
+  },
+  "0|21,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 11
+  },
+  "0|21,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 12
+  },
+  "0|21,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 13
+  },
+  "0|21,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 14
+  },
+  "0|21,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 15
+  },
+  "0|22,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 1
+  },
+  "0|22,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 2
+  },
+  "0|22,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 3
+  },
+  "0|22,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 4
+  },
+  "0|22,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 5
+  },
+  "0|22,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 6
+  },
+  "0|22,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 7
+  },
+  "0|22,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 8
+  },
+  "0|22,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 9
+  },
+  "0|22,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 10
+  },
+  "0|22,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 11
+  },
+  "0|22,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 12
+  },
+  "0|22,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 13
+  },
+  "0|22,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 14
+  },
+  "0|22,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 15
+  },
+  "0|23,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 1
+  },
+  "0|23,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 2
+  },
+  "0|23,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 3
+  },
+  "0|23,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 4
+  },
+  "0|23,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 5
+  },
+  "0|23,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 6
+  },
+  "0|23,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 7
+  },
+  "0|23,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 8
+  },
+  "0|23,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 9
+  },
+  "0|23,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 10
+  },
+  "0|23,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 11
+  },
+  "0|23,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 12
+  },
+  "0|23,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 13
+  },
+  "0|23,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 14
+  },
+  "0|23,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 15
+  },
+  "0|24,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 1
+  },
+  "0|24,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 2
+  },
+  "0|24,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 3
+  },
+  "0|24,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 4
+  },
+  "0|24,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 5
+  },
+  "0|24,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 6
+  },
+  "0|24,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 7
+  },
+  "0|24,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 8
+  },
+  "0|24,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 9
+  },
+  "0|24,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 10
+  },
+  "0|24,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 11
+  },
+  "0|24,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 12
+  },
+  "0|24,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 13
+  },
+  "0|24,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 14
+  },
+  "0|24,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 15
+  },
+  "0|35,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 16
+  },
+  "0|35,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 17
+  },
+  "0|35,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 18
+  },
+  "0|35,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 19
+  },
+  "0|35,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 20
+  },
+  "0|35,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 21
+  },
+  "0|35,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 22
+  },
+  "0|35,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 23
+  },
+  "0|35,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 24
+  },
+  "0|35,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 25
+  },
+  "0|35,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 26
+  },
+  "0|35,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 27
+  },
+  "0|35,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 28
+  },
+  "0|35,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 29
+  },
+  "0|35,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 30
+  },
+  "0|35,18": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 31
+  },
+  "0|36,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 16
+  },
+  "0|36,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 17
+  },
+  "0|36,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 18
+  },
+  "0|36,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 19
+  },
+  "0|36,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 20
+  },
+  "0|36,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 21
+  },
+  "0|36,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 22
+  },
+  "0|36,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 23
+  },
+  "0|36,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 24
+  },
+  "0|36,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 25
+  },
+  "0|36,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 26
+  },
+  "0|36,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 27
+  },
+  "0|36,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 28
+  },
+  "0|36,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 29
+  },
+  "0|36,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 30
+  },
+  "0|36,18": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "service-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 31
+  },
+  "0|37,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 16
+  },
+  "0|37,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 17
+  },
+  "0|37,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 18
+  },
+  "0|37,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 19
+  },
+  "0|37,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 20
+  },
+  "0|37,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 21
+  },
+  "0|37,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 22
+  },
+  "0|37,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 23
+  },
+  "0|37,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 24
+  },
+  "0|37,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 25
+  },
+  "0|37,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 26
+  },
+  "0|37,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 27
+  },
+  "0|37,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 28
+  },
+  "0|37,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 29
+  },
+  "0|37,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 30
+  },
+  "0|37,18": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-release-valve-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 31
+  },
+  "0|38,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 16
+  },
+  "0|38,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 17
+  },
+  "0|38,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 18
+  },
+  "0|38,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 19
+  },
+  "0|38,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 20
+  },
+  "0|38,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 21
+  },
+  "0|38,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 22
+  },
+  "0|38,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 23
+  },
+  "0|38,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 24
+  },
+  "0|38,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 25
+  },
+  "0|38,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 26
+  },
+  "0|38,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 27
+  },
+  "0|38,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 28
+  },
+  "0|38,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 29
+  },
+  "0|38,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 30
+  },
+  "0|38,18": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-in-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 31
+  },
+  "0|39,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 16
+  },
+  "0|39,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 17
+  },
+  "0|39,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 18
+  },
+  "0|39,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 19
+  },
+  "0|39,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 20
+  },
+  "0|39,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 21
+  },
+  "0|39,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 22
+  },
+  "0|39,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 23
+  },
+  "0|39,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 24
+  },
+  "0|39,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 25
+  },
+  "0|39,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 26
+  },
+  "0|39,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 27
+  },
+  "0|39,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 28
+  },
+  "0|39,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 29
+  },
+  "0|39,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 30
+  },
+  "0|39,18": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-out-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 31
+  },
+  "0|40,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 16
+  },
+  "0|40,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 17
+  },
+  "0|40,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 18
+  },
+  "0|40,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 19
+  },
+  "0|40,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 20
+  },
+  "0|40,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 21
+  },
+  "0|40,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 22
+  },
+  "0|40,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 23
+  },
+  "0|40,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 24
+  },
+  "0|40,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 25
+  },
+  "0|40,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 26
+  },
+  "0|40,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 27
+  },
+  "0|40,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 28
+  },
+  "0|40,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 29
+  },
+  "0|40,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 30
+  },
+  "0|40,18": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-sc-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 31
+  },
+  "0|41,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 16
+  },
+  "0|41,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 17
+  },
+  "0|41,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 18
+  },
+  "0|41,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 19
+  },
+  "0|41,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 20
+  },
+  "0|41,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 21
+  },
+  "0|41,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 22
+  },
+  "0|41,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 23
+  },
+  "0|41,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 24
+  },
+  "0|41,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 25
+  },
+  "0|41,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 26
+  },
+  "0|41,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 27
+  },
+  "0|41,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 28
+  },
+  "0|41,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 29
+  },
+  "0|41,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 30
+  },
+  "0|41,18": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "rinse-no-01-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 31
+  },
+  "0|42,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 16
+  },
+  "0|42,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 17
+  },
+  "0|42,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 18
+  },
+  "0|42,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 19
+  },
+  "0|42,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 20
+  },
+  "0|42,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 21
+  },
+  "0|42,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 22
+  },
+  "0|42,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 23
+  },
+  "0|42,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 24
+  },
+  "0|42,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 25
+  },
+  "0|42,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 26
+  },
+  "0|42,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 27
+  },
+  "0|42,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 28
+  },
+  "0|42,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 29
+  },
+  "0|42,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 30
+  },
+  "0|42,18": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "air-reciever-tank-no-1-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 31
+  },
+  "0|43,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 16
+  },
+  "0|43,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 17
+  },
+  "0|43,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 18
+  },
+  "0|43,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 19
+  },
+  "0|43,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 20
+  },
+  "0|43,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 21
+  },
+  "0|43,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 22
+  },
+  "0|43,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 23
+  },
+  "0|43,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 24
+  },
+  "0|43,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 25
+  },
+  "0|43,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 26
+  },
+  "0|43,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 27
+  },
+  "0|43,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 28
+  },
+  "0|43,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 29
+  },
+  "0|43,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 30
+  },
+  "0|43,18": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-time-of-filter-no-01-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 31
+  },
+  "0|45,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 16
+  },
+  "0|45,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 17
+  },
+  "0|45,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 18
+  },
+  "0|45,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 19
+  },
+  "0|45,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 20
+  },
+  "0|45,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 21
+  },
+  "0|45,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 22
+  },
+  "0|45,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 23
+  },
+  "0|45,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 24
+  },
+  "0|45,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 25
+  },
+  "0|45,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 26
+  },
+  "0|45,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 27
+  },
+  "0|45,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 28
+  },
+  "0|45,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 29
+  },
+  "0|45,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 30
+  },
+  "0|45,18": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 31
+  },
+  "0|46,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 16
+  },
+  "0|46,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 17
+  },
+  "0|46,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 18
+  },
+  "0|46,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 19
+  },
+  "0|46,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 20
+  },
+  "0|46,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 21
+  },
+  "0|46,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 22
+  },
+  "0|46,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 23
+  },
+  "0|46,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 24
+  },
+  "0|46,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 25
+  },
+  "0|46,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 26
+  },
+  "0|46,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 27
+  },
+  "0|46,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 28
+  },
+  "0|46,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 29
+  },
+  "0|46,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 30
+  },
+  "0|46,18": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "service-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 31
+  },
+  "0|47,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 16
+  },
+  "0|47,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 17
+  },
+  "0|47,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 18
+  },
+  "0|47,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 19
+  },
+  "0|47,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 20
+  },
+  "0|47,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 21
+  },
+  "0|47,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 22
+  },
+  "0|47,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 23
+  },
+  "0|47,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 24
+  },
+  "0|47,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 25
+  },
+  "0|47,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 26
+  },
+  "0|47,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 27
+  },
+  "0|47,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 28
+  },
+  "0|47,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 29
+  },
+  "0|47,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 30
+  },
+  "0|47,18": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-release-valve-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 31
+  },
+  "0|48,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 16
+  },
+  "0|48,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 17
+  },
+  "0|48,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 18
+  },
+  "0|48,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 19
+  },
+  "0|48,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 20
+  },
+  "0|48,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 21
+  },
+  "0|48,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 22
+  },
+  "0|48,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 23
+  },
+  "0|48,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 24
+  },
+  "0|48,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 25
+  },
+  "0|48,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 26
+  },
+  "0|48,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 27
+  },
+  "0|48,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 28
+  },
+  "0|48,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 29
+  },
+  "0|48,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 30
+  },
+  "0|48,18": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-in-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 31
+  },
+  "0|49,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 16
+  },
+  "0|49,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 17
+  },
+  "0|49,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 18
+  },
+  "0|49,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 19
+  },
+  "0|49,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 20
+  },
+  "0|49,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 21
+  },
+  "0|49,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 22
+  },
+  "0|49,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 23
+  },
+  "0|49,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 24
+  },
+  "0|49,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 25
+  },
+  "0|49,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 26
+  },
+  "0|49,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 27
+  },
+  "0|49,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 28
+  },
+  "0|49,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 29
+  },
+  "0|49,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 30
+  },
+  "0|49,18": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-out-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 31
+  },
+  "0|50,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 16
+  },
+  "0|50,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 17
+  },
+  "0|50,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 18
+  },
+  "0|50,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 19
+  },
+  "0|50,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 20
+  },
+  "0|50,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 21
+  },
+  "0|50,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 22
+  },
+  "0|50,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 23
+  },
+  "0|50,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 24
+  },
+  "0|50,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 25
+  },
+  "0|50,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 26
+  },
+  "0|50,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 27
+  },
+  "0|50,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 28
+  },
+  "0|50,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 29
+  },
+  "0|50,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 30
+  },
+  "0|50,18": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-sc-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 31
+  },
+  "0|51,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 16
+  },
+  "0|51,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 17
+  },
+  "0|51,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 18
+  },
+  "0|51,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 19
+  },
+  "0|51,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 20
+  },
+  "0|51,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 21
+  },
+  "0|51,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 22
+  },
+  "0|51,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 23
+  },
+  "0|51,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 24
+  },
+  "0|51,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 25
+  },
+  "0|51,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 26
+  },
+  "0|51,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 27
+  },
+  "0|51,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 28
+  },
+  "0|51,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 29
+  },
+  "0|51,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 30
+  },
+  "0|51,18": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "rinse-no-02-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 31
+  },
+  "0|52,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 16
+  },
+  "0|52,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 17
+  },
+  "0|52,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 18
+  },
+  "0|52,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 19
+  },
+  "0|52,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 20
+  },
+  "0|52,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 21
+  },
+  "0|52,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 22
+  },
+  "0|52,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 23
+  },
+  "0|52,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 24
+  },
+  "0|52,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 25
+  },
+  "0|52,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 26
+  },
+  "0|52,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 27
+  },
+  "0|52,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 28
+  },
+  "0|52,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 29
+  },
+  "0|52,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 30
+  },
+  "0|52,18": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "air-reciever-tank-no-2-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 31
+  },
+  "0|53,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 16
+  },
+  "0|53,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 17
+  },
+  "0|53,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 18
+  },
+  "0|53,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 19
+  },
+  "0|53,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 20
+  },
+  "0|53,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 21
+  },
+  "0|53,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 22
+  },
+  "0|53,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 23
+  },
+  "0|53,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 24
+  },
+  "0|53,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 25
+  },
+  "0|53,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 26
+  },
+  "0|53,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 27
+  },
+  "0|53,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 28
+  },
+  "0|53,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 29
+  },
+  "0|53,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 30
+  },
+  "0|53,18": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-2",
+   "field": "back-wash-time-of-filter-no-02-hour",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 31
+  },
+  "0|54,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 16
+  },
+  "0|54,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 17
+  },
+  "0|54,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 18
+  },
+  "0|54,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 19
+  },
+  "0|54,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 20
+  },
+  "0|54,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 21
+  },
+  "0|54,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 22
+  },
+  "0|54,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 23
+  },
+  "0|54,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 24
+  },
+  "0|54,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 25
+  },
+  "0|54,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 26
+  },
+  "0|54,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 27
+  },
+  "0|54,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 28
+  },
+  "0|54,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 29
+  },
+  "0|54,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 30
+  },
+  "0|54,18": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "back-wash-water-pump-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 31
+  },
+  "0|55,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 16
+  },
+  "0|55,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 17
+  },
+  "0|55,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 18
+  },
+  "0|55,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 19
+  },
+  "0|55,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 20
+  },
+  "0|55,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 21
+  },
+  "0|55,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 22
+  },
+  "0|55,10": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 23
+  },
+  "0|55,11": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 24
+  },
+  "0|55,12": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 25
+  },
+  "0|55,13": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 26
+  },
+  "0|55,14": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 27
+  },
+  "0|55,15": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 28
+  },
+  "0|55,16": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 29
+  },
+  "0|55,17": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 30
+  },
+  "0|55,18": {
+   "type": "lab",
+   "form": "tmt-mechanical_water-filter-tank-1",
+   "field": "blower-pressure-kg-cm",
+   "group": null,
+   "agg": "last",
+   "per": "dom",
+   "dom": 31
+  }
+ },
+ "msp": {
+  "texts": [
+   {
+    "s": 0,
+    "r": 1,
+    "c": 1,
+    "text": "{MONTH}"
+   },
+   {
+    "s": 0,
+    "r": 32,
+    "c": 1,
+    "text": "{MONTH}"
+   }
+  ],
+  "dayDates": [
+   {
+    "s": 0,
+    "r": 2,
+    "c1": 3,
+    "d1": 1,
+    "d2": 15
+   },
+   {
+    "s": 0,
+    "r": 33,
+    "c1": 3,
+    "d1": 16,
+    "d2": 31
+   }
+  ]
+ }
+}

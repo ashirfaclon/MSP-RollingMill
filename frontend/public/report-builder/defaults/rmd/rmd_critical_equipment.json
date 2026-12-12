@@ -229,6 +229,14 @@
    "agg": "last",
    "per": "day"
   },
+  "0|15,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-1-to-6",
+   "field": "dc-motor-drives-1-remote-l-r",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
   "0|5,10": {
    "type": "lab",
    "form": "tmt-electrical-department_dc-continuous-shear-1-to-2",
@@ -305,6 +313,14 @@
    "type": "lab",
    "form": "tmt-electrical-department_dc-continuous-shear-1-to-2",
    "field": "dc-continous-shear-1-indicator",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|15,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-shear-1-to-2",
+   "field": "dc-continous-shear-1-remote-l-r",
    "group": null,
    "agg": "last",
    "per": "day"
@@ -461,6 +477,14 @@
    "agg": "last",
    "per": "day"
   },
+  "0|26,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_5000amp-acb-roughing-1",
+   "field": "5000amp-acb-roughing-1-remote-l-a",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
   "0|27,4": {
    "type": "lab",
    "form": "tmt-electrical-department_5000amp-acb-roughing-1",
@@ -545,6 +569,14 @@
    "type": "lab",
    "form": "tmt-electrical-department_dc-continuous-drive-1-to-8",
    "field": "new-dc-motor-drives-1-indicator",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|29,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-1-to-8",
+   "field": "new-dc-motor-drives-1-remote-l-r",
    "group": null,
    "agg": "last",
    "per": "day"
@@ -673,6 +705,14 @@
    "type": "lab",
    "form": "tmt-electrical-department_2000amp-acb-roughing-2",
    "field": "2000amp-acb-roughing-2-indicators",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|37,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_2000amp-acb-roughing-2",
+   "field": "2000amp-acb-roughing-2-remote-l-a",
    "group": null,
    "agg": "last",
    "per": "day"
@@ -813,6 +853,14 @@
    "agg": "last",
    "per": "day"
   },
+  "0|41,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_1250amp-acb-inter",
+   "field": "1250amp-acb-inter-2-remote-l-a",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
   "0|42,4": {
    "type": "lab",
    "form": "tmt-electrical-department_1250amp-acb-inter",
@@ -897,6 +945,14 @@
    "type": "lab",
    "form": "tmt-electrical-department_dc-continuous-drive-pinch",
    "field": "dc-continous-drive-pinch-indicator",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|43,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-pinch",
+   "field": "dc-continous-drive-pinch-remote-l-r",
    "group": null,
    "agg": "last",
    "per": "day"
@@ -997,6 +1053,14 @@
    "agg": "last",
    "per": "day"
   },
+  "0|48,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_tail-breaker-1-and-2",
+   "field": "tail-breaker-1-remote-l-r",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
   "0|1,5": {
    "type": "lab",
    "form": "tmt-electrical-department_2000hp-slp-motor-and-lrs-1",
@@ -1015,18 +1079,6 @@
     "text": "{date}"
    }
   ],
-  "unlinked": [
-   "DC CONTINUOUS DRIVE- 1 TO 6 \u00b7 REMOTE L/A",
-   "DC CONTINUOUS SHEAR - 1 TO 2 \u00b7 REMOTE L/A",
-   "5000AMP ACB- ROUGHING-1 \u00b7 REMOTE L/A",
-   "DC CONTINUOUS DRIVE- 1 TO 8 \u00b7 REMOTE L/A",
-   "3 MVA TRANSFORMER - 1 NO \u00b7 SEC AMPS",
-   "2000AMP ACB- ROUGHING-2 \u00b7 REMOTE L/A",
-   "3 MVA TRANSFORMER - 2 NO \u00b7 SEC AMPS",
-   "1250AMP ACB- INTER \u00b7 REMOTE L/A",
-   "DC CONTINUOUS DRIVE- PINCH \u00b7 REMOTE L/A",
-   "4.5 MVA TRANSFORMER - 2 NO \u00b7 SEC AMPS",
-   "TAIL BREAKER 1 TO 2 \u00b7 REMOTE L/R"
-  ]
+  "unlinked": []
  }
 }

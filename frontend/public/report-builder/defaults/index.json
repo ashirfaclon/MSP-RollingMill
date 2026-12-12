@@ -4,6 +4,10 @@
   "rmd_tensile",
   "rmd_quality",
   "rmd_critical_equipment",
-  "rmd_conversion_cost"
+  "rmd_conversion_cost",
+  "rmd_bearing",
+  "rmd_delta",
+  "rmd_water_filter",
+  "rmd_motor"
  ]
 }

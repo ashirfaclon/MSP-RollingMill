@@ -1,0 +1,118 @@
+{
+ "id": "rmd_delta",
+ "file": "rmd_delta.xlsx",
+ "name": "Delta-1 (Cooling Tower Delta-T)",
+ "category": "Mechanical",
+ "description": "A row per round of readings of the day: the 3 cooling towers' hot water, CT and Delta-T, atmosphere temperature (Delta-1 form) and the power pack (Power Pack form). Readings under an hour apart share a row.",
+ "cellBinds": {},
+ "msp": {
+  "texts": [
+   {
+    "s": 0,
+    "r": 1,
+    "c": 17,
+    "text": "{date}"
+   }
+  ],
+  "lists": [
+   {
+    "s": 0,
+    "r1": 3,
+    "rows": 30,
+    "join": 60,
+    "forms": [
+     "tmt-mechanical_delta-1",
+     "tmt-mechanical_delta-2",
+     "tmt-mechanical_delta-3",
+     "tmt-mechanical_power-pack"
+    ],
+    "cols": [
+     {
+      "c": 0,
+      "kind": "date"
+     },
+     {
+      "c": 1,
+      "kind": "time"
+     },
+     {
+      "c": 2,
+      "field": "size-1-mm"
+     },
+     {
+      "c": 3,
+      "field": "size-2-mm"
+     },
+     {
+      "c": 4,
+      "form": "tmt-mechanical_delta-1",
+      "field": "atmosphere-temperature-c"
+     },
+     {
+      "c": 5,
+      "form": "tmt-mechanical_delta-1",
+      "field": "hot-water-c"
+     },
+     {
+      "c": 6,
+      "form": "tmt-mechanical_delta-1",
+      "field": "cold-water-c"
+     },
+     {
+      "c": 7,
+      "form": "tmt-mechanical_delta-1",
+      "field": "delta-t-1"
+     },
+     {
+      "c": 8,
+      "form": "tmt-mechanical_delta-2",
+      "field": "hot-water-c"
+     },
+     {
+      "c": 9,
+      "form": "tmt-mechanical_delta-2",
+      "field": "cold-water-c"
+     },
+     {
+      "c": 10,
+      "form": "tmt-mechanical_delta-2",
+      "field": "delta-t-2"
+     },
+     {
+      "c": 11,
+      "form": "tmt-mechanical_delta-3",
+      "field": "hot-water-c"
+     },
+     {
+      "c": 12,
+      "form": "tmt-mechanical_delta-3",
+      "field": "cold-water-c"
+     },
+     {
+      "c": 13,
+      "form": "tmt-mechanical_delta-3",
+      "field": "delta-t-3"
+     },
+     {
+      "c": 14,
+      "form": "tmt-mechanical_power-pack",
+      "field": "body-temperatue-c"
+     },
+     {
+      "c": 15,
+      "form": "tmt-mechanical_power-pack",
+      "field": "pressure-bar"
+     },
+     {
+      "c": 16,
+      "field": "checked-by"
+     },
+     {
+      "c": 17,
+      "field": "remarks"
+     }
+    ]
+   }
+  ]
+ }
+}

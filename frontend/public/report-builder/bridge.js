@@ -664,19 +664,60 @@ function brRows(req) {
   return null;
 }
 
+/* A list over several forms filled in one round (Delta-1: 3 cooling towers + the power pack, minutes apart): entries
+   in time order, a new row when the form is already in the row or L.join minutes have passed since the row began. */
+function brJoinedRows(L, rows) {
+  const out = [];
+  let cur = null;
+  for (const e of rows) {
+    if (!cur || cur.by[e.form] || e.t - cur.t > L.join * 60_000) { cur = { t: e.t, date: e.date, by: {} }; out.push(cur) }
+    cur.by[e.form] = e;
+  }
+  return out;
+}
+function brPutJoined(M, L, g, i) {
+  const inOrder = L.forms.map(f => g.by[f]).filter(Boolean);
+  for (const c of L.cols) {
+    let v;
+    if (c.kind === 'sr') v = i + 1;
+    else if (c.kind === 'date') v = brDmy(g.date);
+    else if (c.kind === 'time') v = fHM(g.t);
+    else if (c.form) v = g.by[c.form] ? g.by[c.form].v[c.field] : null;
+    else v = (inOrder.find(e => e.v[c.field] != null && e.v[c.field] !== '') || { v: {} }).v[c.field];
+    if (v != null && v !== '') M.set((L.r1 + i) + ',' + c.c, v);
+  }
+}
+
 const brFmtComputeMsp = fmtCompute;
 fmtCompute = function (tpl, ctx) {
-  const out = brFmtComputeMsp(tpl, ctx), m = tpl.msp;
+  const m = tpl.msp;
+  // A report with a Shift choice (Bearing Temperature): its "whole day" cells read the picked shift instead.
+  if (m && (m.filters || []).includes('shift') && ctx && ctx.fShift && tpl.shifts.some(x => x.k === ctx.fShift))
+    tpl = { ...tpl, cellBinds: Object.fromEntries(Object.entries(tpl.cellBinds || {}).map(([k, b]) => [k, (b.per || 'day') === 'day' ? { ...b, per: ctx.fShift } : b])) };
+  const out = brFmtComputeMsp(tpl, ctx);
+  // A form's Time field comes as a date-time ("2026-12-12T11:00:00"): a report shows the clock, as the plant writes it.
+  for (const [k, b] of Object.entries(tpl.cellBinds || {})) {
+    if (b.type !== 'lab' || b.field !== 'time') continue;
+    const [s, rc] = k.split('|'), M = out[+s], v = M && M.get(rc);
+    const hm = typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T(\d{2}:\d{2})/.exec(v);
+    if (hm) M.set(rc, hm[1]);
+  }
   if (!m || !ctx || !ctx.date) return out;
   for (const x of m.texts || []) if (out[x.s]) out[x.s].set(x.r + ',' + x.c, brText(tpl, ctx, x.text));
   const D = parseD(ctx.date), dim = new Date(D.getFullYear(), D.getMonth() + 1, 0).getDate();
-  for (const x of m.dayDates || []) for (let N = 1; N <= 31; N++) out[x.s].set((x.r1 + N - 1) + ',' + x.c, N <= dim ? brDmy(ymd(new Date(D.getFullYear(), D.getMonth(), N))) : '');
+  for (const x of m.dayDates || []) {
+    const dd = N => (N <= dim ? brDmy(ymd(new Date(D.getFullYear(), D.getMonth(), N))) : '');
+    // Down a column (a row per day), or along a row from c1 (days d1–d2, a column per day).
+    if (x.c1 != null) for (let N = x.d1; N <= x.d2; N++) out[x.s].set(x.r + ',' + (x.c1 + N - x.d1), dd(N));
+    else for (let N = 1; N <= 31; N++) out[x.s].set((x.r1 + N - 1) + ',' + x.c, dd(N));
+  }
   for (const L of m.lists || []) {
     const w = brDayWindow(tpl, ctx);
     if (w.from >= NOW) continue;
     const fields = [...new Set(L.cols.filter(c => c.field).map(c => c.field))];
     const rows = brRows({ forms: L.forms, fields, from: w.from, to: w.to, date: ctx.date, shift: ctx.fShift || null, size: ctx.fSize || null, sizeField: L.sizeField || null });
     if (!rows) continue;
+    if (L.join) { brJoinedRows(L, rows).slice(0, L.rows).forEach((g, i) => brPutJoined(out[L.s], L, g, i)); continue }
     rows.slice(0, L.rows).forEach((row, i) => {
       for (const c of L.cols) {
         const v = c.kind === 'sr' ? i + 1 : c.kind === 'date' ? brDmy(row.date) : row.v[c.field];

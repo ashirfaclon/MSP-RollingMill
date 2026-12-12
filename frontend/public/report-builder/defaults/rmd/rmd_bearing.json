@@ -1,0 +1,1436 @@
+{
+ "id": "rmd_bearing",
+ "file": "rmd_bearing.xlsx",
+ "name": "Bearing Temperature",
+ "category": "Mechanical",
+ "description": "Every bearing's D / ND side temperature of the R-stands, intermill (both pinion gears) and continuous stands, and each oil tank: the day's last reading, or the picked shift's (TMT Mechanical forms).",
+ "cellBinds": {
+  "0|6,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_20-inch-r-stand",
+   "field": "flywheel-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|6,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_20-inch-r-stand",
+   "field": "flywheel-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|6,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_20-inch-r-stand",
+   "field": "reduction-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|6,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_20-inch-r-stand",
+   "field": "reduction-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|6,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_20-inch-r-stand",
+   "field": "pinion-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|6,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_20-inch-r-stand",
+   "field": "pinion-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|7,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_20-inch-r-stand",
+   "field": "reduction-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|7,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_20-inch-r-stand",
+   "field": "reduction-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|7,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_20-inch-r-stand",
+   "field": "pinion-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|7,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_20-inch-r-stand",
+   "field": "pinion-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|8,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_20-inch-r-stand",
+   "field": "reduction-gear-b3-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|8,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_20-inch-r-stand",
+   "field": "reduction-gear-b3-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|8,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_20-inch-r-stand",
+   "field": "pinion-gear-b3-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|8,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_20-inch-r-stand",
+   "field": "pinion-gear-b3-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|9,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_16-inch-r-stand",
+   "field": "flywheel-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|9,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_16-inch-r-stand",
+   "field": "flywheel-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|9,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_16-inch-r-stand",
+   "field": "reduction-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|9,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_16-inch-r-stand",
+   "field": "reduction-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|9,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_16-inch-r-stand",
+   "field": "pinion-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|9,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_16-inch-r-stand",
+   "field": "pinion-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|10,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_16-inch-r-stand",
+   "field": "reduction-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|10,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_16-inch-r-stand",
+   "field": "reduction-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|10,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_16-inch-r-stand",
+   "field": "pinion-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|10,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_16-inch-r-stand",
+   "field": "pinion-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|11,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_16-inch-r-stand",
+   "field": "reduction-gear-b3-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|11,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_16-inch-r-stand",
+   "field": "reduction-gear-b3-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|11,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_16-inch-r-stand",
+   "field": "pinion-gear-b3-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|11,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_16-inch-r-stand",
+   "field": "pinion-gear-b3-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|12,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_intermill",
+   "field": "flywheel-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|12,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_intermill",
+   "field": "flywheel-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|12,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_intermill",
+   "field": "reduction-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|12,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_intermill",
+   "field": "reduction-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|12,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_intermill",
+   "field": "pinion-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|12,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_intermill",
+   "field": "pinion-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|12,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_intermill",
+   "field": "pinion-gear-set-2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|12,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_intermill",
+   "field": "pinion-gear-set-2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|13,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_intermill",
+   "field": "reduction-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|13,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_intermill",
+   "field": "reduction-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|13,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_intermill",
+   "field": "pinion-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|13,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_intermill",
+   "field": "pinion-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|13,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_intermill",
+   "field": "pinion-gear-set-2-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|13,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_intermill",
+   "field": "pinion-gear-set-2-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|14,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_intermill",
+   "field": "reduction-gear-b3-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|14,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_intermill",
+   "field": "reduction-gear-b3-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|14,6": {
+   "type": "lab",
+   "form": "tmt-mechanical_intermill",
+   "field": "pinion-gear-b3-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|14,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_intermill",
+   "field": "pinion-gear-b3-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|14,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_intermill",
+   "field": "pinion-gear-set-2-b3-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|14,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_intermill",
+   "field": "pinion-gear-set-2-b3-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|15,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_intermill",
+   "field": "reduction-gear-b4-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|15,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_intermill",
+   "field": "reduction-gear-b4-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|16,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_intermill",
+   "field": "reduction-gear-b5-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|16,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_intermill",
+   "field": "reduction-gear-b5-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|19,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-1-reduction-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|19,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-1-reduction-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|19,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-1-pinion-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|19,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-1-pinion-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|20,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-1-reduction-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|20,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-1-reduction-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|20,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-1-pinion-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|20,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-1-pinion-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|21,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-2-reduction-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|21,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-2-reduction-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|21,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-2-pinion-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|21,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-2-pinion-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|22,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-2-reduction-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|22,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-2-reduction-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|22,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-2-pinion-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|22,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-2-pinion-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|23,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-3-reduction-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|23,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-3-reduction-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|23,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-3-pinion-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|23,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-3-pinion-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|24,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-3-reduction-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|24,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-3-reduction-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|24,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-3-pinion-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|24,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-3-pinion-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|25,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-4-reduction-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|25,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-4-reduction-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|25,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-4-pinion-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|25,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-4-pinion-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|26,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-4-reduction-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|26,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-4-reduction-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|26,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-4-pinion-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|26,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-4-pinion-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|27,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-5-reduction-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|27,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-5-reduction-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|27,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-5-pinion-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|27,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-5-pinion-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|28,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-5-reduction-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|28,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-5-reduction-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|28,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-5-pinion-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|28,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-5-pinion-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|29,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-6-reduction-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|29,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-6-reduction-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|29,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-6-pinion-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|29,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-6-pinion-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|30,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-6-reduction-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|30,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-6-reduction-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|30,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-6-pinion-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|30,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_old-continuous-stand",
+   "field": "old-c-stand-6-pinion-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|31,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-1-reduction-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|31,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-1-reduction-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|31,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-1-pinion-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|31,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-1-pinion-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|32,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-1-reduction-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|32,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-1-reduction-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|32,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-1-pinion-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|32,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-1-pinion-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|33,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-2-reduction-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|33,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-2-reduction-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|33,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-2-pinion-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|33,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-2-pinion-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|34,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-2-reduction-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|34,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-2-reduction-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|34,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-2-pinion-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|34,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-2-pinion-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|35,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-3-reduction-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|35,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-3-reduction-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|35,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-3-pinion-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|35,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-3-pinion-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|36,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-3-reduction-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|36,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-3-reduction-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|36,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-3-pinion-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|36,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-3-pinion-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|37,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-4-reduction-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|37,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-4-reduction-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|37,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-4-pinion-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|37,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-4-pinion-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|38,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-4-reduction-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|38,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-4-reduction-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|38,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-4-pinion-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|38,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-4-pinion-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|39,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-5-reduction-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|39,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-5-reduction-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|39,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-5-pinion-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|39,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-5-pinion-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|40,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-5-reduction-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|40,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-5-reduction-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|40,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-5-pinion-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|40,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-5-pinion-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|41,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-6-reduction-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|41,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-6-reduction-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|41,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-6-pinion-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|41,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-6-pinion-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|42,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-6-reduction-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|42,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-6-reduction-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|42,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-6-pinion-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|42,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-6-pinion-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|43,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-7-reduction-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|43,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-7-reduction-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|43,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-7-pinion-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|43,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-7-pinion-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|44,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-7-reduction-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|44,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-7-reduction-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|44,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-7-pinion-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|44,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-7-pinion-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|45,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-8-reduction-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|45,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-8-reduction-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|45,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-8-pinion-gear-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|45,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-8-pinion-gear-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|46,2": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-8-reduction-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|46,3": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-8-reduction-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|46,4": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-8-pinion-gear-b2-d-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|46,5": {
+   "type": "lab",
+   "form": "tmt-mechanical_new-continuous-stand",
+   "field": "new-c-stand-8-pinion-gear-b2-nd-side-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|19,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_oil-tank-temperature",
+   "field": "20-r-stand-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|20,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_oil-tank-temperature",
+   "field": "16-r-stand-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|21,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_oil-tank-temperature",
+   "field": "intermill-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|22,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_oil-tank-temperature",
+   "field": "new-continuous-stand-1-2-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|23,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_oil-tank-temperature",
+   "field": "new-continuous-stand-3-4-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|24,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_oil-tank-temperature",
+   "field": "new-continuous-stand-5-6-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|25,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_oil-tank-temperature",
+   "field": "new-continuous-stand-7-8-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|26,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_oil-tank-temperature",
+   "field": "old-continuous-stand-1-2-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|27,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_oil-tank-temperature",
+   "field": "old-continuous-stand-3-4-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|28,8": {
+   "type": "lab",
+   "form": "tmt-mechanical_oil-tank-temperature",
+   "field": "old-continuous-stand-5-6-c",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|3,7": {
+   "type": "lab",
+   "form": "tmt-mechanical_20-inch-r-stand",
+   "field": "time",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|3,9": {
+   "type": "lab",
+   "form": "tmt-mechanical_20-inch-r-stand",
+   "field": "size-1-mm",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  }
+ },
+ "msp": {
+  "filters": [
+   "shift"
+  ],
+  "texts": [
+   {
+    "s": 0,
+    "r": 3,
+    "c": 1,
+    "text": "{shift}"
+   },
+   {
+    "s": 0,
+    "r": 3,
+    "c": 4,
+    "text": "{date}"
+   }
+  ]
+ }
+}
