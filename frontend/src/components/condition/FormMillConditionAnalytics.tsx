@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * LSM / RMS · Condition Analytics — the RMD screen's cards, wired only where the mill's sheet gives
+ * RMS · Condition Analytics (LSM until 12 Dec 2026 — it moved to its costing sheet, LsmConditionAnalytics) — the RMD screen's cards, wired only where the mill's sheet gives
  * a source (LSM.xlsx and R.M.S.xlsx, Condition Analytics; the user, 26 Oct 2026). NA everywhere else:
  *   Actual rate      "calculated": ERP production ÷ running hours from the Production Sheet form —
  *                    the Visualization running rate; opens its drill-down;

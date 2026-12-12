@@ -190,6 +190,88 @@ export type SavedHsmCosting = SavedCosting<HsmCostingKey>;
 export type HsmCostingSaveBody = CostingSaveBody<HsmCostingKey>;
 
 /**
+ * LSM costing — the plant's own conversion cost sheet ("EBIDITA & CONVERSION COST NOV LSM.xls", kept out of git; the
+ * user, 12 Dec 2026), replacing the CA inputs on LSM. The month's typed figures; production and the losses come from
+ * the ERP log sheet, power kWh from the Daily Power Consumption Record.
+ */
+export interface LsmCostingInputs {
+  /** ₹ per MT: the billet (production), and each loss. */
+  productionRate: number;
+  burningLossRate: number;
+  shortLengthRate: number;
+  endCutRate: number;
+  missRollRate: number;
+  frontEndCutRate: number;
+  /** ₹ per kWh. */
+  powerRate: number;
+  /** ₹ for the month. */
+  sparesRs: number;
+  rollRs: number;
+  salaryRs: number;
+  contractRs: number;
+  adminRs: number;
+  headOfficeRs: number;
+  logisticsRs: number;
+  auxPowerRs: number;
+  localAdminRs: number;
+  automobileRs: number;
+  /** ₹ per MT of production. */
+  salesCommissionPerMt: number;
+}
+export type LsmCostingKey = keyof LsmCostingInputs;
+export type SavedLsmCosting = SavedCosting<LsmCostingKey>;
+export type LsmCostingSaveBody = CostingSaveBody<LsmCostingKey>;
+/** A row of the LSM sheet: the same shape as HSM's (material = the billet and its losses). */
+export type LsmCostLine = HsmCostLine;
+
+export interface LsmCostingTotals {
+  productionMt: number | null;
+  /** Production + every loss: the sheet's Total Billet Consume. */
+  billetConsumedMt: number | null;
+  /** The billet and the losses, ₹ (the sheet's Total Billet Consume ₹). */
+  materialRs: number | null;
+  /** The losses alone, ₹ and ÷ production. */
+  lossRs: number | null;
+  lossPerMt: number | null;
+  powerKwh: number | null;
+  powerKwhPerMt: number | null;
+  powerRs: number | null;
+  powerPerMt: number | null;
+  /** Losses + power + every other row, ₹ and ÷ production: the sheet's Conversion Cost. */
+  conversionRs: number | null;
+  conversionPerMt: number | null;
+  /** The billet ₹ + conversion ₹, and ÷ production: the sheet's Total Expenses. */
+  totalRs: number | null;
+  totalPerMt: number | null;
+}
+
+export interface LsmCostingMonth {
+  month: string;
+  from: string;
+  to: string;
+  /** Days of the month in the period ÷ days of the month: the share of its lump sums that counts. */
+  share: number;
+  inputs: LsmCostingInputs | null;
+  /** Days of the period a power entry is due (up to yesterday), and those with one. */
+  days: number;
+  powerDays: number;
+  lines: LsmCostLine[];
+  totals: LsmCostingTotals;
+}
+
+export interface LsmCostingReport {
+  from: string;
+  to: string;
+  months: LsmCostingMonth[];
+  /** Months with no costing saved: the period's ₹ are then NA. */
+  missing: string[];
+  /** Months whose power form misses days (some or all): power counts the days filled. */
+  powerGaps: { month: string; days: number; powerDays: number }[];
+  lines: LsmCostLine[];
+  totals: LsmCostingTotals;
+}
+
+/**
  * RMD costing — the plant's own conversion cost sheet (the user, 7 Dec 2026; as the plant annotated it, 9 Dec 2026),
  * replacing the CA inputs on RMD: Online, Offline and Online + Offline columns. The month's typed figures — every rate
  * one figure for both rollings (the user, 9 Dec 2026).

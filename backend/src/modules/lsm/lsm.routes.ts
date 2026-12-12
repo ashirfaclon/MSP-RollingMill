@@ -9,6 +9,7 @@ import { searchParams } from '../../shared/request';
 import { parseGrain, parseRange } from '../hsm/params';
 import { lsmProduction, lsmProductionByDay } from './production.service';
 import { lsmPowerReport } from '../power/power.service';
+import { lsmCosting } from './costing.service';
 import { lsmStock } from './stock.service';
 import { lsmPlan, LSM_SHEET_FORM } from './plan.service';
 import { formRunningRate } from './running-rate.service';
@@ -36,6 +37,12 @@ export async function lsmRoutes(app: FastifyInstance) {
     const q = searchParams(req);
     const { from, to } = parseRange(q);
     return lsmProduction(loadEnv(), from, to, parseGrain(q));
+  });
+
+  /** Conversion cost — the plant's own costing sheet: ERP quantities × the month's typed rates (12 Dec 2026). */
+  app.get('/costing', { config: { errorCode: 'lsm_costing_failed' } }, async (req) => {
+    const { from, to } = parseRange(searchParams(req));
+    return lsmCosting(loadEnv(), from, to);
   });
 
   /** Production plan (the October 2026 plan spread to days and shifts) against ERP PRODUTION_MT. */

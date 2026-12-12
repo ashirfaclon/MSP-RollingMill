@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Edit costing — one month's typed figures of a mill's own conversion cost sheet (HSM, RMD; the user, 7 Dec 2026),
+ * Edit costing — one month's typed figures of a mill's own conversion cost sheet (HSM, RMD, LSM; the user, 7 / 12 Dec 2026),
  * saved by the dashboard to the logbook (POST /api/forms/<mill>/costing). Opens on the month as saved; a month not
  * saved yet opens on the month before's figures (rates rarely change), flagged to check. Every field needs a number.
  */
@@ -22,7 +22,7 @@ const prevMonth = (m: string) => {
 const r2 = (v: number) => String(Math.round(v * 100) / 100);
 
 export default function CostingInputs<K extends string>({ open, onClose, mill, fields, note }: {
-  open: boolean; onClose: () => void; mill: 'hsm' | 'rmd'; fields: CostingFieldGroup<K>[]; note: string;
+  open: boolean; onClose: () => void; mill: 'hsm' | 'rmd' | 'lsm'; fields: CostingFieldGroup<K>[]; note: string;
 }) {
   const keys = fields.flatMap((g) => g.items.map((i) => i.key));
   const base = `/api/forms/${mill}/costing`;

@@ -1303,8 +1303,8 @@ test('LSM asset health: as the LSM sheet — Drive Temp form for bearings and ge
   await expect(m.getByRole('region', { name: 'Data source' })).toContainText('Light Structure Mill → Electrical Logbook → Mill Load Log Sheet');
 });
 
+// LSM: the plant's costing sheet replaced the CA inputs (the user, 12 Dec 2026) — lsm-costing.e2e.spec.ts.
 for (const c of [
-  { mill: 'lsm', rate: '25.00' },   // 1–8 Oct: 2,106.12 MT ÷ 84.24 h (Production Sheet runs)
   { mill: 'rms', rate: '38.47' },   // 1–8 Oct: 4,114.29 MT ÷ 92.17 h
 ] as const) test(`${c.mill.toUpperCase()} condition analytics: actual rate = the Visualization running rate, specific energy from the power form; no mimic; the rest NA`, async ({ page }) => {
   await page.goto(`/${c.mill}/condition-analytics`);
@@ -1515,8 +1515,8 @@ for (const c of [
 });
 
 for (const c of [
-  // RMD: the plant's costing sheet replaced the CA inputs (the user, 7 Dec 2026) — rmd-costing.e2e.spec.ts.
-  { mill: 'lsm', n: 9 },
+  // RMD and LSM: the plant's costing sheet replaced the CA inputs (the user, 7 / 12 Dec 2026) — rmd- / lsm-costing.e2e.spec.ts.
+  { mill: 'rms', n: 9 },
   // HSM: the plant's costing sheet replaced the CA inputs (the user, 7 Dec 2026) — hsm-costing.e2e.spec.ts.
 ] as const) test(`${c.mill.toUpperCase()} condition analytics: CA inputs — the month's targets and costs, ${c.n} fields; Save needs every field`, async ({ page }) => {
   // The save is caught here: a test run writes nothing to the logbook.
@@ -1548,7 +1548,7 @@ for (const c of [
   expect(Object.values(posted!.values).sort((a, b) => a - b)).toEqual(Array.from({ length: c.n }, (_, i) => 10 + i));
 });
 
-test('LSM condition analytics: with the month\'s CA inputs saved, the costing cards and rows show the figures (the CA report caught here; RMD moved to its costing sheet, 7 Dec 2026)', async ({ page }) => {
+test('RMS condition analytics: with the month\'s CA inputs saved, the costing cards and rows show the figures (the CA report caught here; RMD and LSM moved to their costing sheets, 7 / 12 Dec 2026)', async ({ page }) => {
   const inputs = {
     benchmarkRateTph: 30, benchmarkKwhPerMt: 100, standardYieldPct: 96, tariffActual: 6, tariffStandard: 5,
     otherConversionActualRs: 310000, otherConversionStandard: 500, netMaterialPerMt: 40000, contributionPerMt: 1200,
@@ -1559,11 +1559,11 @@ test('LSM condition analytics: with the month\'s CA inputs saved, the costing ca
     variance: { tariffRs: 275000, energyRs: 125000, otherRs: -1150000, totalRs: -750000 },
     yieldLossRs: 1040000, marginRs: 600000, otherActualPerMt: 40,
   };
-  await page.route('**/api/ca/lsm?*', (route) => route.fulfill({ json: {
-    mill: 'lsm', from: '2026-10-01', to: '2026-10-10', missing: [], inputs, actual, kpis,
+  await page.route('**/api/ca/rms?*', (route) => route.fulfill({ json: {
+    mill: 'rms', from: '2026-10-01', to: '2026-10-10', missing: [], inputs, actual, kpis,
     months: [{ month: '2026-10', from: '2026-10-01', to: '2026-10-10', share: 10 / 31, inputs, actual, kpis }],
   } }));
-  await page.goto('/lsm/condition-analytics');
+  await page.goto('/rms/condition-analytics');
   const main = page.getByRole('main');
   const cards = main.getByRole('region', { name: 'Condition KPIs' });
   const value = (name: string) => cards.getByRole('button', { name, exact: true }).locator('.rm-card-value');

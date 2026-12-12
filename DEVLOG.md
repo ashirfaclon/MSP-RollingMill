@@ -1151,3 +1151,23 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   L2 S5–S6 did not run). Billet temperature not built: the corrected sheet has only current and RPM. A cleared live alert
   shows for the 6 h window only. Tests: alerts unit (+5), settings unit updated, rmd-live-alerts e2e; alerts e2e passes
   except the known escalation one. Not committed.
+- **12 Dec 2026** — **LSM conversion cost panel, as HSM and RMD** (the user: "build the lsm conversion cost panel like rmd and
+  hsm"; agreed: 1 replace LSM's CA costing, 2 fill November from the plant's sheet). Sheet `EBIDITA & CONVERSION COST NOV
+  LSM.xls` (repo root, gitignored): its current column is November 2026 — ERP production and every loss matched it
+  exactly; its "F. End Cut" = the ERP's REJECT_MT. LSM Condition Analytics (`condition/LsmConditionAnalytics.tsx`, own
+  screen now; RMS keeps the CA screen): Actual rate · Specific energy · **Conversion cost · Power cost · Losses cost**
+  (₹/MT, one row), the sheet as a table (billet and losses, power, other costs, Conversion cost, Total expenses),
+  month-by-month drill-down, **Edit costing** (18 fields) → logbook tag `ca-inputs/lsm-costing`. Backend
+  `modules/lsm/costing.service.ts` (`GET /api/lsm/costing`), store `GET/POST /api/forms/lsm/costing` (LSM-only by the
+  access rule). Rows: billet + burning loss, short length, end cut, miss roll, F. end cut (ERP MT × typed ₹/MT); power =
+  Daily Power Consumption Record kWh × ₹/kWh; spares, roll, salary, contract, admin / corporate, H.O., logistic &
+  freight, aux power, local admin, automobile (typed ₹, by share of days); sales commission ₹/MT × production; every
+  ₹/MT ÷ production; Conversion cost = all but the billet (the sheet's Total Expenses − billet rate). Not shown: the
+  sheet's selling price / EBITDA / depreciation / interest (option 1 chosen). Checked locally (not in git): the sheet's
+  rates and quantities through the code reproduce every row, conversion and total expenses exactly. November saved
+  from the sheet (as asked); the dashboard's November is a little lower: the power form has 29 of 30 November days
+  (fewer kWh than the sheet) — flagged on the panel. Power gaps counted to yesterday; a multi-month period with an unsaved month
+  shows every ₹ NA, the power row too. Tests: unit lsm-costing (6, made-up figures); e2e lsm-costing (2: both widths ×
+  Today / Current Year; November against the API, Edit costing save caught); wiring: the old CA cases moved LSM → RMS;
+  the sidebar test now expects Reports (from this morning). Unrelated, not fixed: wiring "LSM management KPIs" (newer
+  ERP data, 96.52 vs 96.63). Not committed.
