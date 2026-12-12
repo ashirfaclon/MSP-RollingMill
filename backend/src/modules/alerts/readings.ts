@@ -10,12 +10,19 @@
  *        CCM Lolipop Sample: C, S, P, S + P
  *   LSM  Drive Temp: bearings, gearbox oil level and pressure; Mill Load Log Sheet: every pass's current
  *   RMS  Drive Temp: bearings, gearbox oil temperature and pressure
+ *   RMD  live (historian): each Mill Mimic machine's armature current and speed, a 1-minute mean over the last
+ *        LIVE_HOURS, minutes it ran in full only (a stopped drive reads a few amps and 0 rpm) — only the machines
+ *        with a limit set are read
  *   all  MID vibration: each machine's highest H / V / A at a visit
  *        Daily production (mass yield, running rate, specific energy): only read when a limit is set,
  *        per completed plant day, exactly as Condition Analytics works them out.
  */
 import type { Env } from '../../config/env';
-import { LIMIT_DEFAULTS, type LimitMill } from '../../config/limits';
+import { LIMIT_DEFAULTS, RMD_LIVE_MACHINES, liveCurrentId, liveRpmId, type LimitMill } from '../../config/limits';
+import { collect as influxRows, esc, fluxTime, queryApi } from '../../integrations/influx';
+import { historianConfigured } from '../../integrations/historian/client';
+import { RMD_STATIONS } from '../../integrations/historian/tags';
+import { MSG } from '../../shared/messages';
 import { hsmMillLoad } from '../hsm/mill-load.service';
 import { hsmBearingTemp } from '../hsm/bearing-temp.service';
 import { istDate } from '../hsm/production.service';
@@ -86,6 +93,13 @@ export const SOURCES: Record<LimitMill, { key: string; label: string; expectDays
 };
 const DAILY_SOURCE = { key: 'daily', label: 'ERP log sheet and the power form, per day', expectDays: 0 };
 export const DAILY_IDS = ['mass-yield', 'running-rate', 'specific-energy'];
+/** Live values are checked over this many hours, a reading a minute. */
+export const LIVE_HOURS = 6;
+/** A live value must stay past its limit this many minutes in a row before it raises (a billet's bite is a moment). */
+export const LIVE_SUSTAIN_MINUTES = 2;
+export const LIVE_IDS: string[] = RMD_LIVE_MACHINES.flatMap((m) => [liveCurrentId(m.key), liveRpmId(m.key)]);
+const LIVE_SOURCE = { key: 'live', label: 'Historian → Mill Mimic current and speed (live)', expectDays: 0 };
+const IST_MS = 330 * 60_000;
 
 export interface Collected { readings: Reading[]; sources: Source[]; today: string; from: string }
 
@@ -204,6 +218,46 @@ async function rms(env: Env, from: string, to: string): Promise<Part> {
   return { readings, sources: [source('rms', 'drive-temp', d.logbook.connection === 'up', d.logbook.message, d.lastDate)] };
 }
 
+/**
+ * RMD live: each machine with a current or speed limit set, a 1-minute mean of its running status, current and speed
+ * over the last LIVE_HOURS (the historian averages — light on Influx); a minute counts only when the machine ran all of
+ * it. Stamped in IST ("2026-12-12 14:05"), as the forms' readings.
+ */
+async function liveRmd(env: Env, ids: string[], nowMs: number): Promise<Part> {
+  const want = RMD_LIVE_MACHINES.map((m) => ({ m, s: RMD_STATIONS.find((x) => x.id === m.station), cur: ids.includes(liveCurrentId(m.key)), rpm: ids.includes(liveRpmId(m.key)) }))
+    .filter((w) => w.s && (w.cur || w.rpm));
+  if (!want.length) return { readings: [], sources: [] };
+  if (!historianConfigured(env)) return { readings: [], sources: [{ ...LIVE_SOURCE, ok: false, message: MSG.HISTORIAN_NOT_CONFIGURED, lastDate: null }] };
+  const pick = want.map(({ s }) => `(r.Unit == "${esc(s!.unitTag)}" and r.Group == "${esc(s!.group)}" and (r._field == "${esc(s!.field)}" or r._field == "${esc(s!.currentField)}" or r._field == "${esc(s!.speedField)}"))`).join(' or ');
+  const rows = await influxRows<{ Unit: string; Group: string; _field: string; _value: number | null; _time: string }>(
+    queryApi(env.influxUrl!, env.influxToken ?? `${env.influxUser}:${env.influxPassword ?? ''}`, env.influxOrg, 90_000), `
+from(bucket: "${esc(env.influxBucket!)}")
+  |> range(start: ${fluxTime(nowMs - LIVE_HOURS * 3_600_000)}, stop: ${fluxTime(nowMs)})
+  |> filter(fn: (r) => r._measurement == "TMT-RMD")
+  |> filter(fn: (r) => ${pick})
+  |> toFloat()
+  |> aggregateWindow(every: 1m, fn: mean, createEmpty: false, timeSrc: "_start")
+  |> keep(columns: ["Unit", "Group", "_field", "_value", "_time"])`);
+  const by = new Map<string, number>();
+  for (const r of rows) if (r._value !== null && Number.isFinite(Number(r._value))) by.set(`${r.Unit}|${r.Group}|${r._field}|${r._time}`, Number(r._value));
+  const minutes = [...new Set(rows.map((r) => r._time))].sort();
+  const readings: Reading[] = [];
+  for (const { m, s, cur, rpm } of want) {
+    const k = (f: string, t: string) => by.get(`${s!.unitTag}|${s!.group}|${f}|${t}`);
+    for (const t of minutes) {
+      const run = k(s!.field, t);
+      if (run === undefined || run < 0.999) continue;
+      const ist = new Date(Date.parse(t) + IST_MS).toISOString();
+      const base = { asset: m.name, point: '', day: ist.slice(0, 10), at: `${ist.slice(0, 10)} ${ist.slice(11, 16)}`, source: 'live' };
+      const a = k(s!.currentField, t), v = k(s!.speedField, t);
+      if (cur && a !== undefined) readings.push({ ...base, limitId: liveCurrentId(m.key), value: Math.round(a) });
+      if (rpm && v !== undefined) readings.push({ ...base, limitId: liveRpmId(m.key), value: Math.round(v) });
+    }
+  }
+  const last = minutes[minutes.length - 1];
+  return { readings, sources: [{ ...LIVE_SOURCE, ok: true, message: MSG.HISTORIAN_UP, lastDate: last ? istDate(Date.parse(last)) : null }] };
+}
+
 /** Daily figures for the last completed plant days, one reading per day and figure. */
 async function daily(env: Env, mill: LimitMill, yesterday: string, ids: string[]): Promise<Part> {
   const days = Array.from({ length: DAILY_DAYS }, (_, i) => addDays(yesterday, -(DAILY_DAYS - 1 - i)));
@@ -225,9 +279,9 @@ const failed = (mill: LimitMill, keys: string[], e: unknown): Part =>
 
 /**
  * Every reading of the mill over the last WINDOW_DAYS, oldest first, and its forms. `dailyIds`: the
- * daily figures with a limit set (none: they are not read at all).
+ * daily figures with a limit set (none: they are not read at all). `liveIds`: RMD's live limits set, the same.
  */
-export async function collect(env: Env, mill: LimitMill, dailyIds: string[], nowMs = Date.now()): Promise<Collected> {
+export async function collect(env: Env, mill: LimitMill, dailyIds: string[], nowMs = Date.now(), liveIds: string[] = []): Promise<Collected> {
   const today = istDate(nowMs);
   const from = addDays(today, -WINDOW_DAYS);
   const yesterday = istDate(nowMs - DAY_START_MIN[mill] * 60_000 - DAY_MS);
@@ -238,6 +292,9 @@ export async function collect(env: Env, mill: LimitMill, dailyIds: string[], now
     mid(env, mill, from, today).catch((e) => failed(mill, ['mid'], e)),
     dailyIds.length
       ? daily(env, mill, yesterday, dailyIds).catch((e): Part => ({ readings: [], sources: [{ ...DAILY_SOURCE, ok: false, message: fail(e), lastDate: null }] }))
+      : Promise.resolve<Part>({ readings: [], sources: [] }),
+    mill === 'rmd' && liveIds.length
+      ? liveRmd(env, liveIds, nowMs).catch((e): Part => ({ readings: [], sources: [{ ...LIVE_SOURCE, ok: false, message: `${MSG.HISTORIAN_UNREACHABLE}: ${fail(e)}`, lastDate: null }] }))
       : Promise.resolve<Part>({ readings: [], sources: [] }),
   ]);
   const readings = parts.flatMap((p) => p.readings)

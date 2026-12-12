@@ -31,7 +31,7 @@ import '@/components/asset/asset.css';
 import './settings.css';
 import { fixed } from '@/lib/num';
 
-const GROUPS: LimitSetting['group'][] = ['Temperatures', 'Oil', 'Motors', 'Vibration', 'Chemistry', 'Daily production'];
+const GROUPS: LimitSetting['group'][] = ['Temperatures', 'Oil', 'Motors', 'Armature current (live)', 'Motor speed (live)', 'Vibration', 'Chemistry', 'Daily production'];
 const NAME_KEY = 'rm-settings-name';
 const MILL_NAME: Record<SettingsMill, string> = { hsm: 'HSM', rmd: 'RMD', lsm: 'LSM', rms: 'RMS' };
 

@@ -256,3 +256,43 @@ describe('saving alert settings', () => {
     expect(added).toHaveLength(0);
   });
 });
+
+describe('RMD live current and speed (the plant sheet "Electrical Alerts RPM And Current", 12 Dec 2026)', () => {
+  const limits = limitsOf(empty, 'rmd');
+  const sec = alertSection(empty, 'rmd');
+  const live = (limitId: string, value: number, hhmm: string): Reading => ({ limitId, asset: 'Line 1 · S1', point: '', value, day: '2026-12-12', at: `2026-12-12 ${hhmm}`, source: 'live' });
+  const src: Source = { key: 'live', label: 'Historian → Mill Mimic current and speed (live)', ok: true, message: 'Plant historian connected', lastDate: '2026-12-12', expectDays: 0 };
+  const got = (readings: Reading[], sources: Source[] = [src]) => ({ readings, sources, today: '2026-12-12' });
+
+  test('every Mill Mimic machine has a current and a speed limit, the plant\'s values', () => {
+    const cur = limits.filter((l) => l.group === 'Armature current (live)');
+    const rpm = limits.filter((l) => l.group === 'Motor speed (live)');
+    expect(cur).toHaveLength(24);
+    expect(rpm).toHaveLength(24);
+    expect(cur.find((l) => l.id === 'live-current-l1-s1')).toMatchObject({ label: 'Line 1 · S1', unit: 'A', min: null, max: 736 });
+    expect(rpm.find((l) => l.id === 'live-rpm-l1-fs')).toMatchObject({ label: 'Line 1 · FS', unit: 'rpm', min: null, max: 360 });
+    expect(cur.find((l) => l.id === 'live-current-l2-cs')).toMatchObject({ max: 112 });
+  });
+
+  test('one minute past the limit does not raise — a billet\'s bite is a moment', () => {
+    expect(alarmsOf('rmd', got([live('live-current-l1-s1', 700, '14:04'), live('live-current-l1-s1', 800, '14:05'), live('live-current-l1-s1', 700, '14:06')]), limits, sec)).toEqual([]);
+  });
+
+  test('two minutes in a row past it raises, worded with the time', () => {
+    const a = alarmsOf('rmd', got([live('live-current-l1-s1', 700, '14:04'), live('live-current-l1-s1', 800, '14:05'), live('live-current-l1-s1', 812, '14:06')]), limits, sec);
+    expect(a).toEqual([expect.objectContaining({
+      key: 'rmd|limit:live-current-l1-s1|Line 1 · S1|', label: 'Armature current (live)', severity: 'warning', active: true, value: 812, readings: 2,
+      message: 'Line 1 · S1: armature current 812 A, above the max of 736 A (since 12 Dec 14:05)',
+    })]);
+  });
+
+  test('back inside: cleared at its minute; speed worded as speed', () => {
+    const a = alarmsOf('rmd', got([live('live-rpm-l1-s1', 1600, '09:00'), live('live-rpm-l1-s1', 1610, '09:01'), live('live-rpm-l1-s1', 1200, '09:02')]), limits, sec);
+    expect(a).toEqual([expect.objectContaining({ active: false, message: 'Line 1 · S1: speed back inside at 12 Dec 09:02 (worst 1610 rpm)' })]);
+  });
+
+  test('the historian down: a data row, no process alarm', () => {
+    const a = alarmsOf('rmd', got([], [{ ...src, ok: false, message: 'Plant historian unreachable' }]), limits, sec);
+    expect(a).toEqual([expect.objectContaining({ kind: 'source', severity: 'data', message: 'Historian → Mill Mimic current and speed (live) can\'t be read: Plant historian unreachable' })]);
+  });
+});

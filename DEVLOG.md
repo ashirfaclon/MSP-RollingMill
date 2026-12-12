@@ -1137,3 +1137,17 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   (Production, Yield) and the motor current drawer: a text bar instead of "Loading…". Shared CSS in theme.css
   (`.skel-table`, `.load-bar`). Test: loaders e2e (server slowed on purpose; screenshots) passes; reports, alerts, auth
   e2e pass except 2 already in KNOWN_FAILURES. Not committed.
+- **12 Dec 2026** — **RMD live current and speed alerts** (the plant: alerts on the Mill Mimic's live Load and RPM; limits
+  they can set; the user: "build the rmd alerts with defaults"). The first sheet sent (Alerts Rolling Mill Division.xlsx)
+  was wrong; built from "Electrical Alerts RPM And Current.xlsx" (repo root, gitignored): the 24 Mill Mimic machines,
+  each an armature current max (A) and a speed max (rpm), "above" only. `config/limits.ts`: `RMD_LIVE_MACHINES` →
+  48 limits in two new groups, "Armature current (live)" / "Motor speed (live)" (approval plant, editable in Settings →
+  Limits). `alerts/readings.ts`: `liveRmd` reads, for machines with a limit set only, a 1-minute mean of running status,
+  current and speed over the last 6 h (LIVE_HOURS) in one Flux query (~0.4 s), minutes run in full only (a stopped drive
+  reads a few A / 0 rpm); stamped IST. Alerts: shipped 2 readings (= minutes) in a row (LIVE_SUSTAIN_MINUTES — a billet's
+  bite is a moment), editable per rule; message "Line 1 · S1: armature current 812 A, above the max of 736 A (since 12 Dec
+  14:05)"; rules named "Line 1 · S1 — armature current / — speed"; historian down = a data row (source:live). Checked
+  against 2 days of real data: highest 1-min means ~345 A / under every rpm max — no alert in normal running (L1 S5–S8,
+  L2 S5–S6 did not run). Billet temperature not built: the corrected sheet has only current and RPM. A cleared live alert
+  shows for the 6 h window only. Tests: alerts unit (+5), settings unit updated, rmd-live-alerts e2e; alerts e2e passes
+  except the known escalation one. Not committed.

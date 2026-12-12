@@ -48,9 +48,12 @@ describe('the shipped defaults', () => {
   });
   test('RMD keeps the plant\'s own limits; the rest are placeholders or empty', () => {
     const rmd = limitsOf(empty, 'rmd');
-    expect(rmd.filter((l) => l.source === 'plant').map((l) => [l.id, l.min, l.max])).toEqual([
+    // Plus each Mill Mimic machine's live current and speed max (the plant's sheet, 12 Dec 2026).
+    const plant = rmd.filter((l) => l.source === 'plant');
+    expect(plant.filter((l) => !l.id.startsWith('live-')).map((l) => [l.id, l.min, l.max])).toEqual([
       ['bearing-temp', 45, 65], ['flywheel-temp', 45, 80], ['oil-tank-temp', 45, 65],
     ]);
+    expect(plant.filter((l) => l.id.startsWith('live-'))).toHaveLength(48);
     expect(limitsOf(empty, 'lsm').find((l) => l.id === 'motor-current')).toMatchObject({ source: 'none', min: null, max: null });
     for (const mill of LIMIT_MILLS) expect(limitsOf(empty, mill).find((l) => l.id === 'vibration')).toMatchObject({ max: 4.5, source: 'placeholder' });
   });

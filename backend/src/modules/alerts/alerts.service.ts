@@ -22,7 +22,7 @@ import { alertSection, appliesTo, applyLayer, checkAlertPatch, resolveDefaults, 
 import { crossings } from './engine';
 import { checkEscalation } from './escalation';
 import { senderStatus } from './sender/status';
-import { collect, DAILY_IDS, SOURCES, WINDOW_DAYS, type Collected, type Reading, type Source } from './readings';
+import { collect, DAILY_IDS, LIVE_IDS, LIVE_SUSTAIN_MINUTES, SOURCES, WINDOW_DAYS, type Collected, type Reading, type Source } from './readings';
 
 /** A cleared crossing stays on the page this many days. */
 export const RECENT_DAYS = 7;
@@ -43,9 +43,15 @@ const where = (asset: string, point: string) => (point ? `${asset} · ${point}` 
 
 interface RuleDef { ruleId: string; kind: AlertKind; label: string; source: string; limit: LimitSetting | null; shipped: Partial<AlertControls> }
 
+/** A live limit (RMD's Mill Mimic current / speed): a reading a minute, so LIVE_SUSTAIN_MINUTES in a row by default. */
+const isLive = (id: string) => LIVE_IDS.includes(id);
+const shippedOf = (id: string): Partial<AlertControls> => (isLive(id) ? { onDelayReadings: LIVE_SUSTAIN_MINUTES } : {});
+/** Its name in the Alerts tab: a live limit says which machine and what (both are named after the machine). */
+const ruleLabel = (l: LimitSetting) => (isLive(l.id) ? `${l.label} — ${l.group === 'Armature current (live)' ? 'armature current' : 'speed'}` : l.label);
+
 function ruleDefs(mill: LimitMill, limits: LimitSetting[]): RuleDef[] {
   return [
-    ...limits.map((l): RuleDef => ({ ruleId: `limit:${l.id}`, kind: 'limit', label: l.label, source: l.reading, limit: l, shipped: {} })),
+    ...limits.map((l): RuleDef => ({ ruleId: `limit:${l.id}`, kind: 'limit', label: ruleLabel(l), source: l.reading, limit: l, shipped: shippedOf(l.id) })),
     ...SOURCES[mill].map((s): RuleDef => ({ ruleId: `stale:${s.key}`, kind: 'stale', label: `${s.label} not filled`, source: s.label, limit: null, shipped: { staleDays: s.expectDays } })),
     { ruleId: 'entry:slip', kind: 'entry', label: 'Readings that look like a typing slip', source: 'Every form above', limit: null, shipped: {} },
   ];
@@ -99,7 +105,9 @@ export function alarmsOf(mill: LimitMill, got: Pick<Collected, 'readings' | 'sou
     const l = byId.get(rs[0].limitId);
     if (!hasLimit(l ?? null)) continue;
     const ruleId = `limit:${l!.id}`;
-    const c = ctlOf(ruleId);
+    // A live value, a reading a minute: shipped to raise after LIVE_SUSTAIN_MINUTES in a row (the Alerts tab can change it).
+    const live = isLive(l!.id);
+    const c = ctlOf(ruleId, shippedOf(l!.id));
     const xs = crossings(rs, l!, c);
     const x = xs[xs.length - 1];
     if (!x || (!x.active && daysBetween(x.clearedDay!, today) > RECENT_DAYS)) continue;
@@ -108,12 +116,15 @@ export function alarmsOf(mill: LimitMill, got: Pick<Collected, 'readings' | 'sou
       : l!.min !== null && x.value < l!.min ? `below the min of ${withUnit(l!.min, l!.unit)}`
         : 'back near the limit';
     const key = `${mill}|${ruleId}|${asset}|${point}`;
+    // Live: "Line 1 · S1: armature current 812 A, above the max of 736 A (since 12 Dec 14:05)".
+    const what = live ? (l!.group === 'Armature current (live)' ? 'armature current' : 'speed') : l!.label.toLowerCase();
+    const at = (day: string, stamp: string) => (live && stamp.length > 10 ? `${dm(day)} ${stamp.slice(11, 16)}` : dm(day));
     out.push(finish({
       key, episode: `${key}|${x.since}`, ruleId, kind: 'limit', severity: x.severity,
-      label: l!.label, asset, point,
+      label: live ? `${what[0].toUpperCase()}${what.slice(1)} (live)` : l!.label, asset, point,
       message: x.active
-        ? `${where(asset, point)}: ${l!.label.toLowerCase()} ${withUnit(x.value, l!.unit)}, ${side} (since ${dm(x.sinceDay)})`
-        : `${where(asset, point)}: ${l!.label.toLowerCase()} back inside on ${dm(x.clearedDay!)} (worst ${withUnit(x.worst, l!.unit)})`,
+        ? `${where(asset, point)}: ${what} ${withUnit(x.value, l!.unit)}, ${side} (since ${at(x.sinceDay, x.since)})`
+        : `${where(asset, point)}: ${what} back inside ${live ? 'at' : 'on'} ${at(x.clearedDay!, x.clearedAt!)} (worst ${withUnit(x.worst, l!.unit)})`,
       value: x.value, worst: x.worst, unit: l!.unit, limit: { min: l!.min, max: l!.max }, limitId: l!.id,
       since: x.since, lastAt: x.lastAt, readings: x.readings, active: x.active, clearedAt: x.clearedAt,
       occurrences: xs.length, source: l!.reading,
@@ -169,13 +180,16 @@ function sourceAlarm(mill: LimitMill, s: Source, today: string, ctlOf: (id: stri
 
 /** The daily figures with a limit set — the only ones worth reading. */
 const dailyWithLimit = (limits: LimitSetting[]) => DAILY_IDS.filter((id) => hasLimit(limits.find((l) => l.id === id) ?? null));
+/** RMD's live limits set — only those machines are read from the historian. */
+const liveWithLimit = (limits: LimitSetting[]) => LIVE_IDS.filter((id) => hasLimit(limits.find((l) => l.id === id) ?? null));
 
 export async function millAlerts(env: Env, mill: LimitMill, nowMs = Date.now()): Promise<AlertsReport> {
   const doc = await loadSettings(env);
   const limits = limitsOf(doc, mill);
   const sec = alertSection(doc, mill);
   const daily = dailyWithLimit(limits);
-  const got = await sharedFresh(`alerts:${mill}:${daily.join(',')}`, READ_FRESH_MS, () => collect(env, mill, daily, nowMs), nowMs);
+  const live = mill === 'rmd' ? liveWithLimit(limits) : [];
+  const got = await sharedFresh(`alerts:${mill}:${daily.join(',')}:${live.join(',')}`, READ_FRESH_MS, () => collect(env, mill, daily, nowMs, live), nowMs);
   const alarms = alarmsOf(mill, got, limits, sec);
   const rules = ruleDefs(mill, limits).map((d) => ruleInfo(d, sec));
   const def = resolveDefaults(sec);

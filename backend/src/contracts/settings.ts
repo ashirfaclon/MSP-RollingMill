@@ -5,7 +5,7 @@ export type LimitSource = 'plant' | 'placeholder' | 'edited' | 'none';
 
 export interface LimitSetting {
   id: string;
-  group: 'Temperatures' | 'Oil' | 'Motors' | 'Vibration' | 'Chemistry' | 'Daily production';
+  group: 'Temperatures' | 'Oil' | 'Motors' | 'Armature current (live)' | 'Motor speed (live)' | 'Vibration' | 'Chemistry' | 'Daily production';
   label: string;
   unit: string;
   /** Where the reading it judges comes from. */

@@ -16,8 +16,8 @@
 export type LimitMill = 'hsm' | 'rmd' | 'lsm' | 'rms';
 export const LIMIT_MILLS: LimitMill[] = ['hsm', 'rmd', 'lsm', 'rms'];
 
-export type LimitGroup = 'Temperatures' | 'Oil' | 'Motors' | 'Vibration' | 'Chemistry' | 'Daily production';
-export const LIMIT_GROUPS: LimitGroup[] = ['Temperatures', 'Oil', 'Motors', 'Vibration', 'Chemistry', 'Daily production'];
+export type LimitGroup = 'Temperatures' | 'Oil' | 'Motors' | 'Armature current (live)' | 'Motor speed (live)' | 'Vibration' | 'Chemistry' | 'Daily production';
+export const LIMIT_GROUPS: LimitGroup[] = ['Temperatures', 'Oil', 'Motors', 'Armature current (live)', 'Motor speed (live)', 'Vibration', 'Chemistry', 'Daily production'];
 
 export type LimitApproval = 'plant' | 'placeholder' | 'none';
 
@@ -54,6 +54,51 @@ const DAILY = (rate: string): LimitDef[] => [
     basis: 'No standard fits one mill — the plant sets it. (The CA inputs\' benchmark rate is a target, not an alert limit.)', range: [1, 500], dp: 1 },
   { id: 'specific-energy', group: 'Daily production', label: 'Specific energy', unit: 'kWh/MT', reading: 'Power form ÷ ERP production, per day', min: null, max: null, approval: 'none',
     basis: 'No standard fits one mill — the plant sets it. (The CA inputs\' benchmark is a target, not an alert limit.)', range: [1, 1000], dp: 1 },
+];
+
+/**
+ * RMD's Mill Mimic machines, each with its own armature current and speed limit — the plant's sheet "Electrical Alerts
+ * RPM And Current" (12 Dec 2026, "sample values for trial"; above only). `station`: the machine's id in the historian
+ * tags (integrations/historian/tags.ts, RMD_STATIONS), whose current and speed feedback the Mill Mimic shows.
+ */
+export const RMD_LIVE_MACHINES = [
+  { key: 'l1-s1', station: 'L1_S1', name: 'Line 1 · S1', currentA: 736, rpm: 1500 },
+  { key: 'l1-s2', station: 'L1_S2', name: 'Line 1 · S2', currentA: 736, rpm: 1500 },
+  { key: 'l1-s3', station: 'L1_S3', name: 'Line 1 · S3', currentA: 733, rpm: 1500 },
+  { key: 'l1-s4', station: 'L1_S4', name: 'Line 1 · S4', currentA: 733, rpm: 2000 },
+  { key: 'l1-s5', station: 'L1_S5', name: 'Line 1 · S5', currentA: 733, rpm: 2000 },
+  { key: 'l1-s6', station: 'L1_S6', name: 'Line 1 · S6', currentA: 733, rpm: 2000 },
+  { key: 'l1-s7', station: 'L1_S7', name: 'Line 1 · S7', currentA: 550, rpm: 2000 },
+  { key: 'l1-s8', station: 'L1_S8', name: 'Line 1 · S8', currentA: 523, rpm: 1500 },
+  { key: 'l1-pr1', station: 'L1_PRI', name: 'Line 1 · PR1', currentA: 114, rpm: 1500 },
+  { key: 'l1-pr2', station: 'L1_PR2', name: 'Line 1 · PR2', currentA: 114, rpm: 2000 },
+  { key: 'l1-fs', station: 'L1_FS', name: 'Line 1 · FS', currentA: 479, rpm: 360 },
+  { key: 'l1-tb1', station: 'L1_TB1', name: 'Line 1 · TB1', currentA: 220, rpm: 1350 },
+  { key: 'l1-tb2', station: 'L1_TB2', name: 'Line 1 · TB2', currentA: 220, rpm: 1350 },
+  { key: 'l2-s1', station: 'L2_S1', name: 'Line 2 · S1', currentA: 532, rpm: 1500 },
+  { key: 'l2-s2', station: 'L2_S2', name: 'Line 2 · S2', currentA: 532, rpm: 1500 },
+  { key: 'l2-s3', station: 'L2_S3', name: 'Line 2 · S3', currentA: 532, rpm: 1500 },
+  { key: 'l2-s4', station: 'L2_S4', name: 'Line 2 · S4', currentA: 550, rpm: 2000 },
+  { key: 'l2-s5', station: 'L2_S5', name: 'Line 2 · S5', currentA: 523, rpm: 1500 },
+  { key: 'l2-s6', station: 'L2_S6', name: 'Line 2 · S6', currentA: 553, rpm: 1500 },
+  { key: 'l2-pr1', station: 'L2_Pinch_Roll_Pre_On_Off', name: 'Line 2 · PR1', currentA: 202, rpm: 2000 },
+  { key: 'l2-pr2', station: 'L2_Pinch_Roll_Post_On_Off', name: 'Line 2 · PR2', currentA: 202, rpm: 2000 },
+  { key: 'l2-cs', station: 'L2_CS_On_Off', name: 'Line 2 · CS', currentA: 112, rpm: 1250 },
+  { key: 'l2-tb1', station: 'L2_Tail_Breaker_01_On_Off', name: 'Line 2 · TB1', currentA: 202, rpm: 2000 },
+  { key: 'l2-tb2', station: 'L2_Tail_Breaker_02_On_Off', name: 'Line 2 · TB2', currentA: 202, rpm: 2000 },
+] as const;
+export const liveCurrentId = (key: string) => `live-current-${key}`;
+export const liveRpmId = (key: string) => `live-rpm-${key}`;
+const LIVE_BASIS = 'The plant\'s sheet "Electrical Alerts RPM And Current", 12 Dec 2026 (sent as values for trial). Readings while the machine runs, a 1-minute mean; normal running reads well below.';
+const RMD_LIVE: LimitDef[] = [
+  ...RMD_LIVE_MACHINES.map((m): LimitDef => ({
+    id: liveCurrentId(m.key), group: 'Armature current (live)', label: m.name, unit: 'A', reading: 'Historian → armature current feedback, live (the Mill Mimic\'s Load)',
+    min: null, max: m.currentA, approval: 'plant', basis: LIVE_BASIS, range: [1, 5000], dp: 0,
+  })),
+  ...RMD_LIVE_MACHINES.map((m): LimitDef => ({
+    id: liveRpmId(m.key), group: 'Motor speed (live)', label: m.name, unit: 'rpm', reading: 'Historian → speed feedback, live (the Mill Mimic\'s RPM)',
+    min: null, max: m.rpm, approval: 'plant', basis: LIVE_BASIS, range: [1, 5000], dp: 0,
+  })),
 ];
 
 export const LIMIT_DEFAULTS: Record<LimitMill, readonly LimitDef[]> = {
@@ -94,6 +139,7 @@ export const LIMIT_DEFAULTS: Record<LimitMill, readonly LimitDef[]> = {
     { id: 'chem-sp', group: 'Chemistry', label: 'Sulphur + phosphorus (S + P)', unit: '%', reading: 'SMS → CCM Lolipop Sample (RMD)', min: null, max: 0.075, approval: 'placeholder',
       basis: 'Standard placeholder: IS 1786, Fe 500D.', range: [0.001, 1], dp: 3 },
     ...DAILY('ERP delivery rate (DELIVERY_RATE_MTHRS), per day'),
+    ...RMD_LIVE,
   ],
   lsm: [
     { id: 'gearbox-bearing-temp', group: 'Temperatures', label: 'Reduction and pinion gearbox bearings', unit: '°C', reading: 'LSM Mechanical → Drive Temp',
