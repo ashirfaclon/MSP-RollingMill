@@ -989,3 +989,31 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   historian/tags.ts; twinFixtures to match) — runs now chain S8 → PR1 → PR2 → FS …, so in the crossover fixture PR1
   (not FS) is the finishing machine with nothing running into it. Tests: twin unit 12 / 12 (two updated to the new
   chain), backend unit 317 / 317, twin e2e 20 / 20, rmd-stock-miss-roll e2e passes.
+- **10 Dec 2026** — **Report Builder: studied Pellet's, plan written** (the user: "replicate Pellet's report builder";
+  answers: copy Pellet's screen as-is, all our data sources, no scheduling in v1, formats saved as files like Pellet).
+  Source: MSP Pellet dashboard, branch V3, commit 6270fe5 (read-only via `git show`). Plan for approval in
+  `docs/REPORT_BUILDER_PLAN.md`: copied screen never edited (our changes in our own bridge.js), our catalogue (Influx,
+  forms incl. text, ERP daily, dashboard KPIs through the dashboard's own services), each mill's day/shift times, and
+  additions the RMD formats need (text values, one-row-per-entry tables, filters, IFERROR/AVERAGE, safe CSV). The
+  plant's 9 RMD formats (`Report Builder Format.zip`, gitignored — real figures) checked against the logbook: VCB
+  power, water filter, tensile, quality report and conversion cost are ready; Delta-T and water filter miss a few
+  fields; motor temperature & current, critical equipment inspection and bearing temperature have no RMD form yet.
+  Nothing built.
+- **12 Dec 2026** — **RMD PM on time: 7 days to close a PM in the ERP** (the user: the ERP entry is made days after
+  the work, so by the due-date rule every PM looks late). RMD only (`PM_GRACE_DAYS` in pm.service; HSM, LSM, RMS keep
+  the strict rule). Due Mon 7 Dec: closed up to Mon 14 Dec = on time, from 15 Dec late; inside its 7 days a PM counts
+  once done (on time) and is **pending** (not counted) until then; not done after 7 days = late ("Not done"). ERP pull
+  adds `doneWithin7Days` per due date (`ACTION_VRDATE ≤ FROM_DATE + 7`); a file synced before it falls back to the
+  strict count until the next sync. Report: `pm.graceDays`, `pm.pending`, `months[].pending`; RMD drill-down gains a
+  Pending stat and column and the new formula line; the card says "n PM pending, still within 7 days" when nothing can
+  be judged yet. Real ERP (synced 12 Dec): Dec 1–12 4.7% → 99.73% (28 pending), Nov 1.2% → 24.73%, Sep–Oct 0% (not
+  done in the ERP). Tests: pm-grace unit 6 / 6, erp-sync-state 4 / 4 (its date moved past the window),
+  rmd-pm-grace e2e passes. Not committed. Report Builder on hold (plan in docs/REPORT_BUILDER_PLAN.md, the plant
+  told which RMD formats lack forms).
+- **12 Dec 2026** — **RMD Plant efficiency: one value** (the plant: "remove the Prime entry … only the value"). Card on
+  Online, Offline and Both: the Prime + SL efficiency alone, no "Prime + SL" / "Prime" pair (last-entry fallback too).
+  Drill-down: Prime efficiency series, stat and column and the Prime (MT) column removed; "Efficiency · Prime + SL" →
+  "Plant efficiency", "Prime + SL (MT)" → "Actual production (MT)", formula adds "Actual production = Prime + Short
+  length (MT)", FINISH_PRODUCT_PRIME_MT dropped from the source. Backend unchanged (`primeEfficiencyPct` still sent,
+  not shown). Mass yield keeps its two values (not asked). Tests: rmd-performance e2e (the two plant-efficiency tests,
+  every rolling, a day and a month) pass. Not committed.
