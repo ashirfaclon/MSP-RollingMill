@@ -8,7 +8,7 @@ import { loadEnv } from '../../config/env';
 import { HttpError } from '../../shared/http-error';
 import type { SessionClaims } from '../../plugins/auth';
 import { getCatalogue } from './catalogue';
-import { runValues, validRequest } from './engine';
+import { runRows, runValues, validRequest, validRows } from './engine';
 import { REPORT_MILLS, hhmm, isReportMill, shiftsOf, type ReportMill } from './mills';
 import { addRun, deleteTemplate, listRuns, listTemplates, saveTemplate } from './store';
 
@@ -51,6 +51,13 @@ export async function reportsRoutes(app: FastifyInstance) {
     const bad = list.findIndex((r) => !validRequest(r));
     if (bad >= 0) throw new HttpError(400, 'bad_request', `Request ${bad} is not a valid value request`);
     return runValues(loadEnv(), mill, list);
+  });
+
+  /** Every entry of a form (or several) in a window, one row each: the "one row per sample" tables. */
+  app.post<{ Params: { mill: string }; Body: unknown }>('/:mill/rows', { config: { errorCode: 'rows_failed' } }, async (req) => {
+    const mill = millOf(req);
+    if (!validRows(req.body)) throw new HttpError(400, 'bad_rows', 'forms, fields, from and to are required');
+    return runRows(loadEnv(), mill, req.body);
   });
 
   app.get<{ Params: { mill: string } }>('/:mill/templates', { config: { errorCode: 'templates_failed' } }, async (req) => {

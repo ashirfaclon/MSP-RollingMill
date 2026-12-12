@@ -289,12 +289,15 @@ function dupLib(id) {
 }
 function delLib(id) {
   const t = S.lib.find(x => x.id === id);
-  modal(`<div class="mh"><h3>Delete template?</h3></div><div class="mb">“${esc(t.name)}” will be removed for everyone who can see it.</div><div class="mft"><span class="sp"></span><button class="btn" onclick="closeModal()">Cancel</button><button class="btn danger" onclick="brDelete('${id}')">Delete</button></div>`);
+  if (t.builtin) { toast('A ready-made format cannot be deleted. Edit and save it to make it yours, or duplicate it.'); return }
+  const isDefault = BR_DEFAULTS.some(d => d.id === id);
+  modal(`<div class="mh"><h3>${isDefault ? 'Restore the ready-made format?' : 'Delete template?'}</h3></div><div class="mb">${isDefault ? 'Your saved changes to “' + esc(t.name) + '” will be removed and the ready-made format comes back.' : '“' + esc(t.name) + '” will be removed for everyone who can see it.'}</div><div class="mft"><span class="sp"></span><button class="btn" onclick="closeModal()">Cancel</button><button class="btn danger" onclick="brDelete('${id}')">${isDefault ? 'Restore' : 'Delete'}</button></div>`);
 }
 function brDelete(id) {
   closeModal();
   brApi('/templates/' + encodeURIComponent(id), 'DELETE').then(() => {
-    S.lib = S.lib.filter(x => x.id !== id);
+    const d = BR_DEFAULTS.find(x => x.id === id);
+    S.lib = S.lib.filter(x => x.id !== id); if (d) S.lib.push(clone(d));
     if (S.tpl && S.tpl.id === id) { S.tpl = null; S.dirty = false }
     renderLibrary();
   }).catch(e => toast('⚠ Not deleted: ' + e.message));
@@ -307,18 +310,19 @@ function brPreview(id) { guardOpen(() => { openTemplate(S.lib.find(x => x.id ===
 function libGenerate(id) {
   const t = S.lib.find(x => x.id === id); if (!t) return;
   const today = defaultCtx(t).date, y = ymd(new Date(parseD(today).getTime() - DAY)), lm = ymd(new Date(parseD(today).getFullYear(), parseD(today).getMonth(), 0));
-  const shift = t.mode !== 'format' && needsShift(t);
+  const shift = t.mode !== 'format' && needsShift(t), filters = brFilters(t);
   modal(`<div class="mh"><h3>Generate report</h3><button class="btn ghost" onclick="closeModal()">✕</button></div><div class="mb">
     <div class="prec"><b>${esc(t.name)}</b><br>Filled with the plant data of the report date (plant day starts at ${esc(t.dayStart)}) and downloaded as Excel in this format.</div>
     <div class="tbtns"><button class="btn sm" onclick="$('#lgDate').value='${y}'">Yesterday</button><button class="btn sm" onclick="$('#lgDate').value='${today}'">Today (so far)</button><button class="btn sm" onclick="$('#lgDate').value='${lm}'">Last day of previous month</button></div>
     <div class="row2">${fldH('Report date', '<input type="date" id="lgDate" value="' + y + '" max="' + today + '">')}${shift ? fldH('Shift', '<select id="lgShift">' + t.shifts.map(x => `<option value="${esc(x.k)}">${esc(SHL(x.k))}</option>`).join('') + '</select>') : '<div></div>'}</div>
+    ${filters ? '<div class="row2">' + brFilterFields(t, 'lg', {}) + '</div>' : ''}
     <div id="lgMsg" class="fmsg inf hidden" style="font-family:inherit"></div>
   </div><div class="mft"><span class="sp"></span><button class="btn" onclick="closeModal()">Cancel</button><button class="btn" id="lgPrev" onclick="brLibRun('${id}',true)">▦ Preview</button><button class="btn pri" id="lgGo" onclick="brLibRun('${id}',false)">⬇ Download Excel</button></div>`);
 }
 const brSleep = ms => new Promise(r => setTimeout(r, ms));
 async function brLibRun(id, preview) {
   const t = S.lib.find(x => x.id === id), d = defaultCtx(t);
-  const ctx = { date: $('#lgDate').value || d.date, shift: $('#lgShift') ? $('#lgShift').value : d.shift, from: '', to: '' };
+  const ctx = { date: $('#lgDate').value || d.date, shift: $('#lgShift') ? $('#lgShift').value : d.shift, from: '', to: '', ...brFilterCtx('lg') };
   if (preview) { closeModal(); guardOpen(() => { openTemplate(clone(t)); runReport(ctx, 'Manual') }); return }
   const go = $('#lgGo'), msg = $('#lgMsg');
   go.disabled = $('#lgPrev').disabled = true; go.textContent = 'Reading plant data…';
@@ -360,7 +364,9 @@ renderLibrary = function () {
 
 async function brLoadLibrary() {
   const j = await brApi('/templates');
-  S.lib = j.templates || [];
+  const saved = j.templates || [], ids = new Set(saved.map(t => t.id));
+  // A shipped format the plant has edited and saved replaces the built-in one of the same id.
+  S.lib = [...saved, ...BR_DEFAULTS.filter(d => !ids.has(d.id)).map(clone)];
   S.runs = (j.runs || []).map(r => ({ ...r, by: r.by || '—', _sent: 1 }));
 }
 
@@ -373,6 +379,7 @@ async function brBoot() {
     const cfg = await brApi('/config');
     brApplyConfig(cfg);
     brApplyCatalogue(await brApi('/catalogue'));
+    BR_DEFAULTS = await brMillDefaults();
     await brLoadLibrary();
     S.cat.asset = S.pick.asset = brLine();
     setView('library');
@@ -568,5 +575,116 @@ fmtFmtVal = (function (orig) {
     return orig.apply(this, arguments);
   };
 })(fmtFmtVal);
+
+/* ---------- Excel functions the plant's sheets use that the screen's engine lacks ---------- */
+FNS.IFERROR = (a, c) => { let v; try { v = ev(a[0], c) } catch (e) { return a[1] ? ev(a[1], c) : null } return v == null || (typeof v === 'number' && !isFinite(v)) || (typeof v === 'string' && /^#/.test(v)) ? (a[1] ? ev(a[1], c) : null) : v };
+FNS.AVERAGE = FNS.AVG;
+
+/* ---------- ready-made formats of the mill (defaults/<mill>/: a blank copy of the plant's sheet + which cell reads what) ----------
+   Made by docs/report-builder-rmd-formats.py from the plant's own formats; none of the plant's figures is in them. */
+async function brMillDefaults() {
+  const out = [];
+  let ids = [];
+  try { const r = await fetch('defaults/index.json?v=' + (window.BR_V || '')); if (r.ok) ids = (await r.json())[BR_MILL] || [] } catch (e) { return out }
+  for (const id of ids) {
+    try {
+      const spec = await (await fetch('defaults/' + BR_MILL + '/' + id + '.json?v=' + (window.BR_V || ''))).json();
+      const buf = await (await fetch('defaults/' + BR_MILL + '/' + spec.file + '?v=' + (window.BR_V || ''))).arrayBuffer();
+      const t = makeFormatTemplate(spec.name, await xlsxReadFull(buf), b64FromBuf(buf), spec.file);
+      // The links are the spec's, cell by cell: nothing guessed by auto-detection.
+      t.blocks = []; t.specials = []; t.cellBinds = spec.cellBinds || {}; t.msp = spec.msp || {};
+      // The sheet is drawn down to its last used row: a list's rows below the format's own must be part of it.
+      for (const L of t.msp.lists || []) { const sh = t.sheets[L.s]; sh.maxR = Math.max(sh.maxR, L.r1 + L.rows - 1); sh.maxC = Math.max(sh.maxC, ...L.cols.map(c => c.c)) }
+      Object.assign(t, { id: spec.id, builtin: true, version: 1, owner: 'Ready-made format', updatedAt: Date.UTC(2026, 11, 12), scope: brLine(), asset: SCOPES[brLine()], category: spec.category, description: spec.description, visibility: 'shared' });
+      out.push(t);
+    } catch (e) { console.warn('ready-made format ' + id + ' not loaded:', e) }
+  }
+  return out;
+}
+
+/* ---------- the report's own filters: shift and size, for a report that lists samples ---------- */
+const BR_SIZES = ['8', '10', '12', '16', '20', '25', '32'];
+const brFilters = t => !!(t && t.msp && t.msp.filters && t.msp.filters.length);
+function brFilterFields(t, p, ctx) {
+  const f = t.msp.filters, h = [];
+  if (f.includes('shift')) h.push(fldH('Shift', `<select id="${p}FShift"><option value="">Day + Night</option>${t.shifts.map(x => `<option value="${esc(x.k)}" ${x.k === ctx.fShift ? 'selected' : ''}>${esc(SHL(x.k))}</option>`).join('')}</select>`));
+  if (f.includes('size')) h.push(fldH('Size', `<select id="${p}FSize"><option value="">All sizes</option>${BR_SIZES.map(x => `<option value="${x}" ${x === ctx.fSize ? 'selected' : ''}>${x} mm</option>`).join('')}</select>`));
+  return h.join('');
+}
+const brFilterCtx = p => ({ fShift: $('#' + p + 'FShift') ? $('#' + p + 'FShift').value : '', fSize: $('#' + p + 'FSize') ? $('#' + p + 'FSize').value : '' });
+// Generate in the Builder: the same two choices.
+const brOpenGenerate = openGenerate;
+openGenerate = function () {
+  brOpenGenerate.apply(this, arguments);
+  const t = S.tpl; if (!brFilters(t)) return;
+  const row = $('#mbox .mb .row2'); if (row) row.insertAdjacentHTML('afterend', '<div class="row2">' + brFilterFields(t, 'g', S.ctx || {}) + '</div>');
+};
+const brDoGenerate = doGenerate;
+doGenerate = function () {
+  if (!brFilters(S.tpl)) return brDoGenerate.apply(this, arguments);
+  const f = brFilterCtx('g'), keep = runReport;
+  runReport = function (ctx, how) { runReport = keep; return keep(Object.assign(ctx, f), how) };
+  try { return brDoGenerate.apply(this, arguments) } finally { runReport = keep }
+};
+
+/* ---------- windows of the report date ---------- */
+function brDayWindow(tpl, ctx) { const D = parseD(ctx.date); return { from: atHM(D, tpl.dayStart), to: atHM(D, tpl.dayStart, 1) } }
+const BR_MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const brDmy = d => (d ? d.slice(8, 10) + '-' + d.slice(5, 7) + '-' + d.slice(0, 4) : '');
+
+/** A header text with the report's date, month, size, shift, or a source's value over the month to date. */
+function brText(tpl, ctx, text) {
+  const D = parseD(ctx.date), mon = BR_MON[D.getMonth()];
+  const mtd = { from: atHM(new Date(D.getFullYear(), D.getMonth(), 1), tpl.dayStart), to: atHM(D, tpl.dayStart, 1) };
+  return text
+    .replace(/\{date\}/g, brDmy(ctx.date))
+    .replace(/\{month\}/g, mon.slice(0, 3) + "'" + String(D.getFullYear()).slice(2))
+    .replace(/\{MONTH\}/g, mon.toUpperCase() + '-' + D.getFullYear())
+    .replace(/\{size\}/g, ctx.fSize ? ctx.fSize + ' mm' : 'All sizes')
+    .replace(/\{shift\}/g, ctx.fShift ? SHL(ctx.fShift) : 'Day + Night')
+    .replace(/\{v:([^|}]+)\|?(\d*)\}/g, (m, id, dec) => { const v = CAT[id] ? fetchAgg(id, 'avg', mtd.from, mtd.to, tpl.scope) : null; return isNum(v) ? v.toFixed(dec === '' ? 2 : +dec) : '…' });
+}
+
+/* ---------- one row per entry: every sample the plant dated on the report date (and marked the picked shift), in time order ----------
+   By the entry's own date and shift, as the plant reads its sheet: the QC lab's shifts run 08:00–20:00, an hour off the mill's. */
+const BR_ROWS = new Map(), BR_ROWS_PEND = new Set();
+const brClearValues = FCACHE.clear;
+FCACHE.clear = () => { brClearValues(); BR_ROWS.clear() };
+function brRows(req) {
+  const key = JSON.stringify(req);
+  if (BR_ROWS.has(key)) return BR_ROWS.get(key);
+  if (!BR_ROWS_PEND.has(key)) {
+    BR_ROWS_PEND.add(key); brInflight++; brBusy();
+    brApi('/rows', 'POST', req).then(j => {
+      BR_ROWS.set(key, j.rows || []);
+      (j.warnings || []).filter(w => !BR_WARN.has(w)).slice(0, 2).forEach(w => { BR_WARN.add(w); toast('⚠ ' + w) });
+    }).catch(e => { BR_ROWS.set(key, []); toast('⚠ Entries could not be read: ' + e.message) })
+      .finally(() => { BR_ROWS_PEND.delete(key); brInflight--; brBusy(); brRerender() });
+  }
+  return null;
+}
+
+const brFmtComputeMsp = fmtCompute;
+fmtCompute = function (tpl, ctx) {
+  const out = brFmtComputeMsp(tpl, ctx), m = tpl.msp;
+  if (!m || !ctx || !ctx.date) return out;
+  for (const x of m.texts || []) if (out[x.s]) out[x.s].set(x.r + ',' + x.c, brText(tpl, ctx, x.text));
+  const D = parseD(ctx.date), dim = new Date(D.getFullYear(), D.getMonth() + 1, 0).getDate();
+  for (const x of m.dayDates || []) for (let N = 1; N <= 31; N++) out[x.s].set((x.r1 + N - 1) + ',' + x.c, N <= dim ? brDmy(ymd(new Date(D.getFullYear(), D.getMonth(), N))) : '');
+  for (const L of m.lists || []) {
+    const w = brDayWindow(tpl, ctx);
+    if (w.from >= NOW) continue;
+    const fields = [...new Set(L.cols.filter(c => c.field).map(c => c.field))];
+    const rows = brRows({ forms: L.forms, fields, from: w.from, to: w.to, date: ctx.date, shift: ctx.fShift || null, size: ctx.fSize || null, sizeField: L.sizeField || null });
+    if (!rows) continue;
+    rows.slice(0, L.rows).forEach((row, i) => {
+      for (const c of L.cols) {
+        const v = c.kind === 'sr' ? i + 1 : c.kind === 'date' ? brDmy(row.date) : row.v[c.field];
+        if (v != null && v !== '') out[L.s].set((L.r1 + i) + ',' + c.c, v);
+      }
+    });
+  }
+  return out;
+};
 
 brBoot();

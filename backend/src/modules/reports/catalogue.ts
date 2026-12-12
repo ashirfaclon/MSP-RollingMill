@@ -124,8 +124,11 @@ from(bucket: "${esc(env.influxBucket!)}")
 
 /* ------------------------------------------------------------------ logbook */
 
-/** Columns that time or place an entry: used by the engine, not linked to a cell. */
-const NOT_DATA = new Set(['date', 'time', 'shift', 'date-time', 'hour-slot', 'time-slot', 'browser-write-test', '__accessControl']);
+/**
+ * Bookkeeping the logbook adds, never a form column. Date, time and shift are listed like any text field: a report shows
+ * them (a sample's date of testing, the shift an inspection was done in); the engine also uses them to place an entry.
+ */
+const NOT_DATA = new Set(['browser-write-test', '__accessControl']);
 
 export function formFieldLabel(key: string): string {
   return key.split('-').filter(Boolean).map((w, i) => (i === 0 ? w.charAt(0).toUpperCase() + w.slice(1) : w)).join(' ');
@@ -268,8 +271,8 @@ async function build(env: Env, mill: ReportMill): Promise<Built> {
     for (const r of rep.rollings) {
       for (const field of kpiFields(totals)) {
         add({
-          id: `kpi.${M.line}.${rep.key}.${r}.${idSafe(field)}`, name: kpiLabel(field), src: 'kpi', asset: M.line,
-          grp: `Dashboard · ${rep.label}${rep.rollings.length > 1 ? ` · ${ROLLINGS[r]}` : ''}`, unit: kpiUnit(field), kind: 'gauge', dec: 2, alias: field,
+          id: `kpi.${M.line}.${rep.key}.${r}.${idSafe(field)}`, name: rep.fieldLabel?.(field) ?? kpiLabel(field), src: 'kpi', asset: M.line,
+          grp: `Dashboard · ${rep.label}${rep.rollings.length > 1 ? ` · ${ROLLINGS[r]}` : ''}`, unit: rep.fieldUnit?.(field) ?? kpiUnit(field), kind: 'gauge', dec: 2, alias: field,
         }, { src: 'kpi', report: rep.key, rolling: r, field });
       }
     }

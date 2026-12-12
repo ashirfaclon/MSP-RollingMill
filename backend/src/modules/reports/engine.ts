@@ -239,7 +239,10 @@ export function entryTime(mill: ReportMill, res: Record<string, unknown>, fallba
     const clock = parseClock(raw);
     if (clock) {
       const startH = REPORT_MILLS[mill].dayStartHour;
-      const t = Date.parse(`${date}T00:00:00Z`) - IST_MS + (clock.h * 60 + clock.m) * 60_000 + (clock.h + clock.m / 60 < startH ? DAY_MS : 0);
+      // Before the day start = the morning after (a night entry), unless the entry says it is a Day-shift one — the QC
+      // lab's Day shift is 08:00–20:00, an hour before the mill's day.
+      const early = clock.h + clock.m / 60 < startH && shiftOf(res.shift) !== 'Day';
+      const t = Date.parse(`${date}T00:00:00Z`) - IST_MS + (clock.h * 60 + clock.m) * 60_000 + (early ? DAY_MS : 0);
       return { t, grain: 'slot', fromMs: t, toMs: t + HOUR };
     }
   }
@@ -300,6 +303,64 @@ export function labAt(entries: LabEntry[], field: string, atMs: number): CellVal
   }
   if (slot.length) return slot.some((v) => typeof v === 'number') ? aggregateSamples(slot, 'avg') : slot[slot.length - 1];
   return cover ? cellOf(cover.res[field]) : null;
+}
+
+/* ------------------------------------------------------------------- entry rows */
+
+/**
+ * Every entry of one or more forms for a report date, one row each, in time order (plan §5 — the tensile and quality
+ * sheets list each sample). As the plant reads its sheet ("Date:- 07-12-2026, Shift:- Day"): the entries the plant
+ * dated that day and, if a shift is asked, marked that shift — not a clock window, since the QC lab's shifts run
+ * 08:00–20:00, an hour off the mill's. An entry with no date is taken by its time in [from, to). Optionally one size:
+ * the size field's number ("25 mm", "25MM", "25" are one size).
+ */
+export interface RowsRequest {
+  forms: string[]; fields: string[]; from: number; to: number;
+  date?: string | null; shift?: string | null; size?: string | null; sizeField?: string | null;
+}
+export interface EntryRow { form: string; t: number; date: string | null; v: Record<string, CellValue> }
+export const ROWS_CAP = 500;
+
+const sizeOf = (v: unknown): number | null => { const m = /\d+(?:\.\d+)?/.exec(String(v ?? '')); return m ? Number(m[0]) : null; };
+
+export function validRows(r: unknown): r is RowsRequest {
+  if (!r || typeof r !== 'object') return false;
+  const o = r as Record<string, unknown>;
+  const strs = (v: unknown, max: number) => Array.isArray(v) && v.length > 0 && v.length <= max && v.every((x) => typeof x === 'string' && x.length <= 120);
+  return strs(o.forms, 10) && strs(o.fields, 60) && okMs(o.from) && okMs(o.to) && (o.to as number) > (o.from as number)
+    && (o.to as number) - (o.from as number) <= MAX_SPAN_MS
+    && (o.size == null || (typeof o.size === 'string' && o.size.length <= 20)) && (o.sizeField == null || typeof o.sizeField === 'string')
+    && (o.date == null || (typeof o.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(o.date))) && (o.shift == null || o.shift === 'Day' || o.shift === 'Night');
+}
+
+export function pickRows(entries: { form: string; e: LabEntry }[], req: RowsRequest): EntryRow[] {
+  const want = req.size && req.sizeField ? sizeOf(req.size) : null;
+  const inReport = (e: LabEntry) => {
+    const d = formDate(e.res.date);
+    if (req.date && d) return d === req.date && (!req.shift || shiftOf(e.res.shift) === req.shift);
+    return e.t >= req.from && e.t < req.to;
+  };
+  return entries
+    .filter(({ e }) => inReport(e) && (want === null || sizeOf(e.res[req.sizeField!]) === want))
+    .sort((a, b) => a.e.t - b.e.t || a.e.created - b.e.created)
+    .slice(0, ROWS_CAP)
+    .map(({ form, e }) => ({ form, t: e.t, date: formDate(e.res.date), v: Object.fromEntries(req.fields.map((f) => [f, cellOf(e.res[f])])) }));
+}
+
+export async function runRows(env: Env, mill: ReportMill, req: RowsRequest, nowMs = Date.now()): Promise<{ rows: EntryRow[]; warnings: string[]; durationMs: number }> {
+  const t0 = Date.now();
+  const forms = new Map(Object.values((await getCatalogue(env, mill)).forms).map((f) => [f.key, f.slug]));
+  const warnings: string[] = [];
+  const all: { form: string; e: LabEntry }[] = [];
+  await Promise.all(req.forms.map(async (key) => {
+    const tag = forms.get(key) ?? key.replace('_', '/');
+    const r = await fetchFormEntries(tag, req.from - 2 * DAY_MS, env, nowMs);
+    if (!r.ok) { warnings.push(`Logbook: ${r.message}`); return; }
+    for (const e of timedEntries(mill, r.rows)) all.push({ form: key, e });
+  }));
+  const rows = pickRows(all, req);
+  if (rows.length === ROWS_CAP) warnings.push(`Only the first ${ROWS_CAP} entries are listed`);
+  return { rows, warnings, durationMs: Date.now() - t0 };
 }
 
 /* ------------------------------------------------------------------------ run */

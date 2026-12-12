@@ -130,7 +130,9 @@ describe('form fields: numbers and text', () => {
       { date: '2026-12-07', 'yield-strength-n-mm': 560, grade: 'FE-550D', remarks: 'ok', 'water-pressure-kg-cm': 6 },
       { date: '2026-12-08', 'yield-strength-n-mm': '575', grade: 'FE-500', remarks: 'Front' },
     ]);
-    expect(Object.keys(f).sort()).toEqual(['grade', 'remarks', 'water-pressure-kg-cm', 'yield-strength-n-mm']);
+    // Date, time and shift are listed too (a sample's date of testing, an inspection's shift), as text.
+    expect(Object.keys(f).sort()).toEqual(['date', 'grade', 'remarks', 'water-pressure-kg-cm', 'yield-strength-n-mm']);
+    expect(f.date).toMatchObject({ text: true });
     expect(f['yield-strength-n-mm']).toMatchObject({ u: 'N/mm²', d: 2 });
     expect(f.grade).toMatchObject({ text: true, u: '' });
     expect(formFieldUnit('hot-water-c')).toBe('°C');

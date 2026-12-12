@@ -1,0 +1,685 @@
+{
+ "id": "rmd_conversion_cost",
+ "file": "rmd_conversion_cost.xlsx",
+ "name": "Conversion Cost Sheet",
+ "category": "Production",
+ "description": "The month to date as the dashboard's RMD costing table: Online, Offline and both \u2014 losses, power, the month's costs and the conversion cost.",
+ "cellBinds": {
+  "0|4,2": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_billetMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|5,2": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_productionMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|7,2": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_missRoll_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|7,3": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_missRoll_pct",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|7,4": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_missRoll_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|8,2": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_endCut_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|8,3": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_endCut_pct",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|8,4": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_endCut_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|9,2": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_chipOff_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|9,3": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_chipOff_pct",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|9,4": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_chipOff_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|10,2": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_burningLoss_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|10,3": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_burningLoss_pct",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|10,4": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_burningLoss_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|11,2": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_shortLength_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|11,3": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_shortLength_pct",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|11,4": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_shortLength_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|12,2": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_power_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|12,4": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_power_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|13,2": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_roll_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|13,4": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_roll_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|14,2": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_store_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|14,4": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_store_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|15,2": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_branding_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|15,4": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_branding_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|16,2": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_salary_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|16,4": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_salary_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|17,2": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_contractor_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|17,4": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_contractor_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|18,2": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_loading_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|18,4": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_loading_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|22,4": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_salesCommission_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|23,4": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.online_conversionPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|4,5": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_billetMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|5,5": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_productionMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|7,5": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_missRoll_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|7,6": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_missRoll_pct",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|7,7": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_missRoll_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|8,5": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_endCut_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|8,6": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_endCut_pct",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|8,7": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_endCut_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|9,5": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_chipOff_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|9,6": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_chipOff_pct",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|9,7": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_chipOff_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|10,5": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_burningLoss_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|10,6": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_burningLoss_pct",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|10,7": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_burningLoss_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|11,5": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_shortLength_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|11,6": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_shortLength_pct",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|11,7": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_shortLength_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|12,5": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_power_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|12,7": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_power_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|13,5": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_roll_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|13,7": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_roll_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|14,5": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_store_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|14,7": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_store_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|15,5": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_branding_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|15,7": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_branding_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|17,5": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_contractor_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|17,7": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_contractor_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|18,5": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_loading_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|18,7": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_loading_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|19,5": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_coal_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|19,7": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_coal_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|20,5": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_pci_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|20,7": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_pci_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|21,5": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_reheating_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|21,7": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_reheating_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|22,7": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_salesCommission_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|23,7": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.offline_conversionPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|4,8": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_billetMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|5,8": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_productionMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|7,8": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_missRoll_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|7,9": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_missRoll_pct",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|7,10": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_missRoll_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|8,8": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_endCut_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|8,9": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_endCut_pct",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|8,10": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_endCut_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|9,8": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_chipOff_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|9,9": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_chipOff_pct",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|9,10": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_chipOff_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|10,8": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_burningLoss_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|10,9": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_burningLoss_pct",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|10,10": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_burningLoss_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|11,8": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_shortLength_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|11,9": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_shortLength_pct",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|11,10": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_shortLength_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|12,8": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_power_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|12,10": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_power_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|13,8": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_roll_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|13,10": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_roll_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|14,8": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_store_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|14,10": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_store_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|15,8": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_branding_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|15,10": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_branding_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|16,8": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_salary_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|16,10": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_salary_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|17,8": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_contractor_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|17,10": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_contractor_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|18,8": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_loading_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|18,10": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_loading_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|19,8": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_coal_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|19,10": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_coal_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|20,8": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_pci_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|20,10": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_pci_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|21,8": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_reheating_mt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|21,10": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_reheating_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|22,10": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_salesCommission_rsPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  },
+  "0|23,10": {
+   "type": "tag",
+   "tag": "kpi.RMD.costing.all.all_conversionPerMt",
+   "agg": "avg",
+   "per": "mtd"
+  }
+ },
+ "msp": {
+  "texts": [
+   {
+    "s": 0,
+    "r": 0,
+    "c": 0,
+    "text": "CONVERSION COST - {month}"
+   },
+   {
+    "s": 0,
+    "r": 3,
+    "c": 1,
+    "text": "{month}"
+   },
+   {
+    "s": 0,
+    "r": 19,
+    "c": 1,
+    "text": "Coal Consumption @{v:kpi.RMD.costing.all.offline_coal_kgPerMt|2} kg"
+   }
+  ]
+ }
+}

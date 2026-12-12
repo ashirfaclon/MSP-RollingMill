@@ -1,0 +1,100 @@
+{
+ "id": "rmd_tensile",
+ "file": "rmd_tensile.xlsx",
+ "name": "Daily Tensile Report",
+ "category": "Quality",
+ "description": "A row per tensile sample of the day (QC lab, new and old stand side), for one size and shift if picked; strengths, elongation and ratio by the sheet's formulas.",
+ "cellBinds": {},
+ "msp": {
+  "filters": [
+   "shift",
+   "size"
+  ],
+  "texts": [
+   {
+    "s": 0,
+    "r": 3,
+    "c": 0,
+    "text": "Date:- {date}"
+   },
+   {
+    "s": 0,
+    "r": 3,
+    "c": 14,
+    "text": "Size:-{size}"
+   },
+   {
+    "s": 0,
+    "r": 3,
+    "c": 17,
+    "text": "Shift:- {shift}"
+   }
+  ],
+  "lists": [
+   {
+    "s": 0,
+    "r1": 6,
+    "rows": 50,
+    "forms": [
+     "tmt-qc-lab_new-stand-side",
+     "tmt-qc-lab_old-stand-side"
+    ],
+    "sizeField": "size-mm",
+    "cols": [
+     {
+      "c": 0,
+      "kind": "sr"
+     },
+     {
+      "c": 1,
+      "field": "size-mm"
+     },
+     {
+      "c": 2,
+      "field": "weight-g"
+     },
+     {
+      "c": 3,
+      "field": "length-mm"
+     },
+     {
+      "c": 6,
+      "field": "yield-load-kn"
+     },
+     {
+      "c": 8,
+      "field": "uts-load-kn"
+     },
+     {
+      "c": 11,
+      "field": "final-gauge-length-mm"
+     },
+     {
+      "c": 13,
+      "field": "grade"
+     },
+     {
+      "c": 14,
+      "field": "bend-test"
+     },
+     {
+      "c": 15,
+      "field": "rebend-test"
+     },
+     {
+      "c": 17,
+      "field": "water-pressure-kg-cm"
+     },
+     {
+      "c": 18,
+      "field": "no-of-control-valve-open"
+     },
+     {
+      "c": 19,
+      "field": "remarks"
+     }
+    ]
+   }
+  ]
+ }
+}

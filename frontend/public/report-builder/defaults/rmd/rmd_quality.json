@@ -1,0 +1,76 @@
+{
+ "id": "rmd_quality",
+ "file": "rmd_quality.xlsx",
+ "name": "Quality Report RMD",
+ "category": "Quality",
+ "description": "A row per QC sample of the day for one size and shift: sectional weight, yield and tensile strength, ratio (QC lab, new and old stand side).",
+ "cellBinds": {},
+ "msp": {
+  "filters": [
+   "shift",
+   "size"
+  ],
+  "texts": [
+   {
+    "s": 0,
+    "r": 3,
+    "c": 0,
+    "text": "Date:- {date}"
+   },
+   {
+    "s": 0,
+    "r": 4,
+    "c": 0,
+    "text": "Size:- {size}"
+   },
+   {
+    "s": 0,
+    "r": 4,
+    "c": 3,
+    "text": "Shift:- {shift}"
+   }
+  ],
+  "lists": [
+   {
+    "s": 0,
+    "r1": 6,
+    "rows": 50,
+    "forms": [
+     "tmt-qc-lab_new-stand-side",
+     "tmt-qc-lab_old-stand-side"
+    ],
+    "sizeField": "size-mm",
+    "cols": [
+     {
+      "c": 0,
+      "kind": "sr"
+     },
+     {
+      "c": 1,
+      "kind": "date"
+     },
+     {
+      "c": 2,
+      "field": "sectional-weight-kg-m"
+     },
+     {
+      "c": 3,
+      "field": "yield-strength-n-mm"
+     },
+     {
+      "c": 4,
+      "field": "ultimate-tensile-stremgth-n-mm"
+     },
+     {
+      "c": 5,
+      "field": "ratio"
+     },
+     {
+      "c": 6,
+      "field": "remarks"
+     }
+    ]
+   }
+  ]
+ }
+}

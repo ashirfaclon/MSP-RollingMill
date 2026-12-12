@@ -20,6 +20,8 @@ import { hsmRolling } from '../hsm/rolling.service';
 import { lsmProduction } from '../lsm/production.service';
 import { lsmPowerReport, powerReport, rmdPowerReport, rmsPowerReport } from '../power/power.service';
 import { rmdProduction } from '../rmd/production.service';
+import { rmdCosting } from '../rmd/costing.service';
+import type { RmdCostColumn, RmdCostingReport } from '../../contracts';
 import { rmsProduction } from '../rms/production.service';
 import type { ReportMill } from './mills';
 
@@ -88,7 +90,38 @@ export interface KpiReport {
   label: string;
   rollings: Rolling[];
   run: (env: Env, from: string, to: string, rolling: Rolling) => Promise<Totals | null>;
+  /** A figure's name and unit when the report's own field names do not read well. */
+  fieldLabel?: (field: string) => string;
+  fieldUnit?: (field: string) => string;
 }
+
+/**
+ * The RMD costing table (the plant's Conversion Cost Sheet, rmd/costing.service) as figures: per column (online,
+ * offline, all) billet and finish MT, the Conversion cost, and per row what the table shows — "mt" is its Mt column
+ * (a loss's MT, power's kWh/MT, the month's ₹ for the rest), "pct" a loss's %, "rsPerMt" its Cost/Mt.
+ */
+export function costingTotals(r: RmdCostingReport): Totals {
+  const out: Totals = {};
+  for (const [col, c] of Object.entries(r.columns) as [string, RmdCostColumn][]) {
+    out[`${col}_billetMt`] = c.billetMt;
+    out[`${col}_productionMt`] = c.productionMt;
+    out[`${col}_conversionPerMt`] = c.totals.conversionPerMt;
+    for (const l of c.lines) {
+      out[`${col}_${l.key}_mt`] = l.group === 'loss' ? l.qty : l.group === 'power' ? l.kwhPerMt ?? null : l.rs;
+      if (l.group === 'loss') out[`${col}_${l.key}_pct`] = l.pct ?? null;
+      out[`${col}_${l.key}_rsPerMt`] = l.rsPerMt;
+      if (l.key === 'coal') out[`${col}_coal_kgPerMt`] = l.kgPerMt ?? null;
+    }
+  }
+  return out;
+}
+const COST_METRIC: Record<string, string> = { mt: 'Mt column', pct: '%', rsPerMt: 'Cost/Mt', kgPerMt: 'kg/MT', billetMt: 'Billet consumption (MT)', productionMt: 'Finish production (MT)', conversionPerMt: 'Conversion cost (₹/MT)' };
+const costingLabel = (f: string) => {
+  const [col, a, b] = f.split('_');
+  const roll = ROLLINGS[col as Rolling] ?? col;
+  return b ? `${roll} · ${kpiLabel(a)} · ${COST_METRIC[b] ?? b}` : `${roll} · ${COST_METRIC[a] ?? kpiLabel(a)}`;
+};
+const costingUnit = (f: string) => (/_pct$/.test(f) ? '%' : /rsPerMt$|conversionPerMt$/.test(f) ? '₹/MT' : /kgPerMt$/.test(f) ? 'kg/MT' : /Mt$/.test(f) ? 'MT' : '');
 
 const ALL: Rolling[] = ['all'];
 const SPLIT: Rolling[] = ['all', 'online', 'offline'];
@@ -105,6 +138,7 @@ export const KPI_REPORTS: Record<ReportMill, KpiReport[]> = {
       },
     },
     { key: 'power', label: 'Power', rollings: SPLIT, run: async (env, from, to, rolling) => (await rmdPowerReport(env, from, to, Date.now(), rolling)).totals as unknown as Totals },
+    { key: 'costing', label: 'Conversion cost', rollings: ALL, run: async (env, from, to) => costingTotals(await rmdCosting(env, from, to)), fieldLabel: costingLabel, fieldUnit: costingUnit },
   ],
   hsm: [
     { key: 'logsheet', label: 'Production & yield', rollings: SPLIT, run: async (env, from, to, rolling) => logSheetReport(env, from, to, 'day', rolling).totals as unknown as Totals },

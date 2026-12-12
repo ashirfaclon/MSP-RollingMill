@@ -1,0 +1,1032 @@
+{
+ "id": "rmd_critical_equipment",
+ "file": "rmd_critical_equipment.xlsx",
+ "name": "Critical Equipment Inspection",
+ "category": "Electrical",
+ "description": "The day's last status of every item of the slip-ring motors, ACBs, DC drives, shear, tail breaker and transformers (TMT Electrical forms).",
+ "cellBinds": {
+  "0|5,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_2000hp-slp-motor-and-lrs-1",
+   "field": "2000hp-slp-motor-lrs-1-slip-ring",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|6,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_2000hp-slp-motor-and-lrs-1",
+   "field": "2000hp-slp-motor-lrs-1-carbon-brush",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|7,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_2000hp-slp-motor-and-lrs-1",
+   "field": "2000hp-slp-motor-lrs-1-oil-level",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|8,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_2000hp-slp-motor-and-lrs-1",
+   "field": "2000hp-slip-motor-lrs-1-grease",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|9,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_2000hp-slp-motor-and-lrs-1",
+   "field": "2000hp-slip-motor-lrs-1-sound",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|10,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_2000hp-slp-motor-and-lrs-1",
+   "field": "2000hp-slip-motor-lrs-1-earthing",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|11,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_2000hp-slp-motor-and-lrs-1",
+   "field": "2000hp-slip-motor-lrs-1-vibration",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|12,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_2000hp-slp-motor-and-lrs-1",
+   "field": "2000hp-slip-motor-lrs-1-water-level",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|13,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_2000hp-slp-motor-and-lrs-1",
+   "field": "2000hp-slip-motor-lrs-1-finger-contact",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|5,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_1250-hp-slp-motor-and-lrs-2",
+   "field": "1250hp-slip-motor-lrs-2-slip-ring",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|6,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_1250-hp-slp-motor-and-lrs-2",
+   "field": "1250hp-slip-motor-lrs-2-carbon-brush",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|7,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_1250-hp-slp-motor-and-lrs-2",
+   "field": "1250hp-slip-motor-lrs-2-oil-level",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|8,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_1250-hp-slp-motor-and-lrs-2",
+   "field": "1250hp-slip-motor-lrs-2-grease",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|9,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_1250-hp-slp-motor-and-lrs-2",
+   "field": "1250hp-slip-motor-lrs-2-sound",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|10,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_1250-hp-slp-motor-and-lrs-2",
+   "field": "1250hp-slip-motor-lrs-2-earthing",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|11,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_1250-hp-slp-motor-and-lrs-2",
+   "field": "1250hp-slip-motor-lrs-2-vibration",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|12,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_1250-hp-slp-motor-and-lrs-2",
+   "field": "1250hp-slip-motor-lrs-2-water-level",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|13,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_1250-hp-slp-motor-and-lrs-2",
+   "field": "1250hp-slip-motor-lrs-2-finger-contact",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|5,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-1-to-6",
+   "field": "dc-motor-drives-1-cleaning",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|6,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-1-to-6",
+   "field": "dc-motor-drives-1-reset",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|7,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-1-to-6",
+   "field": "dc-motor-drives-1-healthy-condition",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|8,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-1-to-6",
+   "field": "dc-motor-drives-1-amp-in",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|9,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-1-to-6",
+   "field": "dc-motor-drives-1-amp-il",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|10,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-1-to-6",
+   "field": "dc-motor-drives-1-volts-in-no-load",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|11,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-1-to-6",
+   "field": "dc-motor-drives-1-volts-in-load",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|12,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-1-to-6",
+   "field": "dc-motor-drives-1-sound",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|13,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-1-to-6",
+   "field": "dc-motor-drives-1-earthing",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|14,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-1-to-6",
+   "field": "dc-motor-drives-1-indicator",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|5,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-shear-1-to-2",
+   "field": "dc-continous-shear-1-cleaning",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|6,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-shear-1-to-2",
+   "field": "dc-continous-shear-1-reset",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|7,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-shear-1-to-2",
+   "field": "dc-continous-shear-1-healthy-condition",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|8,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-shear-1-to-2",
+   "field": "dc-continous-shear-1-amp-in",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|9,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-shear-1-to-2",
+   "field": "dc-continous-shear-1-amp-il",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|10,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-shear-1-to-2",
+   "field": "dc-continous-shear-1-volts-in-no-load",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|11,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-shear-1-to-2",
+   "field": "dc-continous-shear-1-volts-in-load",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|12,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-shear-1-to-2",
+   "field": "dc-continous-shear-1-sound",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|13,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-shear-1-to-2",
+   "field": "dc-continous-shear-1-earthing",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|14,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-shear-1-to-2",
+   "field": "dc-continous-shear-1-indicator",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|16,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_800hp-slp-motor-and-lrs-3",
+   "field": "800hp-slip-motor-lrs-3-slip-ring",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|17,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_800hp-slp-motor-and-lrs-3",
+   "field": "800hp-slip-motor-lrs-3-carbon-brush",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|18,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_800hp-slp-motor-and-lrs-3",
+   "field": "800hp-slip-motor-lrs-3-oil-level",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|19,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_800hp-slp-motor-and-lrs-3",
+   "field": "800hp-slip-motor-lrs-3-grease",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|20,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_800hp-slp-motor-and-lrs-3",
+   "field": "800hp-slip-motor-lrs-3-sound",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|21,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_800hp-slp-motor-and-lrs-3",
+   "field": "800hp-slip-motor-lrs-3-earthing",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|22,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_800hp-slp-motor-and-lrs-3",
+   "field": "800hp-slip-motor-lrs-3-vibration",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|23,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_800hp-slp-motor-and-lrs-3",
+   "field": "800hp-slip-motor-lrs-3-water-level",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|24,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_800hp-slp-motor-and-lrs-3",
+   "field": "800hp-slip-motor-lrs-3-finger-contact",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|16,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_5000amp-acb-roughing-1",
+   "field": "5000amp-acb-roughing-1-finger-contact",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|17,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_5000amp-acb-roughing-1",
+   "field": "5000amp-acb-roughing-1-relays-setting",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|18,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_5000amp-acb-roughing-1",
+   "field": "5000amp-acb-roughing-1-healthy-condition",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|19,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_5000amp-acb-roughing-1",
+   "field": "5000amp-acb-roughing-1-amps-in",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|20,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_5000amp-acb-roughing-1",
+   "field": "5000amp-acb-roughing-1-amp-il",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|21,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_5000amp-acb-roughing-1",
+   "field": "5000amp-acb-roughing-1-volit-in-no-load",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|22,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_5000amp-acb-roughing-1",
+   "field": "5000amp-acb-roughing-1-volit-load",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|23,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_5000amp-acb-roughing-1",
+   "field": "5000amp-acb-roughing-1-sound",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|24,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_5000amp-acb-roughing-1",
+   "field": "5000amp-acb-roughing-1-earthing",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|25,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_5000amp-acb-roughing-1",
+   "field": "5000amp-acb-roughing-1-indicators",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|27,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_5000amp-acb-roughing-1",
+   "field": "5000amp-acb-roughing-1-reset",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|19,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-1-to-8",
+   "field": "new-dc-motor-drives-1-cleaning",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|20,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-1-to-8",
+   "field": "new-dc-motor-drives-1-reset",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|21,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-1-to-8",
+   "field": "new-dc-motor-drives-1-healthy-condition",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|22,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-1-to-8",
+   "field": "new-dc-motor-drives-1-amp-in",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|23,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-1-to-8",
+   "field": "new-dc-motor-drives-1-amp-il",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|24,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-1-to-8",
+   "field": "new-dc-motor-drives-1-volts-in-no-load",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|25,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-1-to-8",
+   "field": "new-dc-motor-drives-1-volts-in-load",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|26,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-1-to-8",
+   "field": "new-dc-motor-drives-1-sound",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|27,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-1-to-8",
+   "field": "new-dc-motor-drives-1-earthing",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|28,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-1-to-8",
+   "field": "new-dc-motor-drives-1-indicator",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|18,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_transformer",
+   "field": "3-mva-1-status-winding-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|19,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_transformer",
+   "field": "3-mva-1-status-oil-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|20,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_transformer",
+   "field": "3-mva-1-status-oil-level",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|21,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_transformer",
+   "field": "3-mva-1-status-silica-gel",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|22,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_transformer",
+   "field": "3-mva-1-status-leakage",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|23,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_transformer",
+   "field": "3-mva-1-status-earthing",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|27,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_2000amp-acb-roughing-2",
+   "field": "2000amp-acb-roughing-2-finger-contact",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|28,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_2000amp-acb-roughing-2",
+   "field": "2000amp-acb-roughing-2-relays-setting",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|29,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_2000amp-acb-roughing-2",
+   "field": "2000amp-acb-roughing-2-healthy-condition",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|30,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_2000amp-acb-roughing-2",
+   "field": "2000amp-acb-roughing-2-amps-in",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|31,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_2000amp-acb-roughing-2",
+   "field": "2000amp-acb-roughing-2-amp-il",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|32,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_2000amp-acb-roughing-2",
+   "field": "2000amp-acb-roughing-2-volit-in-no-load",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|33,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_2000amp-acb-roughing-2",
+   "field": "2000amp-acb-roughing-2-volit-load",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|34,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_2000amp-acb-roughing-2",
+   "field": "2000amp-acb-roughing-2-sound",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|35,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_2000amp-acb-roughing-2",
+   "field": "2000amp-acb-roughing-2-earthing",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|36,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_2000amp-acb-roughing-2",
+   "field": "2000amp-acb-roughing-2-indicators",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|38,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_2000amp-acb-roughing-2",
+   "field": "2000amp-acb-roughing-2-reset",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|26,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_transformer",
+   "field": "3-mva-2-status-winding-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|27,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_transformer",
+   "field": "3-mva-2-status-oil-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|28,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_transformer",
+   "field": "3-mva-2-status-oil-level",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|29,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_transformer",
+   "field": "3-mva-2-status-silica-gel",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|30,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_transformer",
+   "field": "3-mva-2-status-leakage",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|31,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_transformer",
+   "field": "3-mva-2-status-earthing",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|31,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_1250amp-acb-inter",
+   "field": "1250amp-acb-inter-2-finger-contact",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|32,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_1250amp-acb-inter",
+   "field": "1250amp-acb-inter-2-relays-setting",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|33,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_1250amp-acb-inter",
+   "field": "1250amp-acb-inter-2-healthy-condition",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|34,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_1250amp-acb-inter",
+   "field": "1250amp-acb-inter-2-amps-in",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|35,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_1250amp-acb-inter",
+   "field": "1250amp-acb-inter-2-amp-il",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|36,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_1250amp-acb-inter",
+   "field": "1250amp-acb-inter-2-volit-in-no-load",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|37,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_1250amp-acb-inter",
+   "field": "1250amp-acb-inter-2-volit-load",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|38,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_1250amp-acb-inter",
+   "field": "1250amp-acb-inter-2-sound",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|39,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_1250amp-acb-inter",
+   "field": "1250amp-acb-inter-2-earthing",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|40,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_1250amp-acb-inter",
+   "field": "1250amp-acb-inter-2-indicators",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|42,4": {
+   "type": "lab",
+   "form": "tmt-electrical-department_1250amp-acb-inter",
+   "field": "1250amp-acb-inter-2-reset",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|33,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-pinch",
+   "field": "dc-continous-drive-pinch-cleaning",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|34,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-pinch",
+   "field": "dc-continous-drive-pinch-reset",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|35,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-pinch",
+   "field": "dc-continous-drive-pinch-healthy-condition",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|36,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-pinch",
+   "field": "dc-continous-drive-pinch-amp-in",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|37,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-pinch",
+   "field": "dc-continous-drive-pinch-amp-il",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|38,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-pinch",
+   "field": "dc-continous-drive-pinch-volts-in-no-load",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|39,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-pinch",
+   "field": "dc-continous-drive-pinch-volts-in-load",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|40,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-pinch",
+   "field": "dc-continous-drive-pinch-sound",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|41,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-pinch",
+   "field": "dc-continous-drive-pinch-earthing",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|42,7": {
+   "type": "lab",
+   "form": "tmt-electrical-department_dc-continuous-drive-pinch",
+   "field": "dc-continous-drive-pinch-indicator",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|34,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_transformer",
+   "field": "4-5-mva-1-status-winding-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|35,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_transformer",
+   "field": "4-5-mva-1-status-oil-temp",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|36,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_transformer",
+   "field": "4-5-mva-1-status-oil-level",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|37,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_transformer",
+   "field": "4-5-mva-1-status-silica-gel",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|38,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_transformer",
+   "field": "4-5-mva-1-status-leakage",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|39,10": {
+   "type": "lab",
+   "form": "tmt-electrical-department_transformer",
+   "field": "4-5-mva-1-status-earthing",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|42,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_tail-breaker-1-and-2",
+   "field": "tail-breaker-1-cleaning",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|43,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_tail-breaker-1-and-2",
+   "field": "tail-breaker-1-solenoid-coil",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|44,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_tail-breaker-1-and-2",
+   "field": "tail-breaker-1-amps-in",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|45,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_tail-breaker-1-and-2",
+   "field": "tail-breaker-1-amps-il",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|46,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_tail-breaker-1-and-2",
+   "field": "tail-breaker-1-sound",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|47,1": {
+   "type": "lab",
+   "form": "tmt-electrical-department_tail-breaker-1-and-2",
+   "field": "tail-breaker-1-indicator",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  },
+  "0|1,5": {
+   "type": "lab",
+   "form": "tmt-electrical-department_2000hp-slp-motor-and-lrs-1",
+   "field": "shift",
+   "group": null,
+   "agg": "last",
+   "per": "day"
+  }
+ },
+ "msp": {
+  "texts": [
+   {
+    "s": 0,
+    "r": 1,
+    "c": 1,
+    "text": "{date}"
+   }
+  ],
+  "unlinked": [
+   "DC CONTINUOUS DRIVE- 1 TO 6 \u00b7 REMOTE L/A",
+   "DC CONTINUOUS SHEAR - 1 TO 2 \u00b7 REMOTE L/A",
+   "5000AMP ACB- ROUGHING-1 \u00b7 REMOTE L/A",
+   "DC CONTINUOUS DRIVE- 1 TO 8 \u00b7 REMOTE L/A",
+   "3 MVA TRANSFORMER - 1 NO \u00b7 SEC AMPS",
+   "2000AMP ACB- ROUGHING-2 \u00b7 REMOTE L/A",
+   "3 MVA TRANSFORMER - 2 NO \u00b7 SEC AMPS",
+   "1250AMP ACB- INTER \u00b7 REMOTE L/A",
+   "DC CONTINUOUS DRIVE- PINCH \u00b7 REMOTE L/A",
+   "4.5 MVA TRANSFORMER - 2 NO \u00b7 SEC AMPS",
+   "TAIL BREAKER 1 TO 2 \u00b7 REMOTE L/R"
+  ]
+ }
+}

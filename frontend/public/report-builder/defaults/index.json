@@ -1,0 +1,9 @@
+{
+ "rmd": [
+  "rmd_power_vcb",
+  "rmd_tensile",
+  "rmd_quality",
+  "rmd_critical_equipment",
+  "rmd_conversion_cost"
+ ]
+}
