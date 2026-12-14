@@ -125,6 +125,22 @@ export const HSM_STANDS: StandDef[] = [
 ];
 
 /**
+ * HSM's one temperature in the historian: the finishing stand (the user, 14 Dec 2026). A reading every ~10 s; it rests
+ * near 250 °C with no billet, and a billet reads about 910–980 °C (seen 11–14 Dec 2026).
+ */
+export const HSM_FINISHING_TEMP: TagDef = {
+  key: 'hsm_finishing_temp',
+  label: 'Billet Temperature',
+  measurement: 'HSM',
+  unitTag: 'Finishing Mill',
+  group: 'General',
+  field: 'Billet_Temperature',
+  unit: '°C',
+  scale: 1,
+  mapped: true,
+};
+
+/**
  * RMD (TMT rolling mill) billet counters, one per line: measurement TMT-RMD, Unit
  * "CR Mill1/2", Group M1 / M2, field BILLET_COUNT. A running count, +1 per billet, reset at
  * any hour (several times a day) — so a day's billets are the SUM OF ITS INCREASES, as for

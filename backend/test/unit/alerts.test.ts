@@ -296,3 +296,44 @@ describe('RMD live current and speed (the plant sheet "Electrical Alerts RPM And
     expect(a).toEqual([expect.objectContaining({ kind: 'source', severity: 'data', message: 'Historian → Mill Mimic current and speed (live) can\'t be read: Plant historian unreachable' })]);
   });
 });
+
+describe('HSM live roll force, motor current and finishing temperature (the plant sheet "ISSUE HSM", 14 Dec 2026)', () => {
+  const limits = limitsOf(empty, 'hsm');
+  const sec = alertSection(empty, 'hsm');
+  const live = (limitId: string, asset: string, value: number, hhmm: string): Reading => ({ limitId, asset, point: '', value, day: '2026-12-14', at: `2026-12-14 ${hhmm}`, source: 'live' });
+  const src: Source = { key: 'live', label: 'Historian → stand roll force, motor current and finishing temperature (live)', ok: true, message: 'Plant historian connected', lastDate: '2026-12-14', expectDays: 0 };
+  const got = (readings: Reading[]) => ({ readings, sources: [src], today: '2026-12-14' });
+
+  test('every stand has the plant\'s roll force and current limit (above); the finishing stand a minimum of 930 °C', () => {
+    const force = limits.filter((l) => l.group === 'Roll force (live)');
+    const cur = limits.filter((l) => l.group === 'Motor current (live)');
+    expect(force.map((l) => l.label)).toEqual(['R1', 'R2', 'R3', 'R4', 'R5', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6']);
+    expect(cur).toHaveLength(11);
+    expect(force.find((l) => l.id === 'live-force-f1')).toMatchObject({ unit: 't', min: null, max: 310 });
+    expect(cur.find((l) => l.id === 'live-current-r1')).toMatchObject({ unit: 'A', min: null, max: 756 });
+    expect(cur.find((l) => l.id === 'live-current-f6')).toMatchObject({ max: 2160 });
+    expect(limits.find((l) => l.id === 'live-finishing-temp')).toMatchObject({ group: 'Billet temperature (live)', label: 'Finishing stand', unit: '°C', min: 930, max: null });
+  });
+
+  test('a minute\'s peak past the roll force limit raises at once, worded with the stand and time', () => {
+    const a = alarmsOf('hsm', got([live('live-force-r2', 'R2', 300, '14:04'), live('live-force-r2', 'R2', 352, '14:05')]), limits, sec);
+    expect(a).toEqual([expect.objectContaining({
+      key: 'hsm|limit:live-force-r2|R2|', label: 'Roll force (live)', active: true, value: 352, readings: 1,
+      message: 'R2: roll force 352 t, above the max of 345 t (since 14 Dec 14:05)',
+    })]);
+  });
+
+  test('motor current: back inside, cleared at its minute', () => {
+    const a = alarmsOf('hsm', got([live('live-current-r1', 'R1', 846, '04:01'), live('live-current-r1', 'R1', 600, '04:02')]), limits, sec);
+    expect(a).toEqual([expect.objectContaining({ active: false, message: 'R1: motor current back inside at 14 Dec 04:02 (worst 846 A)' })]);
+  });
+
+  test('finishing temperature: one cold minute does not raise, two in a row do', () => {
+    const T = (v: number, hhmm: string) => live('live-finishing-temp', 'Finishing stand', v, hhmm);
+    expect(alarmsOf('hsm', got([T(945, '10:00'), T(915, '10:01'), T(948, '10:02')]), limits, sec)).toEqual([]);
+    expect(alarmsOf('hsm', got([T(945, '10:00'), T(915, '10:01'), T(912, '10:02')]), limits, sec)).toEqual([expect.objectContaining({
+      label: 'Billet temperature (live)', active: true,
+      message: 'Finishing stand: billet temperature 912 °C, below the min of 930 °C (since 14 Dec 10:01)',
+    })]);
+  });
+});

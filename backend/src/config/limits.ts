@@ -16,8 +16,10 @@
 export type LimitMill = 'hsm' | 'rmd' | 'lsm' | 'rms';
 export const LIMIT_MILLS: LimitMill[] = ['hsm', 'rmd', 'lsm', 'rms'];
 
-export type LimitGroup = 'Temperatures' | 'Oil' | 'Motors' | 'Armature current (live)' | 'Motor speed (live)' | 'Vibration' | 'Chemistry' | 'Daily production';
-export const LIMIT_GROUPS: LimitGroup[] = ['Temperatures', 'Oil', 'Motors', 'Armature current (live)', 'Motor speed (live)', 'Vibration', 'Chemistry', 'Daily production'];
+export type LimitGroup = 'Temperatures' | 'Oil' | 'Motors' | 'Armature current (live)' | 'Motor speed (live)'
+  | 'Roll force (live)' | 'Motor current (live)' | 'Billet temperature (live)' | 'Vibration' | 'Chemistry' | 'Daily production';
+export const LIMIT_GROUPS: LimitGroup[] = ['Temperatures', 'Oil', 'Motors', 'Armature current (live)', 'Motor speed (live)',
+  'Roll force (live)', 'Motor current (live)', 'Billet temperature (live)', 'Vibration', 'Chemistry', 'Daily production'];
 
 export type LimitApproval = 'plant' | 'placeholder' | 'none';
 
@@ -101,6 +103,44 @@ const RMD_LIVE: LimitDef[] = [
   })),
 ];
 
+/**
+ * HSM's stands, each with its roll force and motor current limit — the plant's sheet "ISSUE HSM" (14 Dec 2026); alert
+ * when above (the user, 14 Dec 2026). `stand`: the stand's historian group (integrations/historian/tags.ts, HSM_STANDS).
+ */
+export const HSM_LIVE_STANDS = [
+  { key: 'r1', stand: 'RM_01', name: 'R1', forceT: 345, currentA: 756 },
+  { key: 'r2', stand: 'RM_02', name: 'R2', forceT: 345, currentA: 756 },
+  { key: 'r3', stand: 'RM_03', name: 'R3', forceT: 345, currentA: 1040 },
+  { key: 'r4', stand: 'RM_04', name: 'R4', forceT: 345, currentA: 1040 },
+  { key: 'r5', stand: 'RM_05', name: 'R5', forceT: 345, currentA: 1170 },
+  { key: 'f1', stand: 'FM_01', name: 'F1', forceT: 310, currentA: 1450 },
+  { key: 'f2', stand: 'FM_02', name: 'F2', forceT: 310, currentA: 1450 },
+  { key: 'f3', stand: 'FM_03', name: 'F3', forceT: 345, currentA: 2160 },
+  { key: 'f4', stand: 'FM_04', name: 'F4', forceT: 345, currentA: 2160 },
+  { key: 'f5', stand: 'FM_05', name: 'F5', forceT: 345, currentA: 2160 },
+  { key: 'f6', stand: 'FM_06', name: 'F6', forceT: 345, currentA: 2160 },
+] as const;
+export const liveForceId = (key: string) => `live-force-${key}`;
+/** HSM's finishing stand temperature: the historian's one HSM temperature, "Billet Temperature" (the user, 14 Dec 2026). */
+export const HSM_FINISHING_TEMP_ID = 'live-finishing-temp';
+const HSM_LIVE_BASIS = 'The plant\'s sheet "ISSUE HSM", 14 Dec 2026: alert above (the user). Judged on each minute\'s peak: the limits sit near the stands\' peaks, far above a minute\'s mean.';
+const HSM_LIVE: LimitDef[] = [
+  ...HSM_LIVE_STANDS.map((m): LimitDef => ({
+    id: liveForceId(m.key), group: 'Roll force (live)', label: m.name, unit: 't', reading: 'Historian → roll force, live (each minute\'s peak)',
+    min: null, max: m.forceT, approval: 'plant', basis: HSM_LIVE_BASIS, range: [1, 2000], dp: 0,
+  })),
+  ...HSM_LIVE_STANDS.map((m): LimitDef => ({
+    id: liveCurrentId(m.key), group: 'Motor current (live)', label: m.name, unit: 'A', reading: 'Historian → stand motor current, live (each minute\'s peak)',
+    min: null, max: m.currentA, approval: 'plant', basis: HSM_LIVE_BASIS, range: [1, 10_000], dp: 0,
+  })),
+  {
+    id: HSM_FINISHING_TEMP_ID, group: 'Billet temperature (live)', label: 'Finishing stand', unit: '°C',
+    reading: 'Historian → Billet Temperature (finishing stand), live — minutes with a billet there',
+    min: 930, max: null, approval: 'plant', range: [300, 1300], dp: 0,
+    basis: 'The plant\'s sheet "ISSUE HSM", 14 Dec 2026: finishing stand below 930 °C. With no billet the reading rests near 250 °C, so only readings above 600 °C count (each minute\'s median).',
+  },
+];
+
 export const LIMIT_DEFAULTS: Record<LimitMill, readonly LimitDef[]> = {
   hsm: [
     { id: 'motor-bearing-temp', group: 'Temperatures', label: 'DC motor temperature (DE / NDE)', unit: '°C', reading: 'Electrical HSM → Mill Load Log Sheet',
@@ -118,6 +158,7 @@ export const LIMIT_DEFAULTS: Record<LimitMill, readonly LimitDef[]> = {
       basis: 'The plant\'s form, HSM Bearing Temperature Details: oil temperature range T < 65 °C.', range: [0, 200], dp: 0 },
     VIBRATION('MID Logbook → Vibration Reading'),
     ...DAILY('ERP production ÷ historian running hours, per day'),
+    ...HSM_LIVE,
   ],
   rmd: [
     { id: 'bearing-temp', group: 'Temperatures', label: 'Bearings (reduction / pinion gear)', unit: '°C', reading: 'TMT Mechanical → Mill Bearing Temperature',

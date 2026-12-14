@@ -13,15 +13,20 @@
  *   RMD  live (historian): each Mill Mimic machine's armature current and speed, a 1-minute mean over the last
  *        LIVE_HOURS, minutes it ran in full only (a stopped drive reads a few amps and 0 rpm) — only the machines
  *        with a limit set are read
+ *   HSM  live (historian): each stand's roll force and motor current, each minute's PEAK over the last LIVE_HOURS (the
+ *        plant's limits sit near the peaks of a pass; a minute's mean never comes close); the finishing stand
+ *        temperature, each minute's median of the readings above HSM_BILLET_PRESENT_C (a billet is there)
  *   all  MID vibration: each machine's highest H / V / A at a visit
  *        Daily production (mass yield, running rate, specific energy): only read when a limit is set,
  *        per completed plant day, exactly as Condition Analytics works them out.
  */
 import type { Env } from '../../config/env';
-import { LIMIT_DEFAULTS, RMD_LIVE_MACHINES, liveCurrentId, liveRpmId, type LimitMill } from '../../config/limits';
+import {
+  HSM_FINISHING_TEMP_ID, HSM_LIVE_STANDS, LIMIT_DEFAULTS, RMD_LIVE_MACHINES, liveCurrentId, liveForceId, liveRpmId, type LimitMill,
+} from '../../config/limits';
 import { collect as influxRows, esc, fluxTime, queryApi } from '../../integrations/influx';
 import { historianConfigured } from '../../integrations/historian/client';
-import { RMD_STATIONS } from '../../integrations/historian/tags';
+import { HSM_FINISHING_TEMP, HSM_MEASUREMENT, HSM_STANDS, RMD_STATIONS } from '../../integrations/historian/tags';
 import { MSG } from '../../shared/messages';
 import { hsmMillLoad } from '../hsm/mill-load.service';
 import { hsmBearingTemp } from '../hsm/bearing-temp.service';
@@ -97,8 +102,23 @@ export const DAILY_IDS = ['mass-yield', 'running-rate', 'specific-energy'];
 export const LIVE_HOURS = 6;
 /** A live value must stay past its limit this many minutes in a row before it raises (a billet's bite is a moment). */
 export const LIVE_SUSTAIN_MINUTES = 2;
-export const LIVE_IDS: string[] = RMD_LIVE_MACHINES.flatMap((m) => [liveCurrentId(m.key), liveRpmId(m.key)]);
+/** HSM roll force and current are judged on a minute's peak: one peak past the limit is the event, so they raise at once. */
+export const LIVE_PEAK_SUSTAIN_MINUTES = 1;
+/** HSM's finishing temperature reading rests near 250 °C with no billet; above this a billet is there. */
+export const HSM_BILLET_PRESENT_C = 600;
+const HSM_PEAK_IDS: string[] = HSM_LIVE_STANDS.flatMap((m) => [liveForceId(m.key), liveCurrentId(m.key)]);
+/** Each mill's live limits (ids are unique within a mill; RMD's and HSM's never share one). */
+export const LIVE_IDS_OF: Record<LimitMill, string[]> = {
+  rmd: RMD_LIVE_MACHINES.flatMap((m) => [liveCurrentId(m.key), liveRpmId(m.key)]),
+  hsm: [...HSM_PEAK_IDS, HSM_FINISHING_TEMP_ID],
+  lsm: [],
+  rms: [],
+};
+export const LIVE_IDS: string[] = Object.values(LIVE_IDS_OF).flat();
+/** How many minutes in a row a live limit raises after, as shipped (the Alerts tab can change it). */
+export const liveSustainOf = (id: string) => (HSM_PEAK_IDS.includes(id) ? LIVE_PEAK_SUSTAIN_MINUTES : LIVE_SUSTAIN_MINUTES);
 const LIVE_SOURCE = { key: 'live', label: 'Historian → Mill Mimic current and speed (live)', expectDays: 0 };
+const HSM_LIVE_SOURCE = { key: 'live', label: 'Historian → stand roll force, motor current and finishing temperature (live)', expectDays: 0 };
 const IST_MS = 330 * 60_000;
 
 export interface Collected { readings: Reading[]; sources: Source[]; today: string; from: string }
@@ -258,6 +278,56 @@ from(bucket: "${esc(env.influxBucket!)}")
   return { readings, sources: [{ ...LIVE_SOURCE, ok: true, message: MSG.HISTORIAN_UP, lastDate: last ? istDate(Date.parse(last)) : null }] };
 }
 
+/**
+ * HSM live: each stand with a roll force or motor current limit set, each minute's peak over the last LIVE_HOURS (a
+ * stand at rest reads low, so no running filter is needed for an upper limit); and, when its limit is set, the
+ * finishing stand temperature: each minute's median of the readings with a billet there. Stamped in IST.
+ */
+async function liveHsm(env: Env, ids: string[], nowMs: number): Promise<Part> {
+  const want = HSM_LIVE_STANDS.map((m) => ({ m, s: HSM_STANDS.find((x) => x.id === m.stand), force: ids.includes(liveForceId(m.key)), cur: ids.includes(liveCurrentId(m.key)) }))
+    .filter((w) => w.s && (w.force || w.cur));
+  const temp = ids.includes(HSM_FINISHING_TEMP_ID);
+  if (!want.length && !temp) return { readings: [], sources: [] };
+  if (!historianConfigured(env)) return { readings: [], sources: [{ ...HSM_LIVE_SOURCE, ok: false, message: MSG.HISTORIAN_NOT_CONFIGURED, lastDate: null }] };
+  const q = queryApi(env.influxUrl!, env.influxToken ?? `${env.influxUser}:${env.influxPassword ?? ''}`, env.influxOrg, 90_000);
+  const head = `
+from(bucket: "${esc(env.influxBucket!)}")
+  |> range(start: ${fluxTime(nowMs - LIVE_HOURS * 3_600_000)}, stop: ${fluxTime(nowMs)})
+  |> filter(fn: (r) => r._measurement == "${esc(HSM_MEASUREMENT)}")`;
+  const field = (s: (typeof HSM_STANDS)[number], f: string) => `(r.Unit == "${esc(s.unitTag)}" and r.Group == "${esc(s.id)}" and r._field == "${esc(f)}")`;
+  const pick = want.flatMap(({ s, force, cur }) => [...(force ? [field(s!, s!.fields.force)] : []), ...(cur ? [field(s!, s!.fields.current)] : [])]).join(' or ');
+  type Row = { Unit: string; Group: string; _field: string; _value: number | null; _time: string };
+  const T = HSM_FINISHING_TEMP;
+  const [peaks, temps] = await Promise.all([
+    pick ? influxRows<Row>(q, `${head}
+  |> filter(fn: (r) => ${pick})
+  |> toFloat()
+  |> aggregateWindow(every: 1m, fn: max, createEmpty: false, timeSrc: "_start")
+  |> keep(columns: ["Unit", "Group", "_field", "_value", "_time"])`) : Promise.resolve<Row[]>([]),
+    temp ? influxRows<Row>(q, `${head}
+  |> filter(fn: (r) => r.Unit == "${esc(T.unitTag)}" and r.Group == "${esc(T.group!)}" and r._field == "${esc(T.field)}")
+  |> toFloat()
+  |> filter(fn: (r) => r._value > ${HSM_BILLET_PRESENT_C}.0)
+  |> aggregateWindow(every: 1m, fn: median, createEmpty: false, timeSrc: "_start")
+  |> keep(columns: ["Unit", "Group", "_field", "_value", "_time"])`) : Promise.resolve<Row[]>([]),
+  ]);
+  const stamp = (t: string) => { const ist = new Date(Date.parse(t) + IST_MS).toISOString(); return { day: ist.slice(0, 10), at: `${ist.slice(0, 10)} ${ist.slice(11, 16)}` }; };
+  const readings: Reading[] = [];
+  for (const r of peaks) {
+    if (r._value === null || !Number.isFinite(Number(r._value))) continue;
+    const w = want.find(({ s }) => s!.unitTag === r.Unit && s!.id === r.Group);
+    if (!w) continue;
+    const id = r._field === w.s!.fields.force ? liveForceId(w.m.key) : r._field === w.s!.fields.current ? liveCurrentId(w.m.key) : null;
+    if (id) readings.push({ limitId: id, asset: w.m.name, point: '', value: Math.round(Number(r._value)), ...stamp(r._time), source: 'live' });
+  }
+  for (const r of temps) {
+    if (r._value === null || !Number.isFinite(Number(r._value))) continue;
+    readings.push({ limitId: HSM_FINISHING_TEMP_ID, asset: 'Finishing stand', point: '', value: Math.round(Number(r._value)), ...stamp(r._time), source: 'live' });
+  }
+  const last = [...peaks, ...temps].reduce<string | null>((a, r) => (a === null || r._time > a ? r._time : a), null);
+  return { readings, sources: [{ ...HSM_LIVE_SOURCE, ok: true, message: MSG.HISTORIAN_UP, lastDate: last ? istDate(Date.parse(last)) : null }] };
+}
+
 /** Daily figures for the last completed plant days, one reading per day and figure. */
 async function daily(env: Env, mill: LimitMill, yesterday: string, ids: string[]): Promise<Part> {
   const days = Array.from({ length: DAILY_DAYS }, (_, i) => addDays(yesterday, -(DAILY_DAYS - 1 - i)));
@@ -279,7 +349,7 @@ const failed = (mill: LimitMill, keys: string[], e: unknown): Part =>
 
 /**
  * Every reading of the mill over the last WINDOW_DAYS, oldest first, and its forms. `dailyIds`: the
- * daily figures with a limit set (none: they are not read at all). `liveIds`: RMD's live limits set, the same.
+ * daily figures with a limit set (none: they are not read at all). `liveIds`: the mill's live limits set (RMD, HSM), the same.
  */
 export async function collect(env: Env, mill: LimitMill, dailyIds: string[], nowMs = Date.now(), liveIds: string[] = []): Promise<Collected> {
   const today = istDate(nowMs);
@@ -295,7 +365,9 @@ export async function collect(env: Env, mill: LimitMill, dailyIds: string[], now
       : Promise.resolve<Part>({ readings: [], sources: [] }),
     mill === 'rmd' && liveIds.length
       ? liveRmd(env, liveIds, nowMs).catch((e): Part => ({ readings: [], sources: [{ ...LIVE_SOURCE, ok: false, message: `${MSG.HISTORIAN_UNREACHABLE}: ${fail(e)}`, lastDate: null }] }))
-      : Promise.resolve<Part>({ readings: [], sources: [] }),
+      : mill === 'hsm' && liveIds.length
+        ? liveHsm(env, liveIds, nowMs).catch((e): Part => ({ readings: [], sources: [{ ...HSM_LIVE_SOURCE, ok: false, message: `${MSG.HISTORIAN_UNREACHABLE}: ${fail(e)}`, lastDate: null }] }))
+        : Promise.resolve<Part>({ readings: [], sources: [] }),
   ]);
   const readings = parts.flatMap((p) => p.readings)
     .filter((r) => LIMIT_DEFAULTS[mill].some((d) => d.id === r.limitId))

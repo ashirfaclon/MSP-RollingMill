@@ -22,7 +22,7 @@ import { alertSection, appliesTo, applyLayer, checkAlertPatch, resolveDefaults, 
 import { crossings } from './engine';
 import { checkEscalation } from './escalation';
 import { senderStatus } from './sender/status';
-import { collect, DAILY_IDS, LIVE_IDS, LIVE_SUSTAIN_MINUTES, SOURCES, WINDOW_DAYS, type Collected, type Reading, type Source } from './readings';
+import { collect, DAILY_IDS, LIVE_IDS, LIVE_IDS_OF, liveSustainOf, SOURCES, WINDOW_DAYS, type Collected, type Reading, type Source } from './readings';
 
 /** A cleared crossing stays on the page this many days. */
 export const RECENT_DAYS = 7;
@@ -43,11 +43,20 @@ const where = (asset: string, point: string) => (point ? `${asset} · ${point}` 
 
 interface RuleDef { ruleId: string; kind: AlertKind; label: string; source: string; limit: LimitSetting | null; shipped: Partial<AlertControls> }
 
-/** A live limit (RMD's Mill Mimic current / speed): a reading a minute, so LIVE_SUSTAIN_MINUTES in a row by default. */
+/**
+ * A live limit (RMD's Mill Mimic current / speed; HSM's roll force, motor current, finishing temperature): a reading a
+ * minute, raising after liveSustainOf minutes in a row by default (HSM's peaks at once, the rest 2).
+ */
 const isLive = (id: string) => LIVE_IDS.includes(id);
-const shippedOf = (id: string): Partial<AlertControls> => (isLive(id) ? { onDelayReadings: LIVE_SUSTAIN_MINUTES } : {});
+const shippedOf = (id: string): Partial<AlertControls> => (isLive(id) ? { onDelayReadings: liveSustainOf(id) } : {});
+/** What a live limit judges, from its group: "armature current", "speed", "roll force", "motor current", "billet temperature". */
+const LIVE_WHAT: Partial<Record<LimitSetting['group'], string>> = {
+  'Armature current (live)': 'armature current', 'Motor speed (live)': 'speed',
+  'Roll force (live)': 'roll force', 'Motor current (live)': 'motor current', 'Billet temperature (live)': 'billet temperature',
+};
+const liveWhat = (l: LimitSetting) => LIVE_WHAT[l.group] ?? l.label.toLowerCase();
 /** Its name in the Alerts tab: a live limit says which machine and what (both are named after the machine). */
-const ruleLabel = (l: LimitSetting) => (isLive(l.id) ? `${l.label} — ${l.group === 'Armature current (live)' ? 'armature current' : 'speed'}` : l.label);
+const ruleLabel = (l: LimitSetting) => (isLive(l.id) ? `${l.label} — ${liveWhat(l)}` : l.label);
 
 function ruleDefs(mill: LimitMill, limits: LimitSetting[]): RuleDef[] {
   return [
@@ -105,7 +114,7 @@ export function alarmsOf(mill: LimitMill, got: Pick<Collected, 'readings' | 'sou
     const l = byId.get(rs[0].limitId);
     if (!hasLimit(l ?? null)) continue;
     const ruleId = `limit:${l!.id}`;
-    // A live value, a reading a minute: shipped to raise after LIVE_SUSTAIN_MINUTES in a row (the Alerts tab can change it).
+    // A live value, a reading a minute: shipped to raise after liveSustainOf minutes in a row (the Alerts tab can change it).
     const live = isLive(l!.id);
     const c = ctlOf(ruleId, shippedOf(l!.id));
     const xs = crossings(rs, l!, c);
@@ -117,7 +126,8 @@ export function alarmsOf(mill: LimitMill, got: Pick<Collected, 'readings' | 'sou
         : 'back near the limit';
     const key = `${mill}|${ruleId}|${asset}|${point}`;
     // Live: "Line 1 · S1: armature current 812 A, above the max of 736 A (since 12 Dec 14:05)".
-    const what = live ? (l!.group === 'Armature current (live)' ? 'armature current' : 'speed') : l!.label.toLowerCase();
+    // HSM: "R2: roll force 352 t, above the max of 345 t (since 14 Dec 14:05)"; "Finishing stand: billet temperature 912 °C, below the min of 930 °C …".
+    const what = live ? liveWhat(l!) : l!.label.toLowerCase();
     const at = (day: string, stamp: string) => (live && stamp.length > 10 ? `${dm(day)} ${stamp.slice(11, 16)}` : dm(day));
     out.push(finish({
       key, episode: `${key}|${x.since}`, ruleId, kind: 'limit', severity: x.severity,
@@ -180,15 +190,15 @@ function sourceAlarm(mill: LimitMill, s: Source, today: string, ctlOf: (id: stri
 
 /** The daily figures with a limit set — the only ones worth reading. */
 const dailyWithLimit = (limits: LimitSetting[]) => DAILY_IDS.filter((id) => hasLimit(limits.find((l) => l.id === id) ?? null));
-/** RMD's live limits set — only those machines are read from the historian. */
-const liveWithLimit = (limits: LimitSetting[]) => LIVE_IDS.filter((id) => hasLimit(limits.find((l) => l.id === id) ?? null));
+/** The mill's live limits set (RMD, HSM) — only those machines are read from the historian. */
+const liveWithLimit = (mill: LimitMill, limits: LimitSetting[]) => LIVE_IDS_OF[mill].filter((id) => hasLimit(limits.find((l) => l.id === id) ?? null));
 
 export async function millAlerts(env: Env, mill: LimitMill, nowMs = Date.now()): Promise<AlertsReport> {
   const doc = await loadSettings(env);
   const limits = limitsOf(doc, mill);
   const sec = alertSection(doc, mill);
   const daily = dailyWithLimit(limits);
-  const live = mill === 'rmd' ? liveWithLimit(limits) : [];
+  const live = liveWithLimit(mill, limits);
   const got = await sharedFresh(`alerts:${mill}:${daily.join(',')}:${live.join(',')}`, READ_FRESH_MS, () => collect(env, mill, daily, nowMs, live), nowMs);
   const alarms = alarmsOf(mill, got, limits, sec);
   const rules = ruleDefs(mill, limits).map((d) => ruleInfo(d, sec));

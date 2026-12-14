@@ -1192,3 +1192,29 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   the sheet's kWh — the plant to say what their figure includes. Tests: unit rms-costing (5, made-up), lsm-costing still
   6 / 6; e2e sheet-costing (LSM + RMS, 4 pass); wiring: RMS condition analytics card list updated (now passes — off
   KNOWN_FAILURES with the old LSM row), the CA inputs tests removed. Not committed.
+- **14 Dec 2026** — **Report Builder user guide** for the plant (the user: "a simple guidebook to setting up a report
+  format … for someone not tech savvy"; they cannot open claude.ai links, so files): `docs/guides/Report_Builder_Guide.html`
+  (one file, screenshots inside) and `.pdf` (A4, 20 pages). 12 steps (import → keep exact layout → link a box → Calculate /
+  Over → a whole column → check / unlink → name, Shared, Save → Library → Generate → download), a "which value to pick"
+  table, ready-made formats, a problems table, a one-box reminder. Screenshots from the real RMD screen with a made-up
+  sample sheet (not a plant format); a temporary Playwright script took them and was moved out of the repo. Found while
+  writing: (1) **"Keep my exact Excel layout" is offered only when the sheet has 3+ merged boxes or 2+ sheets** —
+  otherwise the import goes straight to "Detect & map" (the guide says: merge the title and a heading in Excel, import
+  again); (2) on import the builder auto-links boxes by their labels and can guess wrong (the sample's empty Unit box
+  got the power factor) — the guide says to check and Unlink. Form list refreshes every 6 h, fields every 10 min.
+  Not committed.
+- **14 Dec 2026** — **HSM live alerts: roll force, motor current, finishing stand temperature** (plant sheet `ISSUE HSM.xlsx`,
+  repo root, gitignored; the user: the one HSM temperature in the historian is the finishing stand; roll force and current
+  alert **above** the plant's numbers; RM temperature, F6 temperature and billet heater exit temperature ignored — not in
+  the historian or any form). Limits (`config/limits.ts` HSM_LIVE_STANDS, approval plant): roll force R1–R5 345 t, F1–F2
+  310 t, F3–F6 345 t; motor current R1–R2 756 A, R3–R4 1040 A, R5 1170 A, F1–F2 1450 A, F3–F6 2160 A; finishing stand
+  min 930 °C. Groups "Roll force (live)", "Motor current (live)", "Billet temperature (live)". Reader `liveHsm`
+  (alerts/readings.ts), last 6 h like RMD: force and current = **each minute's peak** (the limits sit near pass peaks — R2
+  peaked 348 t on 11–14 Dec while a minute's mean never passed ~220 t), raise on 1 minute; temperature
+  (`HSM_FINISHING_TEMP`, Finishing Mill · General · Billet_Temperature) = each minute's median of readings above 600 °C
+  (it rests near 250 °C with no billet; a billet reads ~910–980 °C), raise after 2 minutes. `LIVE_IDS_OF` per mill,
+  `liveSustainOf`; alert wording from the group ("R2: roll force 352 t, above the max of 345 t (since 14 Dec 14:05)").
+  Checked on real data (replayed 14 Dec 02:00 UTC: R1 current worst 846 A, finishing stand worst 915 °C). **R1 current
+  756 A will alert often**: R1 runs ~675 A and peaked 1,062 A (over 756 A in ~640 minutes of 11–14 Dec) — the plant's
+  number, kept as given. Tests: unit alerts +4 (31 pass), settings 13 pass; e2e hsm-live-alerts (Settings tables and
+  Alerts rules). Needs a backend + alert sender redeploy. Not committed.
