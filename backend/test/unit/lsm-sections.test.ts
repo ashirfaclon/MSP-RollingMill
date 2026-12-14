@@ -3,8 +3,9 @@ import { describe, expect, test } from 'vitest';
 import type { InsightEntry } from '../../src/integrations/logbook/client';
 import { billetName, sectionName, sectionRuns } from '../../src/modules/lsm/sections.service';
 
-const e = (date: string, shift: string, section: string, start: string, billet = '110X110MM', remarks = ''): InsightEntry =>
-  ({ result: { date: `${date}T00:00:00`, shift, section, 'billet-size': billet, 'start-time': `2026-12-20T${start}:00`, remarks } }) as unknown as InsightEntry;
+const e = (date: string, shift: string, section: string, start: string, billet = '110X110MM', remarks = '', filed = ''): InsightEntry =>
+  ({ result: { date: `${date}T00:00:00`, shift, section, 'billet-size': billet, 'start-time': `2026-12-20T${start}:00`, remarks }, createdAt: filed }) as unknown as InsightEntry;
+const at = (hhmm: string) => `2026-12-12T${hhmm}:00.000Z`;
 
 describe('LSM sections rolled', () => {
   test('names as the plant\'s stock list does', () => {
@@ -16,19 +17,22 @@ describe('LSM sections rolled', () => {
     expect(billetName('')).toBeNull();
   });
 
-  test('a shift\'s entries back to back with one section are one run; a change is a new run; ordered on the 09:00 mill day', () => {
+  test('a shift\'s entries back to back with one section are one run; a change is a new run; Day, then Night, in filed order', () => {
     const runs = sectionRuns([
-      // Filed out of order; the night runs past midnight still come after the day's.
-      e('2026-12-11', 'NIGHT', 'A65X65X5', '04:35'),
-      e('2026-12-11', 'DAY', 'A65X65X8', '17:35'),
-      e('2026-12-11', 'DAY', 'A65X65X6', '13:30'),
-      e('2026-12-11', 'DAY', 'A65X65X6', '14:00'),
-      e('2026-12-11', 'NIGHT', 'A65X65X6', '06:20'),
-      e('2026-12-11', 'NIGHT', 'A65X65X5', '22:00'),
+      // Read newest first, as the logbook returns them. Typed times are not trusted for the order: a night entry at
+      // "13:00" (a slip) still sits where it was filed, and a stray DAY entry filed among the night's joins the day.
+      e('2026-12-11', 'NIGHT', 'A65X65X6', '06:20', '110X110MM', '', at('09:50')),
+      e('2026-12-11', 'DAY', 'A65X65X6', '03:00', '110X110MM', '', at('09:49')),
+      e('2026-12-11', 'NIGHT', 'A65X65X5', '04:35', '110X110MM', '', at('09:48')),
+      e('2026-12-11', 'NIGHT', 'A65X65X5', '13:00', '110X110MM', '', at('09:47')),
+      e('2026-12-11', 'DAY', 'A65X65X8', '17:35', '110X110MM', '', at('09:46')),
+      e('2026-12-11', 'DAY', 'A65X65X6', '14:00', '110X110MM', '', at('09:45')),
+      e('2026-12-11', 'DAY', 'A65X65X6', '13:30', '110X110MM', '', at('09:44')),
     ]);
     expect(runs).toEqual([
       { date: '2026-12-11', shift: 'Day', section: 'A 65×65×6', billet: '110×110 mm' },
       { date: '2026-12-11', shift: 'Day', section: 'A 65×65×8', billet: '110×110 mm' },
+      { date: '2026-12-11', shift: 'Day', section: 'A 65×65×6', billet: '110×110 mm' },
       { date: '2026-12-11', shift: 'Night', section: 'A 65×65×5', billet: '110×110 mm' },
       { date: '2026-12-11', shift: 'Night', section: 'A 65×65×6', billet: '110×110 mm' },
     ]);

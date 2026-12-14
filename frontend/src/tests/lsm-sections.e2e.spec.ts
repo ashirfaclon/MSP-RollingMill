@@ -65,6 +65,19 @@ test('LSM Sections rolled: the last entered and the period\'s runs, as the API, 
     await panel.scrollIntoViewIfNeeded();
     await page.screenshot({ path: `${SHOTS}/lsm-sections-dec-${w}.png` });
 
+    // The drill-down: the period's runs with the Data source and Formula boxes, as every other panel.
+    await last.click();
+    const drawer = page.getByRole('dialog', { name: 'Sections rolled' });
+    await expect(drawer.getByRole('table', { name: 'Sections rolled, every run of the period' }).locator('tbody tr')).toHaveCount(dec.runs.length);
+    const source = drawer.getByRole('region', { name: 'Data source' });
+    await expect(source).toContainText('Light Structure Mill → LSM Production Sheet → PRODUCTION SHEET');
+    await expect(source).toContainText('Section, Billet Size, Date, Shift');
+    await expect(drawer.getByRole('region', { name: 'Formula' })).toContainText('Run = back-to-back entries of one date and shift with the same section and billet');
+    await source.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: `${SHOTS}/lsm-sections-drawer-${w}.png` });
+    await page.keyboard.press('Escape');
+    await expect(drawer).toBeHidden();
+
     // Current Year: the whole list, scrolling inside the panel.
     await preset(page, 'Current Year');
     const yr = (await (await page.request.get(`${API}?from=2026-01-01&to=2026-12-14`)).json()) as Report;

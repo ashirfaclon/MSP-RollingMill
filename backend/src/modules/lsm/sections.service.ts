@@ -4,9 +4,11 @@
  * (110X110MM, 125X125MM). The sheet is filled after the run — a median of about a day later (seen 14 Dec 2026) — so
  * this is the last section ENTERED, never the one rolling now (understood by the user).
  *
- * Within a date the runs are ordered by their start time on the LSM mill day (09:00 → 09:00 IST: the form stamps the
- * times with the day it was filled, so only the clock is used, as the running rate does). Entries of the same shift
- * back to back with the same section and billet are one run. An entry with no section, or remarked "test", is left out.
+ * Within a date the runs are ordered by the plant's shift (Day, then Night), then by the order the entries were filed —
+ * the sheet is filled run by run, in sequence. The typed start / end times are not used for the order: they are often
+ * slips (4 Dec 2026: a DAY entry at 03:00, a NIGHT one 13:00 → 23:00, night times on a 12-hour clock). An entry with no
+ * shift is placed by its start time (before 21:00 = with the day). Entries of the same shift back to back with the same
+ * section and billet are one run. An entry with no section, or remarked "test", is left out.
  * Sections are named as Finished stock by size names them: MC125X65 → MC 125×65, A65X65X6 → A 65×65×6.
  */
 import type { Env } from '../../config/env';
@@ -37,6 +39,12 @@ const offsetOf = (v: unknown): number | null => {
   const m = /(?:T|^)(\d{1,2}):(\d{2})/.exec(String(v ?? ''));
   return m ? (Number(m[1]) * 60 + Number(m[2]) - DAY_START_MIN + 1440) % 1440 : null;
 };
+/** Day 0, Night 1; no shift: by its start time (the day shift is the mill day's first 12 hours). */
+const shiftRank = (shift: LsmSectionRun['shift'], start: unknown) => {
+  if (shift) return shift === 'Day' ? 0 : 1;
+  const at = offsetOf(start);
+  return at !== null && at < 720 ? 0 : 1;
+};
 
 /** Every run in the entries, oldest first. */
 export function sectionRuns(entries: InsightEntry[]): LsmSectionRun[] {
@@ -47,10 +55,13 @@ export function sectionRuns(entries: InsightEntry[]): LsmSectionRun[] {
     const raw = String(res['section'] ?? '').trim();
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !raw) return [];
     const shift = RMD_SHIFTS.find((s) => s.toUpperCase() === String(res['shift'] ?? '').trim().toUpperCase()) ?? null;
-    return [{ date, shift, section: sectionName(raw), billet: billetName(String(res['billet-size'] ?? '')), at: offsetOf(res['start-time']) ?? 1440, i }];
+    return [{
+      date, shift, section: sectionName(raw), billet: billetName(String(res['billet-size'] ?? '')),
+      rank: shiftRank(shift, res['start-time']), filed: String(e.createdAt ?? ''), i,
+    }];
   });
-  // Date, then the start on the mill day; entries with no time keep their filed order at the end of their date.
-  rows.sort((a, b) => a.date.localeCompare(b.date) || a.at - b.at || a.i - b.i);
+  // Date, then the shift, then the order filed (the entries' own order when the filing time is missing).
+  rows.sort((a, b) => a.date.localeCompare(b.date) || a.rank - b.rank || a.filed.localeCompare(b.filed) || a.i - b.i);
   const runs: LsmSectionRun[] = [];
   for (const r of rows) {
     const p = runs[runs.length - 1];

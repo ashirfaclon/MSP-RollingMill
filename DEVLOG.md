@@ -1223,8 +1223,11 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   entry · <date>" in amber when it is before the period, e.g. Today before the sheet is filled), right every run of the
   period, newest first (Date · Shift · Section · Billet), scrolling inside the panel; a line under it says it is filled
   after the run, not the section rolling now. Source: LSM Production Sheet (`section`, `billet-size`, `date`, `shift`,
-  `start-time` for order). A run = back-to-back entries of one date and shift with the same section and billet; ordered on
-  the 09:00 mill day by the start clock time; no section or a "test" remark left out. Names as Finished stock by size
+  `start-time` only to place an entry with no shift). A run = back-to-back entries of one date and shift with the same
+  section and billet; ordered by date, Day then Night, then the order filed — the typed times are often slips (4 Dec: a DAY
+  entry at 03:00, a NIGHT one 13:00 → 23:00), which first mixed Day and Night rows; no section or a "test" remark left out.
+  Drill-down (title, last section or a row): the period's runs with the Data source and Formula boxes, as every panel
+  (the user, 14 Dec 2026: missed at first). Names as Finished stock by size
   (MC125X65 → MC 125×65, 110X110MM → 110×110 mm). Real data: entries since 2 Sep 2026, 18 sections, sections do change
   within a shift (11 Dec Day: A 65×65×6 then A 65×65×8). Backend `modules/lsm/sections.service.ts`, `GET
   /api/lsm/sections`, contract `LsmSectionsReport`; frontend `components/lsm/LsmSections.tsx` + `lsm.css`. Tests: unit
