@@ -15,6 +15,7 @@ import { lsmPlan, LSM_SHEET_FORM } from './plan.service';
 import { formRunningRate } from './running-rate.service';
 import { lsmDriveTemp } from './drive-temp.service';
 import { lsmMillLoad } from './mill-load.service';
+import { lsmSections } from './sections.service';
 import { isDate } from '../hsm/production.service';
 import { HttpError } from '../../shared/http-error';
 
@@ -62,6 +63,12 @@ export async function lsmRoutes(app: FastifyInstance) {
   app.get('/mill-load', { config: { errorCode: 'lsm_mill_load_failed' } }, async (req) => {
     const { from, to } = parseRange(searchParams(req));
     return lsmMillLoad(loadEnv(), from, to);
+  });
+
+  /** The sections rolled in the period and the last one entered, from the LSM Production Sheet. */
+  app.get('/sections', { config: { errorCode: 'lsm_sections_failed' } }, async (req) => {
+    const { from, to } = parseRange(searchParams(req));
+    return lsmSections(loadEnv(), from, to);
   });
 
   app.get('/running-rate', { config: { errorCode: 'lsm_running_rate_failed' } }, async (req) => {

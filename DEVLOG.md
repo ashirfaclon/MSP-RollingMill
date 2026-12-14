@@ -1218,3 +1218,15 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   756 A will alert often**: R1 runs ~675 A and peaked 1,062 A (over 756 A in ~640 minutes of 11–14 Dec) — the plant's
   number, kept as given. Tests: unit alerts +4 (31 pass), settings 13 pass; e2e hsm-live-alerts (Settings tables and
   Alerts rules). Needs a backend + alert sender redeploy. Not committed.
+- **14 Dec 2026** — **LSM Sections rolled** (the user: build the section part; agreed it cannot be live). New panel on LSM
+  Visualization under Production vs plan / Finished stock: left "Last section entered" (section, billet, date · shift; "Last
+  entry · <date>" in amber when it is before the period, e.g. Today before the sheet is filled), right every run of the
+  period, newest first (Date · Shift · Section · Billet), scrolling inside the panel; a line under it says it is filled
+  after the run, not the section rolling now. Source: LSM Production Sheet (`section`, `billet-size`, `date`, `shift`,
+  `start-time` for order). A run = back-to-back entries of one date and shift with the same section and billet; ordered on
+  the 09:00 mill day by the start clock time; no section or a "test" remark left out. Names as Finished stock by size
+  (MC125X65 → MC 125×65, 110X110MM → 110×110 mm). Real data: entries since 2 Sep 2026, 18 sections, sections do change
+  within a shift (11 Dec Day: A 65×65×6 then A 65×65×8). Backend `modules/lsm/sections.service.ts`, `GET
+  /api/lsm/sections`, contract `LsmSectionsReport`; frontend `components/lsm/LsmSections.tsx` + `lsm.css`. Tests: unit
+  lsm-sections (3, made-up); e2e lsm-sections (Today, 1–14 Dec, Current Year × 1366 / 1920, against the API, no
+  overflow). Not committed.

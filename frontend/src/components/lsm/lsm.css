@@ -1,0 +1,16 @@
+/* LSM · Sections rolled: the last section entered beside the period's list. */
+.lsm-sec { gap: 10px; }
+.lsm-sec-grid { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 2.2fr); gap: 16px; align-items: stretch; min-width: 0; }
+.lsm-sec-last {
+  display: flex; flex-direction: column; justify-content: center; gap: 6px; min-width: 0;
+  padding: 12px 14px; border: 1px solid var(--border-soft); border-radius: var(--radius-sm, 6px); background: var(--panel-2);
+}
+.lsm-sec-k { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.lsm-sec-name { font-size: 26px; font-weight: 800; line-height: 1.1; color: var(--text); overflow-wrap: anywhere; }
+.lsm-sec-meta { font-size: 12px; color: var(--text-2); }
+.lsm-sec-list { min-width: 0; display: flex; flex-direction: column; }
+.lsm-sec-scroll { max-height: 220px; overflow: auto; border-radius: var(--radius-sm, 6px); }
+.lsm-sec-scroll thead th { position: sticky; top: 0; z-index: 1; }
+@media (max-width: 900px) {
+  .lsm-sec-grid { grid-template-columns: minmax(0, 1fr); }
+}

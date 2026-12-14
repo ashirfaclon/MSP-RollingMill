@@ -22,6 +22,8 @@
  *   Running rate          PRODUTION_MT ÷ running hours calculated from the LSM Production Sheet's runs.
  *   Finished stock card   the total of Finished stock by size, dated; no Order allocation panel
  *                         (the user, 31 Oct 2026).
+ *   Sections rolled       the LSM Production Sheet's Section and Billet Size: the last section entered and every run
+ *                         of the period with its date and shift — filled after the run, so never live (the user, 14 Dec 2026).
  * No mill mimic on LSM (the user, 16 Oct 2026).
  */
 import { useState, type KeyboardEvent } from 'react';
@@ -38,6 +40,7 @@ import '@/components/visualization/visualization.css';
 import { fixed } from '@/lib/num';
 import { useSelection } from '@/services/hsmProduction';
 import LsmProductionDrawer, { BYPASS, useLsmProduction, type BypassKey } from './LsmProductionDrawer';
+import LsmSections from './LsmSections';
 import RmdStockBySize from '@/components/rmd/RmdStockBySize';
 import PowerKpiCard from '@/components/production/PowerKpiCard';
 import SpecificEnergyCard from '@/components/production/SpecificEnergyCard';
@@ -133,6 +136,11 @@ export default function LsmVisualization() {
           rate={<FormRunningRateFoot mill="lsm" />}
         />
         <RmdStockBySize mill="lsm" />
+      </div>
+
+      {/* The sections rolled, from the Production Sheet — the last entered, not live (the user, 14 Dec 2026). */}
+      <div className="rm-row rm-row--full">
+        <LsmSections />
       </div>
 
       <div className="rm-row rm-row--full">

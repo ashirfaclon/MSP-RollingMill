@@ -159,6 +159,31 @@ export interface FormRunningRateReport {
   totals: import('./rmd').RmdRatePeriod;
 }
 
+/** One stretch of one section on one date and shift, from the LSM Production Sheet. */
+export interface LsmSectionRun {
+  /** The plant date the sheet gives the run. */
+  date: string;
+  shift: 'Day' | 'Night' | null;
+  /** In the plant's names, as Finished stock by size: "MC 125×65", "A 65×65×6". */
+  section: string;
+  /** "110×110 mm"; null when not filled. */
+  billet: string | null;
+}
+
+/**
+ * GET /api/lsm/sections — the sections rolled, from the LSM Production Sheet. The sheet is filled after the run (often
+ * the next day), so `last` is the last section entered, not the one rolling now.
+ */
+export interface LsmSectionsReport {
+  from: string;
+  to: string;
+  logbook: { connection: 'up' | 'down'; message: string };
+  /** The last run entered with a date up to `to` (it may be before `from`); null when none in the month before. */
+  last: LsmSectionRun | null;
+  /** Every run dated in the period, newest first; a section kept through several entries of a shift is one run. */
+  runs: LsmSectionRun[];
+}
+
 /** One reading of LSM Mechanical → Drive Temp: a drive's bearing temperatures and gearbox oil. */
 export interface LsmDriveReading {
   /** The LSM mill day (09:00 → 09:00 IST) of the form's date-time. */
