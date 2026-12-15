@@ -163,6 +163,12 @@ export interface StockReport {
   sizes: StockSize[];
   /** Sizes below zero — more dispatched than received since `basis.from`. */
   negative: { sizes: number; mt: number };
-  /** Stock level at the end of each day, `basis.from` → `asOf`. */
-  daily: { date: string; inMt: number; outMt: number; stockMt: number }[];
+  /**
+   * Stock level at the end of each day, `basis.from` → `asOf`, and what moved it: `producedMt` the
+   * production received (PROD — the day's production), `dispatchedMt` the sales issued (SALE),
+   * `otherMt` the net of every other entry (M2M item-to-item transfers in − out, sales returns,
+   * adjustments). The plant, 15 Dec 2026: received must be the day's production, so transfers
+   * between sizes (in and out on the same day) are not counted as received or issued.
+   */
+  daily: { date: string; producedMt: number; dispatchedMt: number; otherMt: number; stockMt: number }[];
 }

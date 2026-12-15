@@ -259,7 +259,7 @@ test('finished stock: ERP stock ledger to the period end — the drawer from Ord
   // The dashboard's 7 days, by day; stock is the balance at the end of each.
   await expect(drawer.getByRole('button', { name: 'Daily' })).toHaveAttribute('aria-pressed', 'true');
   const table = drawer.getByRole('table', { name: 'Finished stock by period' });
-  await expect(table.locator('thead th')).toHaveText(['Period', 'Received (MT)', 'Issued (MT)', 'Stock at end (MT)']);
+  await expect(table.locator('thead th')).toHaveText(['Period', 'Received (MT)', 'Issued (MT)', 'Transfers & returns (MT)', 'Stock at end (MT)']);
   await expect(table.locator('tbody tr')).toHaveCount(7);
   await expect(table.locator('tbody tr').last().locator('td').last()).toHaveText(total);
   // The old tables are gone.

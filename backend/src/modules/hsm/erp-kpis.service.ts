@@ -368,12 +368,18 @@ export function stockReport(env: Env, asOf: string): StockReport {
   for (const o of openingRows) at(o.item).opening += o.mt;
 
   const byType = new Map<string, { inMt: number; outMt: number }>();
-  const byDay = new Map<string, { inMt: number; outMt: number }>();
+  // Per day: production received (PROD), sales issued (SALE) and the net of every other entry —
+  // M2M moves stock from one size to another (in and out the same day), so it is neither.
+  const byDay = new Map<string, { produced: number; dispatched: number; other: number }>();
   for (const m of stock?.moves ?? []) {
     if (m.date < basis.from || m.date > asOf) continue;
     const s = at(m.item); s.inMt += m.inMt; s.outMt += m.outMt;
     const t = byType.get(m.type) ?? { inMt: 0, outMt: 0 }; t.inMt += m.inMt; t.outMt += m.outMt; byType.set(m.type, t);
-    const d = byDay.get(m.date) ?? { inMt: 0, outMt: 0 }; d.inMt += m.inMt; d.outMt += m.outMt; byDay.set(m.date, d);
+    const d = byDay.get(m.date) ?? { produced: 0, dispatched: 0, other: 0 };
+    if (m.type === 'PROD') { d.produced += m.inMt; d.other -= m.outMt; }
+    else if (m.type === 'SALE') { d.dispatched += m.outMt; d.other += m.inMt; }
+    else d.other += m.inMt - m.outMt;
+    byDay.set(m.date, d);
   }
 
   const rows: StockSize[] = [...sizes].map(([item, s]) => {
@@ -390,9 +396,9 @@ export function stockReport(env: Env, asOf: string): StockReport {
   const openingMt = sum(rows.map((r) => r.openingMt));
   let level = openingMt;
   const daily = dateRange(basis.from, asOf).map((date) => {
-    const d = byDay.get(date) ?? { inMt: 0, outMt: 0 };
-    level += d.inMt - d.outMt;
-    return { date, inMt: round2(d.inMt), outMt: round2(d.outMt), stockMt: round2(level) };
+    const d = byDay.get(date) ?? { produced: 0, dispatched: 0, other: 0 };
+    level += d.produced - d.dispatched + d.other;
+    return { date, producedMt: round2(d.produced), dispatchedMt: round2(d.dispatched), otherMt: round2(d.other), stockMt: round2(level) };
   });
   const neg = rows.filter((r) => r.stockMt < -0.005);
   return {

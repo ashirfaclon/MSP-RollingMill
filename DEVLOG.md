@@ -1202,7 +1202,7 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   otherwise the import goes straight to "Detect & map" (the guide says: merge the title and a heading in Excel, import
   again); (2) on import the builder auto-links boxes by their labels and can guess wrong (the sample's empty Unit box
   got the power factor) — the guide says to check and Unlink. Form list refreshes every 6 h, fields every 10 min.
-  Not committed.
+  Committed (28c2721).
 - **14 Dec 2026** — **HSM live alerts: roll force, motor current, finishing stand temperature** (plant sheet `ISSUE HSM.xlsx`,
   repo root, gitignored; the user: the one HSM temperature in the historian is the finishing stand; roll force and current
   alert **above** the plant's numbers; RM temperature, F6 temperature and billet heater exit temperature ignored — not in
@@ -1217,7 +1217,7 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   Checked on real data (replayed 14 Dec 02:00 UTC: R1 current worst 846 A, finishing stand worst 915 °C). **R1 current
   756 A will alert often**: R1 runs ~675 A and peaked 1,062 A (over 756 A in ~640 minutes of 11–14 Dec) — the plant's
   number, kept as given. Tests: unit alerts +4 (31 pass), settings 13 pass; e2e hsm-live-alerts (Settings tables and
-  Alerts rules). Needs a backend + alert sender redeploy. Not committed.
+  Alerts rules). Needs a backend + alert sender redeploy. Committed (28ec3b8).
 - **14 Dec 2026** — **LSM Sections rolled** (the user: build the section part; agreed it cannot be live). New panel on LSM
   Visualization under Production vs plan / Finished stock: left "Last section entered" (section, billet, date · shift; "Last
   entry · <date>" in amber when it is before the period, e.g. Today before the sheet is filled), right every run of the
@@ -1232,4 +1232,18 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   within a shift (11 Dec Day: A 65×65×6 then A 65×65×8). Backend `modules/lsm/sections.service.ts`, `GET
   /api/lsm/sections`, contract `LsmSectionsReport`; frontend `components/lsm/LsmSections.tsx` + `lsm.css`. Tests: unit
   lsm-sections (3, made-up); e2e lsm-sections (Today, 1–14 Dec, Current Year × 1366 / 1920, against the API, no
-  overflow). Not committed.
+  overflow). Committed (8484540, drill-down 0582662).
+- **15 Dec 2026** — **HSM Finished stock drill-down: Received = the day's production** (the plant, via the user: "quantity
+  received should be the same number as that day's production"). Cause: Received was Σ QTYRECD of every ledger entry, so it
+  also counted **M2M item-to-item transfers** (stock moved from one size code to another — in and out the same day, no new
+  steel) and sales returns: 6 Dec production 107.5 MT showed Received 314.9 (207.3 M2M). Now per day (`StockReport.daily`:
+  `producedMt` / `dispatchedMt` / `otherMt` / `stockMt`): Received = PROD receipts, Issued = SALE issues, a new column
+  **Transfers & returns** = the net of every other entry (M2M in − out, SRET, ISTI/ADJI), signed, "—" when 0; stock at
+  end unchanged (adds up: day before + Received − Issued ± Transfers & returns). Formula and Data source boxes say so.
+  Checked on real data: Received = the ERP log-sheet production (Production card, ERP figure — not INFLUX) every day since
+  1 Apr 2026 but 27 May (89.51 vs 89.50, inside ERP); balance never breaks; 6 Dec 107.54 = Production card. Over Current
+  Year Transfers & returns is −550 MT net (more moved out of the counted finished items than in). Files:
+  `contracts/erp.ts`, `modules/hsm/erp-kpis.service.ts` (stockReport), `components/drill/StockDrawer.tsx`; wiring e2e header
+  updated. Temporary e2e (6 Dec vs the Production card, 1–14 Dec, Current Year, Today × 1366 / 1920, no overflow) passed and
+  was moved out. The user had not asked for a change at first — I started one and reverted; made after "ok make the
+  change". Needs a backend + frontend redeploy. Committed 15 Dec.
