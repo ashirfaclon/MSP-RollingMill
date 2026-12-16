@@ -21,6 +21,14 @@ const checkMonth = (m: unknown) => {
  */
 function costingStore<K extends string>(formId: string, keys: Record<K, string>, legacy: Partial<Record<K, string[]>> = {}) {
   const fields = Object.keys(keys) as K[];
+  /**
+   * The figures this backend has just saved, per month (the plant, 16 Dec 2026: a rate saved again "still shows the
+   * previous value"). Right after a save the logbook can still return the entry as it was, so the screens reloaded
+   * with the old figures and the plant saved again over the new ones. Read back until the logbook's entry is at least
+   * as new as the save; kept 10 minutes at most.
+   */
+  const justSaved = new Map<string, { at: number; savedAt: string; savedBy: string; values: Record<K, number> }>();
+  const JUST_SAVED_MS = 10 * 60_000;
   const entry = (body: CostingSaveBody<K>): Record<string, unknown> => {
     checkMonth(body?.month);
     const e: Record<string, unknown> = { month: mmYyyy(body.month) };
@@ -31,8 +39,13 @@ function costingStore<K extends string>(formId: string, keys: Record<K, string>,
     }
     return e;
   };
-  const save = (env: Env, body: CostingSaveBody<K>, filledBy: string): Promise<FormWrite> =>
-    saveFormEntries(formId, [entry(body)], (r) => String(r.month ?? ''), filledBy, env);
+  const save = async (env: Env, body: CostingSaveBody<K>, filledBy: string): Promise<FormWrite> => {
+    const e = entry(body);
+    const savedAt = new Date().toISOString();
+    const out = await saveFormEntries(formId, [e], (r) => String(r.month ?? ''), filledBy, env);
+    if (out.ok) justSaved.set(body.month, { at: Date.now(), savedAt, savedBy: filledBy, values: Object.fromEntries(fields.map((k) => [k, body.values[k]])) as Record<K, number> });
+    return out;
+  };
   const saved = async (env: Env, month: string): Promise<SavedCosting<K>> => {
     checkMonth(month);
     const empty: SavedCosting<K> = { month, saved: false, savedAt: null, savedBy: null, values: Object.fromEntries(fields.map((k) => [k, null])) as Record<K, null> };
@@ -41,6 +54,14 @@ function costingStore<K extends string>(formId: string, keys: Record<K, string>,
     const last = read.rows
       .filter((r) => String(r.result?.month ?? '') === mmYyyy(month))
       .sort((a, b) => String(b.createdAt ?? '').localeCompare(String(a.createdAt ?? '')))[0];
+    const mine = justSaved.get(month);
+    if (mine && Date.now() - mine.at > JUST_SAVED_MS) justSaved.delete(month);
+    else if (mine) {
+      const stamp = String(last?.metadata?.['editedAt'] ?? last?.createdAt ?? '');
+      // The logbook has not caught up with the save yet: the figures as saved.
+      if (!last || stamp < mine.savedAt) return { month, saved: true, values: mine.values, savedAt: mine.savedAt, savedBy: mine.savedBy || null };
+      justSaved.delete(month);
+    }
     if (!last) return empty;
     const meta = last.metadata ?? {};
     return {

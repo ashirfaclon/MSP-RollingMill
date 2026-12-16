@@ -55,7 +55,7 @@ export default function CostingInputs<K extends string>({ open, onClose, mill, f
     try {
       await postJson<FormSaveResult>(base, { month, values: Object.fromEntries(keys.map((k) => [k, Number(values[k])])) });
       setFrom(null);
-      setStatus({ kind: 'saved', text: `Saved for ${monthName(month)}. The costing updates within a minute.` });
+      setStatus({ kind: 'saved', text: `Saved for ${monthName(month)}. The costing now shows it.` });
     } catch (e) {
       setStatus({ kind: 'error', text: (e as Error).message });
     }

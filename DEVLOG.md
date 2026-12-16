@@ -1247,3 +1247,15 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   updated. Temporary e2e (6 Dec vs the Production card, 1–14 Dec, Current Year, Today × 1366 / 1920, no overflow) passed and
   was moved out. The user had not asked for a change at first — I started one and reverted; made after "ok make the
   change". Needs a backend + frontend redeploy. Committed 15 Dec.
+- **16 Dec 2026** — **RMD Edit costing: three plant issues** (the plant, via the user: "fix all three"). (1) **Sales
+  commission** "enter 500, it changes to 100; enter 0, 500 still shows": saving worked — Edit costing has an Online and an
+  Offline box (saved Dec: Online 0, Offline 500), and the Both column's Cost/Mt is the commission spread over both
+  productions (≈232), not a typed rate. The sheet's Mt cell on that row now shows the rate typed: `₹500/MT`; on Both
+  `Online ₹0/MT · Offline ₹500/MT` (— when no month is filled); Cost/Mt unchanged. (2) **Coal**: the row is just "Coal
+  Consumption" — no "@… kg". (3) **Rates "not updating"** (burning loss saved 3 times on 16 Dec 08:52–09:06; 35,000 kept):
+  right after a save the logbook can still return the entry as it was, so the reloaded screen showed the old figures and
+  the plant saved again. `costing.store.ts` now remembers each month it has just saved and returns those figures until
+  the logbook's entry is at least as new (10 min at most) — all four mills' costing. Save message "The costing now shows
+  it." Formula lines updated (sales commission's Mt column; coal no kg/MT). Tests: unit costing-just-saved (2, stubbed
+  logbook), rmd-costing 9; e2e rmd-costing (sample: rates on each tab, coal name; real: every tab × Today / Current Year ×
+  1366 / 1920) pass; real Dec checked on each tab. Needs a backend + frontend redeploy. Committed 16 Dec.

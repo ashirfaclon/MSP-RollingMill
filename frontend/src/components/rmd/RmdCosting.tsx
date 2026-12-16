@@ -55,7 +55,7 @@ export function RmdCostingCards({ c, onOpen }: { c: RmdCostingView; onOpen: () =
 }
 
 const mt = (v: number | null | undefined) => (v == null ? '—' : fixed(v, 2));
-/** The sheet's own row names; coal says its kg/MT, as the sheet's "Coal Consumption @… kg". */
+/** The sheet's own row names. Coal is just "Coal Consumption" — no "@… kg" (the plant, 16 Dec 2026). */
 const SHEET_NAME: Record<string, string> = {
   missRoll: 'Miss roll', endCut: 'Endcut', chipOff: 'Chip off', burningLoss: 'Burning Loss', shortLength: 'Short Length',
   power: 'Power Consumption (Kwh/Mt)', roll: 'Roll Consumption', store: 'Store Consumption', branding: 'Branding', salary: 'Salary',
@@ -63,9 +63,18 @@ const SHEET_NAME: Record<string, string> = {
   salesCommission: 'Sales Commission/Bandhan',
 };
 const OFFLINE_ONLY = new Set(['coal', 'pci', 'reheating']);
-const nameOf = (l: RmdCostLine) => (l.key === 'coal'
-  ? `Coal Consumption${l.kgPerMt != null && l.kgPerMt > 0 ? ` @${fixed(l.kgPerMt, 2)} kg` : ''}`
-  : SHEET_NAME[l.key] ?? l.label);
+const nameOf = (l: RmdCostLine) => (l.key === 'coal' ? 'Coal Consumption' : SHEET_NAME[l.key] ?? l.label);
+/**
+ * Sales commission's Mt cell: the ₹/MT typed in Edit costing — on Online + Offline both rates, since its Cost/Mt there is
+ * the commission spread over both productions (Online 0, Offline 500 → about 232), not a rate anyone typed (the plant,
+ * 16 Dec 2026: "I enter 500, it changes to 100").
+ */
+const typedRate = (v: number | null | undefined) => (v == null ? '—' : `₹${fixed(v, 0)}/MT`);
+function commissionRates(r: RmdCostingReport, mode: RmdModeSel): string {
+  const rate = (m: 'online' | 'offline') => r.columns[m].lines.find((l) => l.key === 'salesCommission')?.rate;
+  if (mode !== 'all') return typedRate(rate(mode));
+  return rate('online') == null && rate('offline') == null ? '—' : `Online ${typedRate(rate('online'))} · Offline ${typedRate(rate('offline'))}`;
+}
 
 /** The plant's sheet for the tab: every row and the Conversion cost; Edit costing. */
 export function RmdCostingPanel({ c }: { c: RmdCostingView }) {
@@ -79,7 +88,7 @@ export function RmdCostingPanel({ c }: { c: RmdCostingView }) {
         <>
           {r.missing.length > 0 && <p className="v-warn hc-note">Costing not filled for {list(r.missing)} — Edit costing.</p>}
           {/* As the plant's sheet, and nothing it doesn't have (the user, 9 Dec 2026): Particular · Mt · % · Cost/Mt. As the
-              sheet, power's kWh/MT and the month's ₹ sit in the Mt column, coal's kg/MT in its name. */}
+              sheet, power's kWh/MT and the month's ₹ sit in the Mt column; sales commission's there is its typed rate. */}
           <div className="pd-table-wrap">
             <table className="grid pd-table hc-table" aria-label="RMD conversion cost sheet">
               <thead><tr><th>Particular</th><th className="r">Mt</th><th className="r">%</th><th className="r">Cost/Mt</th></tr></thead>
@@ -92,7 +101,7 @@ export function RmdCostingPanel({ c }: { c: RmdCostingView }) {
                   return (
                     <tr key={l.key}>
                       <td><b>{nameOf(l)}</b></td>
-                      <td className="num r">{off || l.key === 'salesCommission' ? '' : l.group === 'loss' ? mt(l.qty) : l.group === 'power' ? rs2(l.kwhPerMt) : rs0(l.rs)}</td>
+                      <td className="num r">{off ? '' : l.key === 'salesCommission' ? commissionRates(r, c.mode) : l.group === 'loss' ? mt(l.qty) : l.group === 'power' ? rs2(l.kwhPerMt) : rs0(l.rs)}</td>
                       <td className="num r">{l.group === 'loss' ? (l.pct == null ? '—' : `${fixed(l.pct, 2)} %`) : ''}</td>
                       <td className="num r">{off ? '' : rs2(l.rsPerMt)}</td>
                     </tr>
@@ -114,9 +123,9 @@ const FORMULA = [
   'Billet consumption = finish production (Prime + SL) + miss roll + end cut + chip off + burning loss',
   'Miss roll, end cut, chip off, burning loss, short length: % = MT ÷ billet consumption × 100; ₹/MT = MT × the row\'s rate ÷ billet consumption',
   'Power ₹/MT = kWh/MT (the dashboard\'s: ERP TOTAL_POWER_CONSUMPTION ÷ Prime + SL of the rolling) × ₹/kWh',
-  'Coal ₹/MT = coal MT (ERP, Offline) × ₹ per MT of coal ÷ finish production — Offline only; kg/MT as the dashboard\'s',
+  'Coal ₹/MT = coal MT (ERP, Offline) × ₹ per MT of coal ÷ finish production — Offline only',
   'Roll, store, branding, contractor, loading contractor: the month\'s ₹ split between Online and Offline by production, ÷ finish production; salary Online only; PCI, re-heating furnace Offline only',
-  'Sales commission / Bandhan: ₹/MT of each rolling\'s production — one rate for Online, one for Offline',
+  'Sales commission / Bandhan: ₹/MT of each rolling\'s production — one rate for Online, one for Offline; the Mt column shows the rate typed (Online + Offline: both). Cost/Mt on Online + Offline = Online ₹ + Offline ₹ ÷ both productions',
   'Conversion cost = every row\'s ₹/MT added (the sheet\'s row 23). Online + Offline: ₹ and MT added. Part of a month: the days\' ERP MT, the month\'s rates, typed ₹ by the share of the month\'s days',
 ];
 
