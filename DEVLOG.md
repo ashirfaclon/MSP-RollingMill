@@ -1259,3 +1259,12 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   it." Formula lines updated (sales commission's Mt column; coal no kg/MT). Tests: unit costing-just-saved (2, stubbed
   logbook), rmd-costing 9; e2e rmd-costing (sample: rates on each tab, coal name; real: every tab × Today / Current Year ×
   1366 / 1920) pass; real Dec checked on each tab. Needs a backend + frontend redeploy. Committed 16 Dec.
+- **17 Dec 2026** — **Report Builder Save / Save as / Delete failed on the live dashboard** (the plant: "save and save AS
+  not working", toast "Not saved: Failed to fetch", RMD and HSM). Cause: the backend's CORS allowed only GET, POST,
+  OPTIONS; the builder saves a report with PUT and deletes with DELETE, and on the live site the frontend and backend are
+  different origins, so the browser's preflight was refused and the save never sent (live logs 17 Dec: OPTIONS
+  `/api/reports/rmd/templates/t_…` answered 204, no PUT ever followed; no PUT/DELETE in any kept log). Never seen in
+  testing because dev is one origin. Fix: `plugins/security.ts` methods + PUT, DELETE (only the builder's template save and
+  delete use them). Test: api.test CORS — a PUT and a DELETE preflight from the frontend origin list the method (fails on
+  the old setting). Needs a backend redeploy. Committed 17 Dec. Note: the dev copy's "VCB-1 Daily Power Register"
+  (rmd/t_rs0v0p, no owner) is from my own 15 Dec walkthrough script, not the user's — the user's report was never saved.

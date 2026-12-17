@@ -18,7 +18,9 @@ export default fp(async function security(app: FastifyInstance, opts: { config: 
 
   await app.register(cors, {
     origin: config.CORS_ORIGINS.includes('*') ? true : config.CORS_ORIGINS.length ? config.CORS_ORIGINS : false,
-    methods: ['GET', 'POST', 'OPTIONS'],
+    // PUT and DELETE: the Report Builder saves (PUT) and deletes (DELETE) reports from another origin (the plant,
+    // 17 Dec 2026: "Not saved: Failed to fetch" — the browser's preflight was refused, so the save was never sent).
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization', 'X-Request-Id'],
     exposedHeaders: ['X-Request-Id'],
     maxAge: 600,

@@ -82,6 +82,19 @@ describe('CORS', () => {
     expect(pre.statusCode).toBe(204);
     expect(String(pre.headers['access-control-allow-headers']).toLowerCase()).toContain('authorization');
   });
+
+  test('the Report Builder may save (PUT) and delete (DELETE) a report from the frontend origin', async () => {
+    // The plant, 17 Dec 2026: "Not saved: Failed to fetch" — the preflight did not list PUT, so the browser never sent the save.
+    for (const method of ['PUT', 'DELETE']) {
+      const pre = await app.inject({
+        method: 'OPTIONS', url: '/api/reports/rmd/templates/t_abc',
+        headers: { origin: FRONTEND, 'access-control-request-method': method, 'access-control-request-headers': 'authorization,content-type' },
+      });
+      expect(pre.statusCode).toBe(204);
+      expect(pre.headers['access-control-allow-origin']).toBe(FRONTEND);
+      expect(String(pre.headers['access-control-allow-methods']).split(',').map((m) => m.trim())).toContain(method);
+    }
+  });
 });
 
 describe('HSM range routes reject bad input with a named error', () => {
