@@ -9,6 +9,10 @@
  *                             is shown in litres (the client, 16 Oct 2026), from each tank's size.
  * Groups (the user): roughing = 20" and 16" R stands; route / diverter = intermill, NC stands
  * (line 1) and OC stands (line 2). An entry remarked "test" is left out.
+ * Continuous stands by rolling size (the plant, 17 Dec 2026): only stands 1 … n of a line run at a size
+ * (config/equipment.ts RMD_STANDS_BY_SIZE — Old Continuous reads its "Size 1", New Continuous its "Size 2").
+ * The others are not running: their readings (the operators type 0) are not readings — not shown, not in
+ * the hottest, the trend or the alerts; the stand shows NA ("not running at 10 mm").
  * Each form has two dates (the user, 16 Oct 2026): "Date" is the day the readings are for — it
  * places the entry; "Time" is when the form was filled — it only orders two entries of one day.
  *
@@ -21,7 +25,7 @@
  * late, so the read takes everything submitted from a month before the period.
  */
 import type { Env } from '../../config/env';
-import { RMD_OIL_TANK_DEFAULTS } from '../../config/equipment';
+import { RMD_OIL_TANK_DEFAULTS, RMD_STANDS_BY_SIZE } from '../../config/equipment';
 import { capacityL, rmdTankSizes, type TankSize } from '../forms-db/equipment.store';
 import { judge, limitsInUse, limitsOf } from '../settings/settings.store';
 import type { LimitSetting } from '../../contracts';
@@ -63,6 +67,26 @@ export function bearingOf(form: string, field: string): { equipment: string; poi
   if (!m) return null;
   const bearing = m[3] && m[3] !== '1' ? ` B${m[3]}` : '';
   return { equipment: m[1] ? `${def.equipment} ${m[1]}` : def.equipment, point: `${PART[m[2]]}${bearing} ${m[4].toUpperCase()} side` };
+}
+
+/**
+ * The entry's rolling size and how many of its line's stands ran at it; null where the form has no size
+ * table, or the size is blank or not in the table (then every stand counts, as before).
+ */
+export function standsRun(form: string, res: Record<string, unknown>): { sizeMm: number; running: number; stands: number } | null {
+  const t = RMD_STANDS_BY_SIZE.find((x) => x.form === form);
+  if (!t) return null;
+  const m = /(\d+(?:\.\d+)?)/.exec(String(res[t.sizeField] ?? ''));
+  const sizeMm = m ? Number(m[1]) : NaN;
+  const running = t.runningBySizeMm[sizeMm];
+  return running ? { sizeMm, running, stands: t.stands } : null;
+}
+
+/** A bearing field of a stand not running at the entry's size: "old-c-stand-5-…" at 10 mm (OC 1–4 run). */
+export function notRunningField(form: string, field: string, res: Record<string, unknown>): boolean {
+  const run = standsRun(form, res);
+  const m = /^(?:old|new)-c-stand-(\d+)-/.exec(field);
+  return !!run && !!m && Number(m[1]) > run.running;
 }
 
 /** Oil tanks → group and label, by the field stem (level: "20-r-stand", temperature: "20-r-stand-c") — config/equipment.ts. */
@@ -131,6 +155,7 @@ export function bearingGroup(entries: Entry[], group: AssetGroup, limits: RmdLim
     if (!cur || later(e, cur)) latestByForm.set(e.form, e);
   }
   const readingsOf = (e: Entry): RmdReading[] => Object.entries(e.res).flatMap(([field, v]) => {
+    if (notRunningField(e.form, field, e.res)) return [];   // a stand not running at the entry's size
     const b = bearingOf(e.form, field);
     const c = num(v);
     return b && c !== null ? [withLimits({ ...b, value: c, at: e.date }, bearingLimits(b.point, limits))] : [];
@@ -145,7 +170,14 @@ export function bearingGroup(entries: Entry[], group: AssetGroup, limits: RmdLim
   }).filter((x): x is NonNullable<typeof x> => x !== null);
   // History: every bearing of each entry, oldest first.
   const history = [...mine].sort(order).flatMap((e) => readingsOf(e).map((r) => ({ at: e.date, time: e.time, equipment: r.equipment, point: r.point, value: r.value })));
-  return { latest, max, trend, history, entries: mine.length };
+  // The stands not running at each form's latest entry: NA, with the size.
+  const notRunning = [...latestByForm.values()].flatMap((e) => {
+    const run = standsRun(e.form, e.res);
+    if (!run) return [];
+    const name = BEARING_FORMS[e.form].equipment;
+    return Array.from({ length: run.stands - run.running }, (_, i) => ({ equipment: `${name} ${run.running + i + 1}`, sizeMm: run.sizeMm, at: e.date }));
+  });
+  return { latest, max, trend, history, notRunning, entries: mine.length };
 }
 
 export function oilGroup(entries: Entry[], group: AssetGroup, sizes: Map<string, TankSize> = DEFAULT_TANK_SIZES, limits: RmdLimits = DEFAULT_LIMITS): Omit<RmdOilGroup, 'levelLastDate' | 'temperatureLastDate'> {
@@ -178,7 +210,7 @@ export type RmdLastDates = Record<AssetGroup, Record<Kind, string | null>>;
 /** Whether an entry has a reading of that kind for the group: a bearing of its stands, or one of its tanks. */
 function carries(e: Entry, group: AssetGroup, kind: Kind): boolean {
   if (kind === 'bearing') {
-    return BEARING_FORMS[e.form]?.group === group && Object.entries(e.res).some(([f, v]) => bearingOf(e.form, f) !== null && num(v) !== null);
+    return BEARING_FORMS[e.form]?.group === group && Object.entries(e.res).some(([f, v]) => bearingOf(e.form, f) !== null && !notRunningField(e.form, f, e.res) && num(v) !== null);
   }
   const [form, suffix] = kind === 'level' ? ['oil-tank-level', ''] : ['oil-tank-temperature', '-c'];
   return e.form === form && TANKS.some(([stem, g]) => g === group && num(e.res[stem + suffix]) !== null);
@@ -243,6 +275,7 @@ export async function rmdAlertReadings(env: Env, from: string, to: string) {
     const at = `${e.date} ${e.time ?? ''}`.trim();
     if (BEARING_FORMS[e.form]) {
       for (const [field, v] of Object.entries(e.res)) {
+        if (notRunningField(e.form, field, e.res)) continue;   // a stand not running at the entry's size
         const b = bearingOf(e.form, field); const c = num(v);
         if (b && c !== null) readings.push({ limitId: b.point.startsWith('Flywheel') ? 'flywheel-temp' : 'bearing-temp', asset: b.equipment, point: b.point, value: c, day: e.date, at, source: 'bearings' });
       }

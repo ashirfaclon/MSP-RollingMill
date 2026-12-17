@@ -205,6 +205,8 @@
 .brb-in { font-size: 10.5px; font-weight: 700; fill: #fff; paint-order: stroke; stroke: rgba(0, 0, 0, 0.25); stroke-width: 2px; }
 .brb-stand { font-size: 11.5px; font-weight: 700; fill: var(--text); }
 .brb-date { font-size: 10px; font-weight: 600; fill: var(--muted-2); }
+.brb-na { font-size: 13px; font-weight: 700; fill: var(--muted); }
+.brb-na-why { font-size: 10px; font-weight: 600; fill: var(--muted-2); }
 .brb-brg { font-size: 9.5px; font-weight: 800; letter-spacing: 0.2px; }
 .brb-limit { stroke: var(--risk); stroke-width: 2; }
 .brb-limit-text {

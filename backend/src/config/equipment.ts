@@ -55,5 +55,29 @@ export const RMD_OIL_TANK_DEFAULTS: readonly RmdOilTank[] = [
   { tank: 'new-continuous-stand-7-8', label: 'NC stand 7–8', group: 'route', lengthM: 1.26, widthM: 0.85, depthM: 0.87 },
 ];
 
+/**
+ * RMD continuous stands: which run at each rolling size. A bar of a size passes stands 1 … n of its line; the
+ * rest stand idle, and the Mill Bearing Temperature form still asks a reading of them (the operators type 0).
+ * Each form gives the size in its own field: the Old Continuous Stand form's "Size 1 (mm)", the New Continuous
+ * Stand form's "Size 2 (mm)" (the other size field of each form is not read). A size not listed here shows
+ * every stand, as before.
+ * Source: the plant's "Rolling Mill Division" sheet (Mill Bearing Temperature), 17 Dec 2026.
+ */
+export interface RmdStandsBySize {
+  /** The bearing form (tmt-mechanical/<form>). */
+  form: 'old-continuous-stand' | 'new-continuous-stand';
+  /** The field the size is read from ("10 MM"). */
+  sizeField: string;
+  /** The stands on the line. */
+  stands: number;
+  /** Size (mm) → stands 1 … n that run at it. */
+  runningBySizeMm: Readonly<Record<number, number>>;
+}
+
+export const RMD_STANDS_BY_SIZE: readonly RmdStandsBySize[] = [
+  { form: 'old-continuous-stand', sizeField: 'size-1-mm', stands: 6, runningBySizeMm: { 8: 6, 10: 4, 12: 2 } },
+  { form: 'new-continuous-stand', sizeField: 'size-2-mm', stands: 8, runningBySizeMm: { 10: 8, 12: 6, 16: 4, 20: 2 } },
+];
+
 /** Sanity bounds for an edit (a typing slip, not a real motor or tank, is refused). The limits are in config/limits.ts. */
 export const EQUIPMENT_LIMITS = { ratedCurrentA: [1, 20_000], tankM: [0.1, 10] } as const;

@@ -36,7 +36,7 @@ import { midTop, rmdHottest, whenText, withWhere } from './cardWhere';
 import HeaderSlot from '@/components/shell/HeaderSlot';
 import Picker from '@/components/shell/Picker';
 import BearingTrendAll, { rmdBearingPoints } from './BearingTrendAll';
-import RmdBearingBars, { type StandReading } from './RmdBearingBars';
+import RmdBearingBars, { type IdleStand, type StandReading } from './RmdBearingBars';
 import { lastFigure, useLastEntry } from '@/services/lastEntry';
 import Panel from '@/components/Panel';
 import KpiCard from '@/components/visualization/KpiCard';
@@ -88,6 +88,7 @@ function mergeBearing(gs: RmdBearingGroup[]): RmdBearingGroup {
     max: gs.reduce<RmdBearingGroup['max']>((m, g) => (g.max && (!m || g.max.value > m.value) ? g.max : m), null),
     trend: gs.flatMap((g) => g.trend).sort((a, b) => a.at.localeCompare(b.at)),
     history: gs.flatMap((g) => g.history).sort((a, b) => `${a.at} ${a.time ?? ''}`.localeCompare(`${b.at} ${b.time ?? ''}`)),
+    notRunning: gs.flatMap((g) => g.notRunning ?? []),
     entries: gs.reduce((n, g) => n + g.entries, 0),
     lastDate: gs.reduce<string | null>((d, g) => later(d, g.lastDate), null),
   };
@@ -244,8 +245,13 @@ export default function RmdAssetHealth() {
             const of = (g: 'roughing' | 'route', last: typeof roughLast) => (!forms ? []
               : forms.bearing[g].latest.length ? standReadings(forms, g)
                 : last.data ? standReadings(last.data, g) : []);
+            // The stands not running at the size, from the same entries as the bars.
+            const idle = (g: 'roughing' | 'route', last: typeof roughLast): IdleStand[] => {
+              const d = !forms ? null : forms.bearing[g].latest.length ? forms : last.data;
+              return (d?.bearing[g].notRunning ?? []).map((s) => ({ ...s, group: g }));
+            };
             const none = !!forms && !forms.bearing.roughing.lastDate && !forms.bearing.route.lastDate;
-            return <RmdBearingBars readings={[...of('roughing', roughLast), ...of('route', routeLast)]}
+            return <RmdBearingBars readings={[...of('roughing', roughLast), ...of('route', routeLast)]} idle={[...idle('roughing', roughLast), ...idle('route', routeLast)]}
               empty={none ? 'No entries recorded yet in the Mill Bearing Temperature forms' : 'No bearing readings in this period'} />;
           })()}
         </Panel>
@@ -265,11 +271,19 @@ export default function RmdAssetHealth() {
 
       <DrillDrawer open={open === 'bearing'} onClose={() => setOpen(null)} title={`${NAME[group]} · bearing temperature`} sub="RMD · °C"
         loading={!forms} error={f.error} hasData={!!forms}>
-        {bearing && <ReadingsTable rows={bearing.latest} unit="°C" label="Bearing temperatures" max={bearing.max} source={[
+        {bearing && <ReadingsTable rows={bearing.latest} idle={bearing.notRunning ?? []} unit="°C" label="Bearing temperatures" max={bearing.max} source={[
           ['Form', 'Rolling Mill Division (TMT) → Mechanical → Mill Bearing Temperature'],
           ['Forms', (fgs ?? []).map((g) => (g === 'roughing' ? '20 Inch R Stand, 16 Inch R Stand' : 'Intermill, New Continuous Stand (1–8), Old Continuous Stand (1–6)')).join(', ')],
           ['Field', 'Flywheel / Reduction gear / Pinion gear, D and ND side (°C) — each form\'s latest entry in the period'],
-        ]} formula={['Bearing temp = the hottest of those readings', 'Colour: green inside the limits, amber outside, red far outside (one band width past them)']}
+          ...((fgs ?? []).includes('route') ? [['Rolling size', 'Old Continuous Stand: Size 1 (mm); New Continuous Stand: Size 2 (mm)'] as [string, string]] : []),
+        ]} formula={[
+          'Bearing temp = the hottest of those readings',
+          'Colour: green inside the limits, amber outside, red far outside (one band width past them)',
+          ...((fgs ?? []).includes('route') ? [
+            'Continuous stands run by the rolling size on the form (the plant\'s sheet, 17 Dec 2026): Old line 8 mm → OC 1–6, 10 mm → OC 1–4, 12 mm → OC 1–2; New line 10 mm → NC 1–8, 12 mm → NC 1–6, 16 mm → NC 1–4, 20 mm → NC 1–2',
+            'A stand not running at that size shows NA: the 0 typed for it is not a reading, so it is not in the hottest, the trend or the alerts. A size outside this list: every stand counts',
+          ] : []),
+        ]}
           trend={(() => {
             // Every bearing at each reading over the period (moved here from Condition trends, 11 Nov 2026).
             const now = rmdBearingPoints(bearing.history);
@@ -362,8 +376,10 @@ function TankLevelTable({ rows }: { rows: RmdReading[] }) {
   );
 }
 
-function ReadingsTable({ rows, unit, label, max, source, formula, trend, settings }: {
+function ReadingsTable({ rows, idle = [], unit, label, max, source, formula, trend, settings }: {
   rows: RmdReading[]; unit: string; label: string; max: RmdReading | null;
+  /** Stands not running at the rolling size: a row each, NA. */
+  idle?: { equipment: string; sizeMm: number; at: string }[];
   source: [string, string][] | null; formula: string[] | null;
   /** The readings over time, after the table. */
   trend?: ReactNode;
@@ -380,16 +396,24 @@ function ReadingsTable({ rows, unit, label, max, source, formula, trend, setting
         <table className="grid pd-table" aria-label={label}>
           <thead><tr><th>Equipment</th><th>Point</th><th className="r">{unit}</th><th className="r">Limits</th><th>Date</th></tr></thead>
           <tbody>
-            {rows.length === 0
+            {rows.length === 0 && idle.length === 0
               ? <tr><td colSpan={5} className="v-na">NA</td></tr>
-              : rows.map((r, i) => (
-                <tr key={i}>
-                  <td><b>{r.equipment}</b></td><td>{r.point}</td>
-                  <td className={`num r ${readingTone(r) ?? 'v-val'}`}>{fixed(r.value, unit === 'in' ? 1 : 0)}</td>
-                  <td className="num r">{r.min === null && r.max === null ? '—' : r.min === null ? `max ${r.max}` : r.max === null ? `min ${r.min}` : `${r.min}–${r.max}`}</td>
-                  <td>{r.at}</td>
-                </tr>
-              ))}
+              // The stands not running sit in their place among the others (OC 4, then OC 5 NA …).
+              : [...rows.map((r) => ({ k: r.equipment, r, s: null })), ...idle.map((s) => ({ k: s.equipment, r: null, s }))]
+                .sort((a, b) => a.k.localeCompare(b.k, undefined, { numeric: true }))
+                .map(({ r, s }, i) => (r ? (
+                  <tr key={i}>
+                    <td><b>{r.equipment}</b></td><td>{r.point}</td>
+                    <td className={`num r ${readingTone(r) ?? 'v-val'}`}>{fixed(r.value, unit === 'in' ? 1 : 0)}</td>
+                    <td className="num r">{r.min === null && r.max === null ? '—' : r.min === null ? `max ${r.max}` : r.max === null ? `min ${r.min}` : `${r.min}–${r.max}`}</td>
+                    <td>{r.at}</td>
+                  </tr>
+                ) : (
+                  <tr key={i}>
+                    <td><b>{s!.equipment}</b></td><td>Not running at {s!.sizeMm} mm</td>
+                    <td className="num r v-na">NA</td><td className="num r">—</td><td>{s!.at}</td>
+                  </tr>
+                )))}
           </tbody>
         </table>
       </div>

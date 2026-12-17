@@ -10,6 +10,8 @@
  * intermill's second pinion set): its bars stay together in the part's colour, bearing by bearing, each DE / NDE
  * pair numbered under the axis (B1, B2 …); a wider gap parts one gearbox from the next. (One bar per gearbox with
  * a dot per bearing was tried and turned down by the user, 25 Nov 2026: every bearing keeps its own bar.)
+ * A continuous stand not running at the rolling size on its form (the plant, 17 Dec 2026 — 10 mm on the Old
+ * line runs OC 1–4) keeps its place in the mill order with "NA" and the size, no bars: never a 0 °C bar.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { dm } from '@/lib/plantDay';
@@ -19,6 +21,8 @@ import type { RmdReading } from '@/services/hsmApi';
 export type BearingSet = 'all' | 'roughing' | 'route';
 /** A latest reading, with its stand's group and the time of its entry ("HH:MM", when filled in). */
 export interface StandReading extends RmdReading { group: 'roughing' | 'route'; time: string | null }
+/** A stand not running at the rolling size of its form's latest entry. */
+export interface IdleStand { equipment: string; sizeMm: number; at: string; group: 'roughing' | 'route' }
 
 const SETS: { id: BearingSet; label: string }[] = [{ id: 'all', label: 'All' }, { id: 'roughing', label: 'Roughing' }, { id: 'route', label: 'Route' }];
 /** Each position keeps the colour it has in the bearing trend (BearingTrendAll's order). */
@@ -45,11 +49,13 @@ const split = (point: string) => {
 // Geometry (px). Bars widen (to BAR_MAX) when a few stands leave the panel room; LABELS = the limit labels' room on the right.
 // BRG / PART: the extra room before the next bearing of a gearbox, and before the next gearbox.
 const BAR = 18, BAR_MAX = 64, GAP = 2, BRG = 4, PART = 10, PAD = 16, TOP = 26, PLOT = 300, BOTTOM = 40, AXIS = 40, LABELS = 150;
+/** A stand not running: its column's width. */
+const IDLE_W = 76;
 
 /** The entry's time as HH:MM — the form holds a time or a full date-time. */
 const hhmm = (t: string | null) => (t ? /(\d{1,2}:\d{2})/.exec(t)?.[1] ?? null : null);
 
-export default function RmdBearingBars({ readings, empty }: { readings: StandReading[]; empty: string }) {
+export default function RmdBearingBars({ readings, idle = [], empty }: { readings: StandReading[]; idle?: IdleStand[]; empty: string }) {
   const [set, setSet] = useState<BearingSet>('all');
   // The panel's width, to stretch the bars when there is room.
   const box = useRef<HTMLDivElement>(null);
@@ -67,7 +73,8 @@ export default function RmdBearingBars({ readings, empty }: { readings: StandRea
       const p = POSITIONS.findIndex((x) => x.name === position);
       return { ...r, time: hhmm(r.time), position, bearing, nde, p: p < 0 ? POSITIONS.length : p };
     });
-    const stands = [...new Set(rows.map((r) => r.equipment))].sort((a, b) => {
+    const idleShown = idle.filter((s) => set === 'all' || s.group === set);
+    const stands = [...new Set([...rows.map((r) => r.equipment), ...idleShown.map((s) => s.equipment)])].sort((a, b) => {
       const [ga, na] = standKey(a), [gb, nb] = standKey(b);
       return ga - gb || na - nb || a.localeCompare(b);
     }).map((name) => {
@@ -76,10 +83,12 @@ export default function RmdBearingBars({ readings, empty }: { readings: StandRea
       const extra = bars.reduce<number[]>((a, b, i) => [...a, i === 0 ? 0 : a[i - 1] + (b.p !== bars[i - 1].p ? PART : b.bearing !== bars[i - 1].bearing ? BRG : 0)], []);
       // A part's bearings are numbered only where it has more than one.
       const numbered = new Set(bars.filter((b) => b.bearing > 1).map((b) => b.p));
-      return { name, bars, extra, numbered };
+      // No reading and not running at the size: NA.
+      const off = bars.length ? null : idleShown.find((s) => s.equipment === name) ?? null;
+      return { name, bars, extra, numbered, off };
     });
     return { rows, stands };
-  }, [readings, set]);
+  }, [readings, idle, set]);
 
   const { rows, stands } = view;
   const stamp = (r: { at: string; time: string | null }) => `${r.at} ${r.time ?? ''}`.trim();
@@ -109,9 +118,9 @@ export default function RmdBearingBars({ readings, empty }: { readings: StandRea
 
   const nBars = stands.reduce((n, s) => n + s.bars.length, 0);
   const extraOf = (s: { extra: number[] }) => s.extra.at(-1) ?? 0;
-  const fixedW = stands.reduce((w, s) => w + PAD * 2 + (s.bars.length - 1) * GAP + extraOf(s), 0) + LABELS;
+  const fixedW = stands.reduce((w, s) => w + (s.bars.length ? PAD * 2 + (s.bars.length - 1) * GAP + extraOf(s) : IDLE_W), 0) + LABELS;
   const bar = nBars ? Math.min(BAR_MAX, Math.max(BAR, Math.floor((room - fixedW) / nBars))) : BAR;
-  const groupW = (s: { bars: unknown[]; extra: number[] }) => PAD * 2 + s.bars.length * bar + (s.bars.length - 1) * GAP + extraOf(s);
+  const groupW = (s: { bars: unknown[]; extra: number[] }) => (s.bars.length ? PAD * 2 + s.bars.length * bar + (s.bars.length - 1) * GAP + extraOf(s) : IDLE_W);
   const xs = stands.reduce<number[]>((a, s, i) => [...a, i === 0 ? 0 : a[i - 1] + groupW(stands[i - 1])], []);
   const plotW = stands.reduce((w, s) => w + groupW(s), 0);
   const width = plotW + LABELS;
@@ -168,6 +177,14 @@ export default function RmdBearingBars({ readings, empty }: { readings: StandRea
                 {stands.map((s, si) => (
                   <g key={s.name} transform={`translate(${xs[si]},0)`}>
                     {si > 0 && <line x1={0} x2={0} y1={TOP} y2={TOP + PLOT} className="brb-sep" />}
+                    {s.off && (
+                      <g>
+                        <title>{`${s.name}: not running at ${s.off.sizeMm} mm (the size on the form) — NA · ${dm(s.off.at)}`}</title>
+                        <text x={IDLE_W / 2} y={TOP + PLOT - 40} textAnchor="middle" className="brb-na">NA</text>
+                        <text x={IDLE_W / 2} y={TOP + PLOT - 24} textAnchor="middle" className="brb-na-why">Not running</text>
+                        <text x={IDLE_W / 2} y={TOP + PLOT - 11} textAnchor="middle" className="brb-na-why">at {s.off.sizeMm} mm</text>
+                      </g>
+                    )}
                     {s.bars.map((b, bi) => {
                       const x = PAD + bi * (bar + GAP) + s.extra[bi];
                       const numbered = s.numbered.has(b.p);
@@ -193,8 +210,8 @@ export default function RmdBearingBars({ readings, empty }: { readings: StandRea
                       );
                     })}
                     <text x={groupW(s) / 2} y={nameY} textAnchor="middle" className="brb-stand">{s.name}</text>
-                    {last && s.bars[0] && s.bars[0].at !== last.at && (
-                      <text x={groupW(s) / 2} y={nameY + 14} textAnchor="middle" className="brb-date">{dm(s.bars[0].at)}</text>
+                    {last && (s.bars[0] ?? s.off) && (s.bars[0] ?? s.off)!.at !== last.at && (
+                      <text x={groupW(s) / 2} y={nameY + 14} textAnchor="middle" className="brb-date">{dm((s.bars[0] ?? s.off)!.at)}</text>
                     )}
                   </g>
                 ))}

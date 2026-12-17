@@ -356,6 +356,12 @@ export interface RmdBearingGroup {
    * filled): the Condition trend draws all of them, not only the hottest (the user, 31 Oct 2026).
    */
   history: { at: string; time: string | null; equipment: string; point: string; value: number }[];
+  /**
+   * The continuous stands not running at the rolling size of their form's latest entry (the plant, 17 Dec 2026:
+   * 10 mm on the Old line runs OC 1–4, so OC 5 and 6 are NA, not 0): e.g. { "OC stand 5", 10 }. Their readings
+   * are in none of the figures above.
+   */
+  notRunning: { equipment: string; sizeMm: number; at: string }[];
   entries: number;
   /**
    * The latest Date up to `to` with a bearing reading of the group; null when none in the last six

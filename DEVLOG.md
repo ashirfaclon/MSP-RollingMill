@@ -1273,3 +1273,14 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   opens every mill; All Access (6ae08f11…) is out and opens no mill — no sign-in with it in the kept live logs. HSM / RMD /
   LSM / RMS roles, the main account and mspsteel@ycp.com unchanged. Test: api.test access — Rolling Mill Dashboards every
   mill, All Access refused (40 pass). Needs a backend redeploy. Committed 17 Dec.
+- **17 Dec 2026** — **RMD bearings: continuous stands by rolling size** (the plant's "Rolling Mill Division" sheet: only
+  stands 1 … n of a line run at a size, the rest must show NA, never 0; the user: do it on the dashboard, not the form).
+  Table in `config/equipment.ts` RMD_STANDS_BY_SIZE: Old Continuous reads its Size 1 — 8 mm OC 1–6, 10 mm OC 1–4, 12 mm
+  OC 1–2; New Continuous reads its Size 2 — 10 mm NC 1–8, 12 mm 1–6, 16 mm 1–4, 20 mm 1–2. `rmd/asset.service.ts`
+  (standsRun, notRunningField): a stand not running at the entry's size is left out of the readings, hottest, trend,
+  history, last-entry date and the alert checker; `notRunning` (contract RmdBearingGroup) lists them for the latest
+  entry. UI: Condition trends chart shows the stand with "NA · Not running at 10 mm" (no bars); the Bearing temp
+  drill-down has an NA row per stand in stand order, and the rule in its Source/Formula box. A size not in the table
+  (blank, or 20 MM typed on the Old line as on 24 Nov) counts every stand, as before. Real data 12 Dec: OC Size 1 =
+  10 MM, OC 5–6 typed 0 → NA; lowest reading now 45 °C, not 0. The form is unchanged. Tests: rmd-asset unit (+3),
+  e2e rmd-bearings NA test (1 day / month / year, 1366 and 1920; pass). Needs backend + frontend redeploy. Committed 17 Dec.

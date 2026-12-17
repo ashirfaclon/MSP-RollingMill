@@ -1,6 +1,6 @@
 /** RMD asset health: the bearing and oil-tank form fields, read as equipment · point. */
 import { describe, expect, test } from 'vitest';
-import { bearingGroup, bearingOf, lastDates, oilGroup, tankLitres, withLimits, type RmdFormEntry } from '../../src/modules/rmd/asset.service';
+import { bearingGroup, bearingOf, lastDates, notRunningField, oilGroup, standsRun, tankLitres, withLimits, type RmdFormEntry } from '../../src/modules/rmd/asset.service';
 
 describe('RMD bearing fields', () => {
   test.each([
@@ -99,5 +99,39 @@ describe('RMD last recorded entry', () => {
       roughing: { bearing: '2026-10-20', level: null, temperature: '2026-10-22' },
       route: { bearing: null, level: '2026-10-15', temperature: null },
     });
+  });
+});
+
+describe('RMD continuous stands by rolling size (the plant\'s sheet, 17 Dec 2026)', () => {
+  // Every OC stand's reduction gear D side; stands 5 and 6 typed as 0.
+  const oc = (size1: string, size2 = '12 MM') => ({
+    'size-1-mm': size1, 'size-2-mm': size2,
+    ...Object.fromEntries([1, 2, 3, 4, 5, 6].map((n) => [`old-c-stand-${n}-reduction-gear-d-side-c`, n <= 4 ? 50 + n : 0])),
+  });
+  test('the size table: Old reads Size 1, New reads Size 2; a size not listed counts every stand', () => {
+    expect(standsRun('old-continuous-stand', { 'size-1-mm': '10 MM', 'size-2-mm': '12 MM' })).toEqual({ sizeMm: 10, running: 4, stands: 6 });
+    expect(standsRun('old-continuous-stand', { 'size-1-mm': '8 MM' })).toEqual({ sizeMm: 8, running: 6, stands: 6 });
+    expect(standsRun('old-continuous-stand', { 'size-1-mm': '12 MM' })?.running).toBe(2);
+    expect(standsRun('new-continuous-stand', { 'size-1-mm': '20 MM', 'size-2-mm': '16 MM' })).toEqual({ sizeMm: 16, running: 4, stands: 8 });
+    expect(standsRun('new-continuous-stand', { 'size-2-mm': '10 MM' })?.running).toBe(8);
+    expect(standsRun('old-continuous-stand', { 'size-1-mm': '20 MM' })).toBeNull();   // not an Old line size
+    expect(standsRun('old-continuous-stand', {})).toBeNull();
+    expect(standsRun('intermill', { 'size-1-mm': '10 MM' })).toBeNull();
+    expect(notRunningField('old-continuous-stand', 'old-c-stand-5-pinion-gear-b2-nd-side-c', { 'size-1-mm': '10 MM' })).toBe(true);
+    expect(notRunningField('old-continuous-stand', 'old-c-stand-4-pinion-gear-nd-side-c', { 'size-1-mm': '10 MM' })).toBe(false);
+  });
+  test('10 mm on the Old line: OC 5 and 6 are NA — not in the readings, the hottest, the trend or the history', () => {
+    const g = bearingGroup([e('old-continuous-stand', '2026-12-12T11:05:00', oc('10 MM'))], 'route');
+    expect(g.latest.map((r) => r.equipment)).toEqual(['OC stand 1', 'OC stand 2', 'OC stand 3', 'OC stand 4']);
+    expect(g.latest.some((r) => r.status === 'low')).toBe(false);
+    expect(g.notRunning).toEqual([{ equipment: 'OC stand 5', sizeMm: 10, at: '2026-12-12' }, { equipment: 'OC stand 6', sizeMm: 10, at: '2026-12-12' }]);
+    expect(g.history.every((h) => !/OC stand [56]/.test(h.equipment))).toBe(true);
+    expect(g.max?.value).toBe(54);
+  });
+  test('8 mm runs every Old stand; a size not in the table shows every stand as before', () => {
+    expect(bearingGroup([e('old-continuous-stand', '2026-12-12T11:05:00', oc('8 MM'))], 'route').latest).toHaveLength(6);
+    const g = bearingGroup([e('old-continuous-stand', '2026-11-24T11:05:00', oc('20 MM'))], 'route');
+    expect(g.latest).toHaveLength(6);
+    expect(g.notRunning).toEqual([]);
   });
 });
