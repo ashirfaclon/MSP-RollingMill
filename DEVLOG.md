@@ -1268,3 +1268,8 @@ default. Code: `backend/src/config/limits.ts`, `backend/src/modules/settings`, `
   delete use them). Test: api.test CORS — a PUT and a DELETE preflight from the frontend origin list the method (fails on
   the old setting). Needs a backend redeploy. Committed 17 Dec. Note: the dev copy's "VCB-1 Daily Power Register"
   (rmd/t_rs0v0p, no owner) is from my own 15 Dec walkthrough script, not the user's — the user's report was never saved.
+- **17 Dec 2026** — **Mill access: "Rolling Mill Dashboards" replaces "All Access"** (the user: "Replace All Access role with
+  Rolling Mill Dashboards"). `auth/access.ts` ROLE_MILLS: role 6acdcd79… (Rolling Mill Dashboards, the old shared role) now
+  opens every mill; All Access (6ae08f11…) is out and opens no mill — no sign-in with it in the kept live logs. HSM / RMD /
+  LSM / RMS roles, the main account and mspsteel@ycp.com unchanged. Test: api.test access — Rolling Mill Dashboards every
+  mill, All Access refused (40 pass). Needs a backend redeploy. Committed 17 Dec.

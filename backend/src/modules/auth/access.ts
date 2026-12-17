@@ -1,7 +1,7 @@
 /**
  * Who may see which mill (the user, 27 Nov 2026). Each MSP user is put in one IOsense role (Sub User Management):
  *   HSM / RMD / LSM / RMS   that mill only;
- *   All Access              every mill;
+ *   Rolling Mill Dashboards every mill (replaced All Access, 17 Dec 2026);
  *   the main account        every mill — MSP's own (FULL_ACCESS_ORGANISATIONS), not another company's;
  *   FULL_ACCESS_EMAILS      every mill whatever IOsense says of the role — MSP's master login, mspsteel@ycp.com;
  *   anything else           no mill: the sign-in is refused ("no mill assigned — contact your admin").
@@ -25,7 +25,9 @@ export const ROLE_MILLS: Record<string, { name: string; mills: readonly MillId[]
   '6b094dc90e5ad8305db1c54d': { name: 'RMD', mills: ['rmd'] },
   '6b094b69c645ca44c70639eb': { name: 'LSM', mills: ['lsm'] },
   '6b0950e73e5e1c134032fba8': { name: 'RMS', mills: ['rms'] },
-  '6ae08f11c853b299a010112c': { name: 'All Access', mills: MILL_IDS },
+  // Every mill: "Rolling Mill Dashboards", the shared role every rolling-mill person was in before the per-mill roles.
+  // It replaces "All Access" (6ae08f11…), which now opens no mill (the user, 17 Dec 2026).
+  '6acdcd79aff6b0cd415151d7': { name: 'Rolling Mill Dashboards', mills: MILL_IDS },
 };
 
 /** What a signed-in person may see. */

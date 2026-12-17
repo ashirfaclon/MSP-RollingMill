@@ -198,12 +198,14 @@ describe('sign-in with the IOsense SSO token', () => {
   const MSP_ORG = '5b0d386f82d7525268dfbe06';
   const HSM_ROLE = '6b0948ae0e5ad8305db1948f';
   const RMD_ROLE = '6b094dc90e5ad8305db1c54d';
-  const ALL_ROLE = '6ae08f11c853b299a010112c';
+  const ALL_ROLE = '6acdcd79aff6b0cd415151d7';      // Rolling Mill Dashboards (replaced All Access, 17 Dec 2026)
+  const OLD_ALL_ROLE = '6ae08f11c853b299a010112c';  // All Access: no mill now
   /** token → organisation and what my-permissions answers (null: IOsense fails). */
   const people: Record<string, { org: string; perm: { isSubUser: boolean; roleID?: string } | null }> = {
     GOOD: { org: 'org-msp', perm: { isSubUser: true, roleID: HSM_ROLE } },
     HSM: { org: MSP_ORG, perm: { isSubUser: true, roleID: HSM_ROLE } },
     ALL: { org: MSP_ORG, perm: { isSubUser: true, roleID: ALL_ROLE } },
+    'OLD-ALL': { org: MSP_ORG, perm: { isSubUser: true, roleID: OLD_ALL_ROLE } },
     MAIN: { org: MSP_ORG, perm: { isSubUser: false } },
     'MAIN-X': { org: 'org-x', perm: { isSubUser: false } },
     FORMS: { org: MSP_ORG, perm: { isSubUser: true, roleID: 'role-forms' } },
@@ -264,8 +266,10 @@ describe('sign-in with the IOsense SSO token', () => {
       expect(await get(url, h), url).toMatchObject({ status: 403, body: { error: 'mill_forbidden' } });
     }
     expect((await get('/api/erp', h)).status).not.toBe(403);
-    // All Access and MSP's main account: every mill. Another organisation's main account, or a role with no mill: refused.
+    // Rolling Mill Dashboards and MSP's main account: every mill. Another organisation's main account, or a role with no
+    // mill (All Access since 17 Dec 2026, a forms role): refused.
     expect((await as('ALL')).access.mills).toEqual(['hsm', 'rmd', 'lsm', 'rms']);
+    expect(await as('OLD-ALL')).toMatchObject({ error: 'no_mill_access' });
     expect((await as('MAIN')).access.mills).toEqual(['hsm', 'rmd', 'lsm', 'rms']);
     expect(await as('MAIN-X')).toMatchObject({ error: 'no_mill_access' });
     expect(await as('FORMS')).toMatchObject({ error: 'no_mill_access' });
